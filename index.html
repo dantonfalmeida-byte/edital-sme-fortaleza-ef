@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edital &amp; Cronograma — SME Fortaleza (Educação Física)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .tab-inactive {
+      background-color: #ffffff;
+      color: #334155;
+    }
+    .tab-inactive:hover {
+      background-color: #f1f5f9;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+  <!-- Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-1 rounded-full mb-2">
+          <span>Prefeitura de Fortaleza • SME • Banca IMPARH</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Professor Efetivo — Educação Física
+        </h1>
+        <p class="text-slate-300 text-sm mt-1">
+          Edital Verticalizado (Base: Edital nº 108/2022), Videoaulas do Tiradentes Educação, Cronograma de 16 Semanas e Método de Estudo.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://cdn.direcaoconcursos.com.br/uploads/2022/06/professores_SMEFORTALEZA-36-39.pdf" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
+          Edital 108/2022 (PDF)
+        </a>
+        <a href="https://educacao.tiradentesonline.com.br/perfil/meus-cursos/261350" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
+          Abrir Tiradentes Educação
+        </a>
+        <button id="btnResetModal" type="button"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800 hover:bg-rose-900/70 text-slate-200 border border-slate-700 transition">
+          Zerar Progresso
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- KPIs -->
+    <section aria-label="Painel de Progresso" class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Vídeos Assistidos</p>
+        <p id="kpiWatched" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 187</p>
+        <p class="text-xs text-slate-500 mt-0.5">121 Básicas • 66 Específicas</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Progresso Geral</p>
+        <p id="kpiPercent" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</p>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-2 overflow-hidden">
+          <div id="kpiProgressBar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Tópicos Revisados</p>
+        <p id="kpiReviewed" class="text-2xl font-extrabold text-indigo-600 mt-1">0 / 187</p>
+        <p class="text-xs text-slate-500 mt-0.5">Ciclo 24h / 7d / 30d</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Questões Feitas</p>
+        <p id="kpiQuestions" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+        <p class="text-xs text-slate-500 mt-0.5">Meta: 10–15 por tópico</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm col-span-2 lg:col-span-1">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Semanas Concluídas</p>
+        <p id="kpiWeeks" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 16</p>
+        <p class="text-xs text-slate-500 mt-0.5">Plano completo de 4 meses</p>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Seções principais" class="flex flex-wrap gap-2 bg-slate-200/70 p-1.5 rounded-xl w-full sm:w-fit">
+      <button type="button" data-tab="edital" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-semibold transition">
+        Edital &amp; Vídeos (187)
+      </button>
+      <button type="button" data-tab="cronograma" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-sm font-semibold transition">
+        Cronograma (16 Semanas)
+      </button>
+      <button type="button" data-tab="metodo" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-sm font-semibold transition">
+        Como Estudar &amp; Prova Prática
+      </button>
+    </nav>
+
+    <!-- TAB 1: EDITAL & VÍDEOS -->
+    <section id="panel-edital" class="space-y-4">
+      <!-- Filters -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
+        <div class="flex flex-wrap gap-2 items-center flex-1">
+          <input id="searchInput" type="search" placeholder="Buscar assunto, curso ou professor (ex: BNCC, Nizan, LDB)..."
+                 class="w-full sm:w-72 px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <select id="filterBlock" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Todos os Blocos</option>
+            <option value="Conhecimentos Básicos">Conhecimentos Básicos (121 aulas)</option>
+            <option value="Conhecimentos Específicos">Educação Física — Específica (66 aulas)</option>
+          </select>
+          <select id="filterDiscipline" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Todas as Disciplinas</option>
+            <option value="Língua Portuguesa">Língua Portuguesa — Teoria (34)</option>
+            <option value="Língua Portuguesa (IMPARH)">Língua Portuguesa — IMPARH (5)</option>
+            <option value="Raciocínio Lógico-Matemático">Raciocínio Lógico (9)</option>
+            <option value="Legislação Básica da Educação">Legislação Básica e Local (18)</option>
+            <option value="Temas Pedagógicos e Didática">Temas Pedagógicos e Didática (55)</option>
+            <option value="Educação Física (Modular Nizan)">Ed. Física — Modular Nizan (13)</option>
+            <option value="Educação Física (Saulo Bezerra)">Ed. Física — Saulo Bezerra (48)</option>
+            <option value="Educação Física (Banca IMPARH)">Ed. Física — Banca IMPARH (5)</option>
+          </select>
+          <select id="filterStatus" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Todos os Status</option>
+            <option value="pending">Pendentes (não assistidos)</option>
+            <option value="watched">Já assistidos</option>
+            <option value="unreviewed">Falta revisar</option>
+          </select>
+        </div>
+        <div class="text-xs font-medium text-slate-500" id="resultsCounter">
+          Exibindo 187 de 187 aulas
+        </div>
+      </div>
+
+      <!-- Topics List -->
+      <div id="topicsContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 2: CRONOGRAMA -->
+    <section id="panel-cronograma" class="hidden space-y-6">
+      <!-- Rotina Semanal Padrão -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Rotina Semanal Padrão (2h30 por dia)</h2>
+            <p class="text-sm text-slate-500">Ciclo equilibrado entre Teoria, Legislação, Educação Física e Questões da banca IMPARH.</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 w-fit">15h a 17h30 / semana</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50">
+                <th class="py-2.5 px-3 font-semibold">Dia</th>
+                <th class="py-2.5 px-3 font-semibold">Bloco 1 (Principal)</th>
+                <th class="py-2.5 px-3 font-semibold">Bloco 2 (Secundário)</th>
+                <th class="py-2.5 px-3 font-semibold">Bloco 3 (Prática / Revisão)</th>
+              </tr>
+            </thead>
+            <tbody id="weeklyRoutineBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Plano de 16 Semanas -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="mb-4">
+          <h2 class="text-lg font-bold text-slate-900">Plano de 16 Semanas (3 Fases)</h2>
+          <p class="text-sm text-slate-500">Marque cada semana conforme for concluindo as metas de aulas e questões.</p>
+        </div>
+        <div id="weeksContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MÉTODO & PROVA PRÁTICA -->
+    <section id="panel-metodo" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Etapas do Concurso -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h2 class="text-lg font-bold text-slate-900">Estrutura do Concurso (Edital 108/2022 – IMPARH)</h2>
+          <div class="space-y-2.5 text-sm text-slate-700">
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900">1ª Etapa — Prova Objetiva (60 questões)</p>
+              <p class="mt-0.5">30 questões de Conhecimentos Básicos (Português, Raciocínio Lógico, Legislação Básica da Educação e Temas Educacionais/Pedagógicos) + 30 questões de Conhecimentos Específicos de Educação Física.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900">2ª Etapa — Prova Prática de Didática (40 pontos)</p>
+              <p class="mt-0.5">Exposição de aula sobre tema sorteado com 24h de antecedência. Duração total de <strong>20 minutos</strong>: até 15 min de aula + 5 min de arguição da banca. <strong>Proibido uso de multimídia/audiovisual.</strong></p>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900">3ª Etapa — Análise de Títulos e Experiência</p>
+              <p class="mt-0.5">Pontuação classificatória para especialização, mestrado, doutorado e tempo de docência conforme edital.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Método de Estudo -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h2 class="text-lg font-bold text-slate-900">Método Completo: Como Estudar com os Vídeos</h2>
+          <ol class="space-y-2.5 text-sm text-slate-700 list-decimal list-inside">
+            <li><strong>Regra dos 3 passos por videoaula:</strong> Assista em velocidade 1,25x–1,5x, anote apenas palavras-chave/esquemas (sem transcrever a aula) e resolva <strong>10 a 15 questões</strong> sobre o assunto logo em seguida.</li>
+            <li><strong>Revisão 24h / 7d / 30d:</strong> Releia seu esquema em 10 min no dia seguinte; após 7 dias, faça 5 questões daquele tópico; após 30 dias, revise apenas os erros do seu <strong>Caderno de Erros</strong>.</li>
+            <li><strong>Foco na banca IMPARH:</strong> Priorize o módulo <em>IMPARH</em> no curso <em>Dominando a Banca</em> (Prof. Guilherme Nizan) e o <em>Bônus IMPARH</em> de Português. A banca cobra literalidade de lei e diferenciação prática entre abordagens da Educação Física e competências da BNCC/DCRC.</li>
+            <li><strong>Atenção à Legislação Municipal:</strong> Como LC nº 169/2014 (Gestão Democrática e Estatuto do Magistério) e PME de Fortaleza (Lei 10.371/2015) não têm aula isolada nos módulos básicos, estude pela lei seca usando o PDF de apoio dentro do curso de Fortaleza.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Roteiro da Prova Prática -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900 mb-2">Roteiro de Ouro para a Prova Prática (15 min de aula + 5 min arguição)</h2>
+        <p class="text-sm text-slate-600 mb-4">Como não é permitido usar slides ou projetor, treine este modelo fixo usando apenas quadro, voz, postura e organização espacial:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm">
+          <div class="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200">
+            <p class="text-xs font-bold uppercase text-emerald-700">0 a 2 min</p>
+            <p class="font-bold text-slate-900 mt-1">Abertura &amp; BNCC/DCRC</p>
+            <p class="text-slate-600 mt-1">Apresente o tema, ano/etapa escolar, objetivo de aprendizagem e a unidade temática da BNCC/DCRC.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-sky-50 border border-sky-200">
+            <p class="text-xs font-bold uppercase text-sky-700">2 a 6 min</p>
+            <p class="font-bold text-slate-900 mt-1">Aquecimento &amp; Problematização</p>
+            <p class="text-slate-600 mt-1">Roda inicial para levantar conhecimentos prévios e vivência lúdica introdutória conectada à cultura corporal.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-indigo-50 border border-indigo-200">
+            <p class="text-xs font-bold uppercase text-indigo-700">6 a 12 min</p>
+            <p class="font-bold text-slate-900 mt-1">Desenvolvimento &amp; Inclusão</p>
+            <p class="text-slate-600 mt-1">Progressão pedagógica da atividade principal, destacando adaptações inclusivas para PcD/neurodivergentes e cooperação.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200">
+            <p class="text-xs font-bold uppercase text-amber-700">12 a 15 min</p>
+            <p class="font-bold text-slate-900 mt-1">Avaliação &amp; Fechamento</p>
+            <p class="text-slate-600 mt-1">Volta à calma, avaliação formativa/participativa e síntese no quadro, deixando 5 min exatos para a banca arguir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-page Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900">Zerar todo o progresso?</h3>
+      <p class="text-sm text-slate-600 mt-1">Isso vai desmarcar todas as caixas de aulas assistidas, revisões, semanas e zerar a contagem de questões salva neste navegador.</p>
+      <div class="flex justify-end gap-2 mt-4">
+        <button id="btnCancelReset" type="button" class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">Cancelar</button>
+        <button id="btnConfirmReset" type="button" class="px-3 py-1.5 text-sm font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700">Sim, zerar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOPICS = [
+  {
+    "id": "pt-t-01",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "4. Acentuação gráfica",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 01 - Acentuação gráfica",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97275"
+  },
+  {
+    "id": "pt-t-02",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "4. Acentuação gráfica",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 02 - Acentuação gráfica (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97272"
+  },
+  {
+    "id": "pt-t-03",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "5. Emprego das classes de palavras",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 03 - Classes de palavras",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97274"
+  },
+  {
+    "id": "pt-t-04",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "5. Emprego das classes de palavras",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 04 - Classes de palavras (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97269"
+  },
+  {
+    "id": "pt-t-05",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "5. Emprego das classes de palavras",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 05 - Classes de palavras (Parte 3)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97271"
+  },
+  {
+    "id": "pt-t-06",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "5. Emprego das classes de palavras",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 06 - Classes de palavras (Parte 4)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97258"
+  },
+  {
+    "id": "pt-t-07",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "5. Emprego das classes de palavras",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 07 - Classes de palavras (Parte 5)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97270"
+  },
+  {
+    "id": "pt-t-08",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "5. Emprego das classes de palavras",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 08 - Classes de palavras (Parte 6)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97266"
+  },
+  {
+    "id": "pt-t-09",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "5. Emprego das classes de palavras / Sintaxe",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 09 - Colocação pronominal",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97273"
+  },
+  {
+    "id": "pt-t-10",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "5. Emprego das classes de palavras",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 10 - Classes de palavras - Verbos",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97267"
+  },
+  {
+    "id": "pt-t-11",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "5. Emprego das classes de palavras",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 11 - Classes de palavras - Verbos (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97265"
+  },
+  {
+    "id": "pt-t-12",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "5. Emprego das classes de palavras",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 12 - Classes de palavras - Verbos (Parte 3)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97268"
+  },
+  {
+    "id": "pt-t-13",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "10. Regências nominal e verbal",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 13 - Regência",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97256"
+  },
+  {
+    "id": "pt-t-14",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "10. Regências nominal e verbal",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 14 - Regência (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97264"
+  },
+  {
+    "id": "pt-t-15",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "10. Regências nominal e verbal",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 15 - Regência (Parte 3)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97262"
+  },
+  {
+    "id": "pt-t-16",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "6. Emprego do sinal indicativo de crase",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 16 - Crase",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97263"
+  },
+  {
+    "id": "pt-t-17",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "6. Emprego do sinal indicativo de crase",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 17 - Crase (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97261"
+  },
+  {
+    "id": "pt-t-18",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "7. Sintaxe da oração e do período",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 18 - Sujeito e predicado",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97260"
+  },
+  {
+    "id": "pt-t-19",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "7. Sintaxe da oração e do período",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 19 - Análise sintática",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97259"
+  },
+  {
+    "id": "pt-t-20",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "9. Concordâncias nominal e verbal",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 20 - Concordância Verbal",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97285"
+  },
+  {
+    "id": "pt-t-21",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "9. Concordâncias nominal e verbal",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 21 - Concordância Verbal (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97284"
+  },
+  {
+    "id": "pt-t-22",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "9. Concordâncias nominal e verbal",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 22 - Concordância Verbal (Parte 3)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97281"
+  },
+  {
+    "id": "pt-t-23",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "9. Concordâncias nominal e verbal",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 23 - Concordância nominal",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97283"
+  },
+  {
+    "id": "pt-t-24",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "7. Sintaxe da oração e do período",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 24 - Frase, oração e período",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97282"
+  },
+  {
+    "id": "pt-t-25",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "7. Sintaxe da oração e do período",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 25 - Orações subordinadas adverbiais",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97278"
+  },
+  {
+    "id": "pt-t-26",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "7. Sintaxe da oração e do período",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 26 - Orações subordinadas substantivas",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97279"
+  },
+  {
+    "id": "pt-t-27",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "8. Pontuação",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 27 - Pontuação",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97276"
+  },
+  {
+    "id": "pt-t-28",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "8. Pontuação",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 28 - Pontuação (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97289"
+  },
+  {
+    "id": "pt-t-29",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "2. Tipologia textual",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 29 - Tipologia textual",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97257"
+  },
+  {
+    "id": "pt-t-30",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "2. Tipologia textual",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 30 - Tipologia Textual (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97280"
+  },
+  {
+    "id": "pt-t-31",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "2. Tipologia textual",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 31 - Tipologia Textual (Parte 3)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97288"
+  },
+  {
+    "id": "pt-t-32",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "2. Tipologia textual",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 32 - Tipologia Textual (Parte 4)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97286"
+  },
+  {
+    "id": "pt-t-33",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "2. Tipologia textual",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 33 - Tipologia Textual (Parte 5)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97287"
+  },
+  {
+    "id": "pt-t-34",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa",
+    "editalTopic": "1. Compreensão e interpretação de textos",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 34 - Compreensão e Interpretação",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7542&productId=895&lesson_id=97277"
+  },
+  {
+    "id": "pt-i-01",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa (IMPARH)",
+    "editalTopic": "3. Ortografia oficial (IMPARH)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Bônus IMPARH",
+    "lessonTitle": "Aula 01 - Ortografia e fonologia - Exercícios",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=10142&productId=895&lesson_id=138065"
+  },
+  {
+    "id": "pt-i-02",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa (IMPARH)",
+    "editalTopic": "5. Emprego das classes de palavras (IMPARH)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Bônus IMPARH",
+    "lessonTitle": "Aula 02 - Morfologia - Exercícios",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=10142&productId=895&lesson_id=138064"
+  },
+  {
+    "id": "pt-i-03",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa (IMPARH)",
+    "editalTopic": "7. Sintaxe da oração e do período (IMPARH)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Bônus IMPARH",
+    "lessonTitle": "Aula 03 - Análise sintática - Exercícios",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=10142&productId=895&lesson_id=138066"
+  },
+  {
+    "id": "pt-i-04",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa (IMPARH)",
+    "editalTopic": "7. Sintaxe / Morfologia (IMPARH)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Bônus IMPARH",
+    "lessonTitle": "Aula 04 - Morfologia, oração subordinada e vozes verbal - Exercícios",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=10142&productId=895&lesson_id=138067"
+  },
+  {
+    "id": "pt-i-05",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Língua Portuguesa (IMPARH)",
+    "editalTopic": "11. Significação das palavras / Classes (IMPARH)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Bônus IMPARH",
+    "lessonTitle": "Aula 05 - Fonologia, palavras homônimas, pronomes e verbos - Exercícios",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=10142&productId=895&lesson_id=138068"
+  },
+  {
+    "id": "rlm-01",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Raciocínio Lógico-Matemático",
+    "editalTopic": "1.3 Conectivos",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 01 - Negações dos conectivos",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7537&productId=895&lesson_id=97170"
+  },
+  {
+    "id": "rlm-02",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Raciocínio Lógico-Matemático",
+    "editalTopic": "1.4 Tabelas-verdade",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 02 - Tabela-verdade",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7537&productId=895&lesson_id=97171"
+  },
+  {
+    "id": "rlm-03",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Raciocínio Lógico-Matemático",
+    "editalTopic": "1.2 Valores lógicos das proposições",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 03 - Valores lógicos das proposições",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7537&productId=895&lesson_id=97169"
+  },
+  {
+    "id": "rlm-04",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Raciocínio Lógico-Matemático",
+    "editalTopic": "3. Sequências e séries",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 04 - Sequências e Séries",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7537&productId=895&lesson_id=97172"
+  },
+  {
+    "id": "rlm-05",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Raciocínio Lógico-Matemático",
+    "editalTopic": "3. Sequências e séries / 5. Raciocínio analítico",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 05 - Sequência Lógica",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7537&productId=895&lesson_id=97166"
+  },
+  {
+    "id": "rlm-06",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Raciocínio Lógico-Matemático",
+    "editalTopic": "2. Lógica de argumentação",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 06 - Lógica de argumentação",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7537&productId=895&lesson_id=97168"
+  },
+  {
+    "id": "rlm-07",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Raciocínio Lógico-Matemático",
+    "editalTopic": "4. Correlação de elementos",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 07 - Correlação de elementos",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7537&productId=895&lesson_id=97167"
+  },
+  {
+    "id": "rlm-08",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Raciocínio Lógico-Matemático",
+    "editalTopic": "1. Noções de lógica",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 08 - Noções de lógica",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7537&productId=895&lesson_id=97173"
+  },
+  {
+    "id": "rlm-09",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Raciocínio Lógico-Matemático",
+    "editalTopic": "1.1 Estruturas lógicas e diagramas lógicos",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 09 - Diagramas",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7537&productId=895&lesson_id=97165"
+  },
+  {
+    "id": "q300-01",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "1. LDB (Lei nº 9.394/1996)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 01 - LDB - Artigos 1 ao 20",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107175"
+  },
+  {
+    "id": "q300-02",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "1. LDB (Lei nº 9.394/1996)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 02 - LDB - Artigos 21 ao 31",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107179"
+  },
+  {
+    "id": "q300-03",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "1. LDB (Lei nº 9.394/1996)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 03 - LDB - Artigos 32 ao 57",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107180"
+  },
+  {
+    "id": "q300-04",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "1. LDB (Lei nº 9.394/1996)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 04 - LDB - Artigos 58 ao 69",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107181"
+  },
+  {
+    "id": "q300-05",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "1. LDB (Lei nº 9.394/1996)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 05 - LDB (Questões)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107182"
+  },
+  {
+    "id": "q300-06",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "1. LDB (Lei nº 9.394/1996)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 06 - LDB (Questões - Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107183"
+  },
+  {
+    "id": "q300-07",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "2. ECA (Lei nº 8.069/1990)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 07 - ECA - Artigo 1 ao 6 - Artigo 53 a 59",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=108593"
+  },
+  {
+    "id": "q300-08",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "2. ECA (Lei nº 8.069/1990)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 08 - ECA - Artigos 1 ao 6 e artigos 53 ao 59 (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107184"
+  },
+  {
+    "id": "q300-09",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "3. Constituição Federal (arts. 205–214)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 09 - Educação na CF de 88 - Artigos 206 ao 214",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107185"
+  },
+  {
+    "id": "q300-10",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "3. Constituição Federal (arts. 205–214)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 10 - Educação na CF de 88 - Artigos 206 ao 214 (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107186"
+  },
+  {
+    "id": "q300-11",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1.2 Projeto político-pedagógico (PPP)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 11 - Projeto Político Pedagógico",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107195"
+  },
+  {
+    "id": "q300-12",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1.2 Projeto político-pedagógico (PPP)",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 12 - Projeto Político Pedagógico (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107199"
+  },
+  {
+    "id": "q300-13",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1.1 Correntes do pensamento pedagógico",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 13 - Tendências pedagógicas",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=107200"
+  },
+  {
+    "id": "q300-14",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1.1 Correntes do pensamento pedagógico",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 14 - Tendências pedagógicas (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=108383"
+  },
+  {
+    "id": "q300-15",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1.1 Correntes do pensamento pedagógico",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 15 - Tendências pedagógicas (Parte 3)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=108384"
+  },
+  {
+    "id": "q300-16",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1.1 Correntes do pensamento pedagógico",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 16 - Tendências pedagógicas (Parte 4)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=108385"
+  },
+  {
+    "id": "q300-17",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.3 Contribuições de Piaget, Vygotsky e Wallon",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 17 - Piaget, Vygotsky e Wallon",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=108386"
+  },
+  {
+    "id": "q300-18",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.3 Contribuições de Piaget, Vygotsky e Wallon",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 18 - Piaget, Vygotsky e Wallon (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=108544"
+  },
+  {
+    "id": "q300-19",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.3 Contribuições de Piaget, Vygotsky e Wallon",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 19 - Piaget, Vygotsky e Wallon (Parte 3)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=108545"
+  },
+  {
+    "id": "q300-20",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4.4 Avaliação institucional e de aprendizagem",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 20 - Avaliações educacionais",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=110091"
+  },
+  {
+    "id": "q300-21",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4.4 Avaliação institucional e de aprendizagem",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 21 - Avaliações educacionais (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=110092"
+  },
+  {
+    "id": "q300-22",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4.4 Avaliação institucional e de aprendizagem",
+    "course": "300 QUESTÕES ESSENCIAIS — Prof. Jefferson Santiago",
+    "lessonTitle": "Aula 22 - Avaliações educacionais (Parte 3)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1007/aula?discipline_id=8158&productId=895&lesson_id=110093"
+  },
+  {
+    "id": "temas-01",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "5. Aspectos legais e políticos da educação",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 01 - Organização e estruturação da educação básica",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128402"
+  },
+  {
+    "id": "temas-02",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "5. Aspectos legais e políticos da educação",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 02 - Organização e estruturação da educação básica (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128380"
+  },
+  {
+    "id": "temas-03",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "2. A didática e o processo de ensino e aprendizagem",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 03 - Fundamentos da didática",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128381"
+  },
+  {
+    "id": "temas-04",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "2.3 A didática como fundamento epistemológico",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 04 - Fundamentos da didática (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128382"
+  },
+  {
+    "id": "temas-05",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1. História do pensamento pedagógico brasileiro",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 05 - Tendências pedagógicas",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128383"
+  },
+  {
+    "id": "temas-06",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1. História do pensamento pedagógico brasileiro",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 06 - Tendências pedagógicas (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128384"
+  },
+  {
+    "id": "temas-07",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4.4 Avaliação institucional, de desempenho e aprendizagem",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 07 - Avaliação de aprendizagem",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128385"
+  },
+  {
+    "id": "temas-08",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4.4 Avaliação institucional, de desempenho e aprendizagem",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 08 - Avaliação da aprendizagem (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128386"
+  },
+  {
+    "id": "temas-09",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1.2 Projeto político-pedagógico",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 09 - Projeto político pedagógico",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128392"
+  },
+  {
+    "id": "temas-10",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1.2 Projeto político-pedagógico",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 10 - Projeto político pedagógico (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128387"
+  },
+  {
+    "id": "temas-11",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4. Teorias do currículo",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 11 - Currículo",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128388"
+  },
+  {
+    "id": "temas-12",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4. Teorias do currículo",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 12 - Currículo (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128389"
+  },
+  {
+    "id": "temas-13",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4. Teorias do currículo",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 13 - Currículo (Parte 3)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128390"
+  },
+  {
+    "id": "temas-14",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4. Teorias do currículo",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 14 - Currículo (Parte 4)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128391"
+  },
+  {
+    "id": "temas-15",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.5 Psicologia do desenvolvimento",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 15 - Teóricos do desenvolvimento",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128397"
+  },
+  {
+    "id": "temas-16",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.5 Psicologia do desenvolvimento",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 16 - Teóricos do desenvolvimento (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128393"
+  },
+  {
+    "id": "temas-17",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.5 Psicologia do desenvolvimento",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 17 - Teóricos do desenvolvimento (Parte 3)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128395"
+  },
+  {
+    "id": "temas-18",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.5 Psicologia do desenvolvimento",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 18 - Teóricos do desenvolvimento (Parte 4)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128394"
+  },
+  {
+    "id": "temas-19",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.5 Psicologia do desenvolvimento",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 19 - Teóricos do desenvolvimento (Parte 5)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128396"
+  },
+  {
+    "id": "temas-20",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3. Principais teorias da aprendizagem",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 20 - Teorias de aprendizagem",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128398"
+  },
+  {
+    "id": "temas-21",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.1 Inatismo, behaviorismo, interacionismo, cognitivismo",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 21 - Teorias de aprendizagem (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128399"
+  },
+  {
+    "id": "temas-22",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.2 Bases epistemológicas das teorias de aprendizagem",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 22 - Teorias de aprendizagem (Parte 3)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128400"
+  },
+  {
+    "id": "temas-23",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.2 Bases epistemológicas das teorias de aprendizagem",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO",
+    "lessonTitle": "Aula 23 - Teorias de aprendizagem (Parte 4)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=9564&productId=895&lesson_id=128401"
+  },
+  {
+    "id": "did-01",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "5. Organização da educação brasileira",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 01 - Organização da Educação Brasileira",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97177"
+  },
+  {
+    "id": "did-02",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "5. Organização da educação brasileira",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 02 - Organização da Educação Brasileira (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97176"
+  },
+  {
+    "id": "did-03",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "2. ECA (Lei nº 8.069/1990)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 03 - Estatuto da Criança e Adolescência",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97201"
+  },
+  {
+    "id": "did-04",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "8 e 9. Novo FUNDEB (Leis 14.113/20 e 14.276/21)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 04 - Novo FUNDEB",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97200"
+  },
+  {
+    "id": "did-05",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "11. PNE (Lei nº 13.005/2014)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 05 - Plano Nacional de Educação",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97198"
+  },
+  {
+    "id": "did-06",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "Políticas Educacionais (Complementar)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 06 - Plano Estadual de Educação",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97197"
+  },
+  {
+    "id": "did-07",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "12. PME de Fortaleza (Lei nº 10.371/2015)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 07 - Plano Municipal de Educação",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97199"
+  },
+  {
+    "id": "did-08",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "14. Política da Educação Especial / Inclusiva",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 08 - Educação Inclusiva e Resolução CNE/CEB",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97196"
+  },
+  {
+    "id": "did-09",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "Temas Educacionais e Pedagógicos",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 09 - Conhecimentos Pedagógicos",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97192"
+  },
+  {
+    "id": "did-10",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3. Principais teorias da aprendizagem",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 10 - Teorias da Aprendizagem",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97191"
+  },
+  {
+    "id": "did-11",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3. Principais teorias da aprendizagem",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 11 - Teorias da Aprendizagem (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97175"
+  },
+  {
+    "id": "did-12",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1.1 Correntes do pensamento pedagógico",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 12 - Tendências Pedagógicas",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97195"
+  },
+  {
+    "id": "did-13",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1.1 Correntes do pensamento pedagógico",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 13 - Tendências Pedagógicas (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97194"
+  },
+  {
+    "id": "did-14",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.3 Contribuições de Piaget",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 14 - Jean Piaget",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97193"
+  },
+  {
+    "id": "did-15",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "3.3 Contribuições de Vygotsky",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 15 - Lev Vygotsky",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97190"
+  },
+  {
+    "id": "did-16",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4. Teorias do currículo",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 16 - Currículo Parte I",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97188"
+  },
+  {
+    "id": "did-17",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4. Teorias do currículo",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 17 - Currículo Parte II",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97186"
+  },
+  {
+    "id": "did-18",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4. Teorias do currículo",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 18 - Currículo Parte III",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97187"
+  },
+  {
+    "id": "did-19",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4.1 Acesso, permanência e papel da escola",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 19 - Função Social da Escola",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97185"
+  },
+  {
+    "id": "did-20",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "2. A didática e o processo de ensino e aprendizagem",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 20 - Didática",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97183"
+  },
+  {
+    "id": "did-21",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4. Teorias do currículo / Diretrizes",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 21 - Currículos Oficiais",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97182"
+  },
+  {
+    "id": "did-22",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "13. Resolução CNE/CP nº 2/2017 (BNCC)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 22 - Base Curricular Comum",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97184"
+  },
+  {
+    "id": "did-23",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "13. BNCC e Competências",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 23 - Base Curricular Comum e Competências BNCC",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97181"
+  },
+  {
+    "id": "did-24",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1. História do pensamento pedagógico",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 24 - Pensadores modernos",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97180"
+  },
+  {
+    "id": "did-25",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "1. História do pensamento pedagógico",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 25 - Pensadores modernos (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97179"
+  },
+  {
+    "id": "did-26",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Legislação Básica da Educação",
+    "editalTopic": "10. LC nº 169/2014 (Fortaleza: Gestão Democrática e Magistério)",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 26 - Lei Complementar 169/2014",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97174"
+  },
+  {
+    "id": "did-27",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "2.1 e 4.3 Planejamento educacional",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 27 - Planejamento",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97189"
+  },
+  {
+    "id": "did-28",
+    "block": "Conhecimentos Básicos",
+    "discipline": "Temas Pedagógicos e Didática",
+    "editalTopic": "4.4 Avaliação institucional e de aprendizagem",
+    "course": "PROFESSOR EFETIVO DE FORTALEZA: PEDAGOGO — Didática e Legislação",
+    "lessonTitle": "Aula 28 - Avaliação",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1016/aula?discipline_id=7538&productId=895&lesson_id=97178"
+  },
+  {
+    "id": "ef-niz-01",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "8. Crescimento e desenvolvimento",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 01 - Fase de desenvolvimento motor",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=105669"
+  },
+  {
+    "id": "ef-niz-02",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "8. Crescimento e desenvolvimento",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 02 - Fase de desenvolvimento motor (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=105670"
+  },
+  {
+    "id": "ef-niz-03",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "3. Processo ensino e aprendizagem na Educação Física",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 03 - Processo de ensino - aprendizagem",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=105671"
+  },
+  {
+    "id": "ef-niz-04",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "3. Processo ensino e aprendizagem na Educação Física",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 04 - Processo de ensino - aprendizagem (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=105672"
+  },
+  {
+    "id": "ef-niz-05",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "5. Educação Física e sociedade",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 05 - Educação para o lazer",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=105673"
+  },
+  {
+    "id": "ef-niz-06",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "6. Fundamentos didático-pedagógicos da EF",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 06 - Jogo - conceito e valor",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=105674"
+  },
+  {
+    "id": "ef-niz-07",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "6. Fundamentos didático-pedagógicos da EF",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 07 - Diferentes abordagens pedagógicas",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=105675"
+  },
+  {
+    "id": "ef-niz-08",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "6. Fundamentos didático-pedagógicos da EF",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 08 - Diferentes abordagens (Parte 2)",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=105676"
+  },
+  {
+    "id": "ef-niz-09",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "3 e 6. Objetivos e conteúdos por faixa etária",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 09 - Objetivos e conteúdos em função do desenvolvimento da criança e adolescente",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=105677"
+  },
+  {
+    "id": "ef-niz-10",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "2. EF como linguagem e 12. Cultura e Educação Física",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 10 - Cultura corporal",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=105678"
+  },
+  {
+    "id": "ef-niz-11",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "9. Aspectos da aprendizagem motora",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 11 - Psicomotricidade",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=105679"
+  },
+  {
+    "id": "ef-niz-12",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "1 e 10. Aspectos sócio-históricos e currículo crítico",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 12 - Educação Física crítica, pós-crítica",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=109502"
+  },
+  {
+    "id": "ef-niz-13",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Modular Nizan)",
+    "editalTopic": "9. Aspectos da aprendizagem motora",
+    "course": "MODULAR - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Guilherme Nizan)",
+    "lessonTitle": "Aula 13 - Aprendizagem motora e cognitiva",
+    "phase": "Fase 1 (Sem. 1–8)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/998/aula?discipline_id=8073&productId=895&lesson_id=109503"
+  },
+  {
+    "id": "ef-imp-01",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Banca IMPARH)",
+    "editalTopic": "15. BNCC da Educação Física (Questões IMPARH)",
+    "course": "DOMINANDO A BANCA - ED. FÍSICA (Módulo IMPARH)",
+    "lessonTitle": "Aula 01 - BNCC - Exercícios",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1041/aula?discipline_id=8723&productId=895&lesson_id=115412"
+  },
+  {
+    "id": "ef-imp-02",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Banca IMPARH)",
+    "editalTopic": "8. Crescimento e desenvolvimento (Questões IMPARH)",
+    "course": "DOMINANDO A BANCA - ED. FÍSICA (Módulo IMPARH)",
+    "lessonTitle": "Aula 02 - Fases do desenvolvimento motor - Exercícios",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1041/aula?discipline_id=8723&productId=895&lesson_id=115413"
+  },
+  {
+    "id": "ef-imp-03",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Banca IMPARH)",
+    "editalTopic": "6. Fundamentos didático-pedagógicos (Questões IMPARH)",
+    "course": "DOMINANDO A BANCA - ED. FÍSICA (Módulo IMPARH)",
+    "lessonTitle": "Aula 03 - Tendências e abordagens pedagógicas na EF - Exercícios",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1041/aula?discipline_id=8723&productId=895&lesson_id=115414"
+  },
+  {
+    "id": "ef-imp-04",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Banca IMPARH)",
+    "editalTopic": "7. Atividade física e saúde (Questões IMPARH)",
+    "course": "DOMINANDO A BANCA - ED. FÍSICA (Módulo IMPARH)",
+    "lessonTitle": "Aula 04 - Atividade física e saúde - Exercícios",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1041/aula?discipline_id=8723&productId=895&lesson_id=115415"
+  },
+  {
+    "id": "ef-imp-05",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Banca IMPARH)",
+    "editalTopic": "13. Competição e cooperação no cenário escolar (Questões IMPARH)",
+    "course": "DOMINANDO A BANCA - ED. FÍSICA (Módulo IMPARH)",
+    "lessonTitle": "Aula 05 - Aspectos da competição e cooperação escolar - Exercícios",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1041/aula?discipline_id=8723&productId=895&lesson_id=115416"
+  },
+  {
+    "id": "ef-sau-01",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "1. Histórico da Educação Física",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 01 - História e Legitimação da Educação Física",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155412"
+  },
+  {
+    "id": "ef-sau-02",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "10 e 11. Aspectos sócio-históricos e Política educacional",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 02 - História e Legitimação da EF: Marcos Legais",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155447"
+  },
+  {
+    "id": "ef-sau-03",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "6. Fundamentos didático-pedagógicos da EF",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 03 - História e Legitimação da EF: Tendências Pedagógicas",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155617"
+  },
+  {
+    "id": "ef-sau-04",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "6. Fundamentos didático-pedagógicos da EF",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 04 - História e Legitimação da EF: Abordagens",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155618"
+  },
+  {
+    "id": "ef-sau-05",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "1 e 6. Histórico e Abordagens (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 05 - Resolução de Exercícios: História e Abordagens",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155643"
+  },
+  {
+    "id": "ef-sau-06",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "15. BNCC da Educação Física",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 06 - Educação Física na BNCC (Visão Geral)",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155644"
+  },
+  {
+    "id": "ef-sau-07",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "14 e 15. PCNs e BNCC Ensino Fundamental",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 07 - Educação Física na BNCC: Ensino Fundamental - Parte I",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155645"
+  },
+  {
+    "id": "ef-sau-08",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "14 e 15. PCNs e BNCC Ensino Fundamental",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 08 - Educação Física na BNCC: Ensino Fundamental - Parte II",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155647"
+  },
+  {
+    "id": "ef-sau-09",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "15. BNCC da Educação Física",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 09 - Educação Física na BNCC: Ensino Médio",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155665"
+  },
+  {
+    "id": "ef-sau-10",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "15. BNCC (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 10 - Resolução de Exercícios: BNCC - Ensino Médio",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155666"
+  },
+  {
+    "id": "ef-sau-11",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "3 e 11. Processo ensino-aprendizagem e Política educacional",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 11 - Educação Física no Ensino Médio",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155679"
+  },
+  {
+    "id": "ef-sau-12",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "3 e 11. EF no Ensino Médio (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 12 - Resolução de Exercícios: Ensino Médio",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155680"
+  },
+  {
+    "id": "ef-sau-13",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "3 e 6. Planejamento e didática em EF",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 13 - Planejamento da Educação Física",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155699"
+  },
+  {
+    "id": "ef-sau-14",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "3 e 6. Planejamento em EF (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 14 - Resolução de Exercícios: Planejamento da Educação Física",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155700"
+  },
+  {
+    "id": "ef-sau-15",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "4. Avaliação em Educação Física",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 15 - Avaliação em Educação Física",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155703"
+  },
+  {
+    "id": "ef-sau-16",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "4. Avaliação em Educação Física (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 16 - Resolução de Exercícios: Avaliação em Educação Física",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155705"
+  },
+  {
+    "id": "ef-sau-17",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "8. Crescimento e desenvolvimento",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 17 - Crescimento, Maturação e Desenvolvimento",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155720"
+  },
+  {
+    "id": "ef-sau-18",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "8. Crescimento e desenvolvimento (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 18 - Resolução de Exercícios: Crescimento, Maturação e Desenvolvimento",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=155721"
+  },
+  {
+    "id": "ef-sau-19",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "6. Fundamentos didático-pedagógicos da EF",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 19 - Didática e Técnicas de Ensino Para a EF no Ensino Médio",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165269"
+  },
+  {
+    "id": "ef-sau-20",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "6. Métodos e estilos de ensino (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 20 - Resolução de Exercícios: Métodos, Modelos e Estilos de Ensino",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165300"
+  },
+  {
+    "id": "ef-sau-21",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "8 e 9. Desenvolvimento e aprendizagem motora",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 21 - Fases do Desenvolvimento Motor",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165330"
+  },
+  {
+    "id": "ef-sau-22",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "8 e 9. Desenvolvimento motor (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 22 - Resolução de Exercícios: Fases do Desenvolvimento Motor",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165331"
+  },
+  {
+    "id": "ef-sau-23",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "7. Atividade física e saúde",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 23 - Letramento Físico",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165349"
+  },
+  {
+    "id": "ef-sau-24",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "7. Atividade física e saúde (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 24 - Resolução de Exercícios: Letramento Físico",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165350"
+  },
+  {
+    "id": "ef-sau-25",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "7. Atividade física e saúde (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 25 - Resolução de Exercícios: Estilo de Vida Ativo e Promoção da Saúde (Parte I)",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165351"
+  },
+  {
+    "id": "ef-sau-26",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "7. Atividade física e saúde (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 26 - Resolução de Exercícios: Estilo de Vida Ativo e Promoção da Saúde (Parte II)",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165352"
+  },
+  {
+    "id": "ef-sau-27",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "14 e 15. Competências e habilidades (PCNs/BNCC)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 27 - Ensino Baseado em Competências",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165362"
+  },
+  {
+    "id": "ef-sau-28",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "14 e 15. Competências em EF (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 28 - Resolução de Exercícios: Ensino Baseado em Competências",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165363"
+  },
+  {
+    "id": "ef-sau-29",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "11. Política educacional e Educação Inclusiva na EF",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 29 - Inclusão das Pessoas com Deficiência e Neurodivergentes",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165393"
+  },
+  {
+    "id": "ef-sau-30",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "11. Inclusão na EF (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 30 - Resolução de Exercícios: Inclusão PcD e Neurodivergentes",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165394"
+  },
+  {
+    "id": "ef-sau-31",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "7. Atividade física e saúde",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 31 - Atividade Física e Saúde Mental",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165400"
+  },
+  {
+    "id": "ef-sau-32",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "7. Atividade física e saúde (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 32 - Resolução de Exercícios: Atividade Física e Saúde Mental (Parte I)",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165401"
+  },
+  {
+    "id": "ef-sau-33",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "7. Atividade física e saúde (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 33 - Resolução de Exercícios: Atividade Física e Saúde Mental (Parte II)",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=165402"
+  },
+  {
+    "id": "ef-sau-34",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "3, 6 e 13. Didática e esporte escolar",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 34 - Pedagogia do Esporte",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166073"
+  },
+  {
+    "id": "ef-sau-35",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "3, 6 e 13. Pedagogia do Esporte (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 35 - Resolução de Exercícios: Pedagogia do Esporte",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166074"
+  },
+  {
+    "id": "ef-sau-36",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "11. Política educacional e Educação Física",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 36 - Educação Física nas Escolas de Tempo Integral",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166078"
+  },
+  {
+    "id": "ef-sau-37",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "11. Política educacional (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 37 - Resolução de Exercícios: EF nas Escolas de Tempo Integral",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166079"
+  },
+  {
+    "id": "ef-sau-38",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "5 e 11. EF, sociedade e marcos internacionais",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 38 - Carta Internacional de EF, AF e Esporte",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166094"
+  },
+  {
+    "id": "ef-sau-39",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "5 e 11. Carta Internacional (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 39 - Resolução de Exercícios: Carta Internacional de EF, AF e Esporte",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166096"
+  },
+  {
+    "id": "ef-sau-40",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "15. Documento Referencial Curricular do Ceará (DCRC)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 40 - Documento Curricular Referencial do Ceará (DCRC) - Parte I",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166107"
+  },
+  {
+    "id": "ef-sau-41",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "15. Documento Referencial Curricular do Ceará (DCRC)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 41 - Documento Curricular Referencial do Ceará (DCRC) - Parte II",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166108"
+  },
+  {
+    "id": "ef-sau-42",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "15. DCRC Ceará (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 42 - Resolução de Exercícios: DCRC Ceará",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166109"
+  },
+  {
+    "id": "ef-sau-43",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "7 e 9. Saúde e competência motora",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 43 - Percepção de Competência Motora e Redução do Comportamento Sedentário",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166198"
+  },
+  {
+    "id": "ef-sau-44",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "7 e 9. Saúde e competência motora (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 44 - Resolução de Exercícios: Competência Motora e Comportamento Sedentário",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166199"
+  },
+  {
+    "id": "ef-sau-45",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "5 e 13. EF, sociedade, competição e cooperação",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 45 - Cultura de Paz e Fair Play",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166207"
+  },
+  {
+    "id": "ef-sau-46",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "5 e 13. Fair Play (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 46 - Resolução de Exercícios: Cultura de Paz e Fair Play",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166208"
+  },
+  {
+    "id": "ef-sau-47",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "13. Competição e cooperação no cenário escolar",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 47 - Ações Planejadas Para o Ensino dos Esportes e Competição Escolar",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166212"
+  },
+  {
+    "id": "ef-sau-48",
+    "block": "Conhecimentos Específicos",
+    "discipline": "Educação Física (Saulo Bezerra)",
+    "editalTopic": "13. Competição escolar (Exercícios)",
+    "course": "SEDUC - ESPECÍFICA DE EDUCAÇÃO FÍSICA (Prof. Saulo Bezerra)",
+    "lessonTitle": "Aula 48 - Resolução de Exercícios: Ensino dos Esportes e Competição Escolar",
+    "phase": "Fase 2 (Sem. 9–12)",
+    "url": "https://educacao.tiradentesonline.com.br/perfil/meu-curso/1237/aula?discipline_id=11567&productId=895&lesson_id=166213"
+  }
+];
+
+    const WEEKLY_ROUTINE = [
+      { day: 'Segunda-feira', b1: 'Língua Portuguesa (60 min)', b2: 'Educação Física Específica (60 min)', b3: 'Resolução de Questões (30 min)' },
+      { day: 'Terça-feira', b1: 'Legislação Educacional (60 min)', b2: 'Temas Pedagógicos / Didática (60 min)', b3: 'Resolução de Questões (30 min)' },
+      { day: 'Quarta-feira', b1: 'Raciocínio Lógico (60 min)', b2: 'Educação Física Específica (60 min)', b3: 'Resolução de Questões (30 min)' },
+      { day: 'Quinta-feira', b1: 'Educação Física Específica (75 min)', b2: 'Legislação Municipal / Lei Seca (45 min)', b3: 'Resolução de Questões (30 min)' },
+      { day: 'Sexta-feira', b1: 'Língua Portuguesa (60 min)', b2: 'Temas Pedagógicos / Didática (60 min)', b3: 'Revisão da Semana (30 min)' },
+      { day: 'Sábado', b1: 'Revisão Ativa + Questões IMPARH (90 min)', b2: 'Treino de Plano de Aula (30 min a partir da Sem. 9)', b3: 'Caderno de Erros (30 min)' },
+      { day: 'Domingo', b1: 'Descanso estratégico', b2: 'Simulado Quinzenal (a cada 2 semanas)', b3: 'Ajuste de metas da semana' }
+    ];
+
+    const WEEKS = [
+      { id: 'w01', phase: 'Fase 1 • Base Teórica', title: 'Semana 01', goal: 'Modular EF (Aulas 01–02) + Português Teoria (início) + LDB (Aulas 01–03).' },
+      { id: 'w02', phase: 'Fase 1 • Base Teórica', title: 'Semana 02', goal: 'Modular EF (Aulas 03–05) + Raciocínio Lógico (Aulas 01–05) + LDB (Aulas 04–06).' },
+      { id: 'w03', phase: 'Fase 1 • Base Teórica', title: 'Semana 03', goal: 'Modular EF (Aulas 06–08) + ECA (Aulas 07–08) + Didática Teoria.' },
+      { id: 'w04', phase: 'Fase 1 • Base Teórica', title: 'Semana 04', goal: 'Modular EF (Aulas 09–10) + CF/88 (Aulas 09–10) + Português Teoria.' },
+      { id: 'w05', phase: 'Fase 1 • Base Teórica', title: 'Semana 05', goal: 'Modular EF (Aulas 11–13) + Raciocínio Lógico (Exercícios) + PPP (Aulas 11–12).' },
+      { id: 'w06', phase: 'Fase 1 • Base Teórica', title: 'Semana 06', goal: 'Tendências Pedagógicas (Aulas 13–16) + Português Teoria + Metodologias Ativas.' },
+      { id: 'w07', phase: 'Fase 1 • Base Teórica', title: 'Semana 07', goal: 'Piaget, Vygotsky e Wallon (Aulas 17–19) + Didática Exercícios + 1º Simulado.' },
+      { id: 'w08', phase: 'Fase 1 • Base Teórica', title: 'Semana 08', goal: 'Avaliações (Aulas 20–22) + Fechamento de Português Teoria + Revisão Fase 1.' },
+      { id: 'w09', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 09', goal: 'Saulo Bezerra (BNCC e DCRC Ceará) + LC 169/2014 (Lei Seca) + 1º Treino Didática.' },
+      { id: 'w10', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 10', goal: 'Saulo Bezerra (Avaliação, Saúde e Inclusão) + PME Fortaleza + Bônus IMPARH Português.' },
+      { id: 'w11', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 11', goal: 'Dominando a Banca Ed. Física (Módulo IMPARH completo: Aulas 01–05) + Novo FUNDEB/PNE.' },
+      { id: 'w12', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 12', goal: 'Saulo Bezerra (História, Esporte, Tempo Integral) + Dominando a Banca Português.' },
+      { id: 'w13', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 13', goal: 'Prova anterior IMPARH 2022 completa + Caderno de Erros + 2 aulas simuladas (15 min).' },
+      { id: 'w14', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 14', goal: 'Caderno Extra 300 Questões Fortaleza + Revisão de Legislação + 2 aulas simuladas.' },
+      { id: 'w15', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 15', goal: 'Simulado cronometrado (60 questões) + Revisão intensiva BNCC/DCRC e Didática.' },
+      { id: 'w16', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 16', goal: 'Revisão leve do Caderno de Erros, lei seca final e 2 simulações completas com arguição.' }
+    ];
+
+    const STORAGE_KEY = 'sme_fortaleza_ef_v2';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            topics: parsed.topics || {},
+            weeks: parsed.weeks || {}
+          };
+        }
+      } catch (e) {
+        // ignore storage errors
+      }
+      return { topics: {}, weeks: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    let state = loadState();
+
+    function getTopicState(id) {
+      if (!state.topics[id]) {
+        state.topics[id] = { watched: false, reviewed: false, questions: 0 };
+      }
+      return state.topics[id];
+    }
+
+    function updateKPIs() {
+      let watched = 0;
+      let reviewed = 0;
+      let questions = 0;
+      TOPICS.forEach((t) => {
+        const st = getTopicState(t.id);
+        if (st.watched) watched += 1;
+        if (st.reviewed) reviewed += 1;
+        questions += Number(st.questions) || 0;
+      });
+      const weeksDone = WEEKS.filter((w) => Boolean(state.weeks[w.id])).length;
+      const pct = Math.round((watched / TOPICS.length) * 100);
+
+      document.getElementById('kpiWatched').textContent = `${watched} / ${TOPICS.length}`;
+      document.getElementById('kpiPercent').textContent = `${pct}%`;
+      document.getElementById('kpiProgressBar').style.width = `${pct}%`;
+      document.getElementById('kpiReviewed').textContent = `${reviewed} / ${TOPICS.length}`;
+      document.getElementById('kpiQuestions').textContent = `${questions}`;
+      document.getElementById('kpiWeeks').textContent = `${weeksDone} / ${WEEKS.length}`;
+    }
+
+    function renderTopics() {
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const blockFilter = document.getElementById('filterBlock').value;
+      const discFilter = document.getElementById('filterDiscipline').value;
+      const statusFilter = document.getElementById('filterStatus').value;
+
+      const filtered = TOPICS.filter((t) => {
+        const st = getTopicState(t.id);
+        if (blockFilter !== 'all' && t.block !== blockFilter) return false;
+        if (discFilter !== 'all' && t.discipline !== discFilter) return false;
+        if (statusFilter === 'pending' && st.watched) return false;
+        if (statusFilter === 'watched' && !st.watched) return false;
+        if (statusFilter === 'unreviewed' && st.reviewed) return false;
+        if (search) {
+          const hay = `${t.discipline} ${t.editalTopic} ${t.course} ${t.lessonTitle} ${t.phase}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('resultsCounter').textContent = `Exibindo ${filtered.length} de ${TOPICS.length} aulas`;
+
+      const container = document.getElementById('topicsContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-slate-500">Nenhum tópico encontrado com os filtros atuais.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((t) => {
+        const st = getTopicState(t.id);
+        const badgeColor = t.block === 'Conhecimentos Básicos'
+          ? 'bg-sky-50 text-sky-700 border-sky-200'
+          : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        const cardBorder = st.watched ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-white';
+
+        return `
+          <article class="rounded-xl border ${cardBorder} p-4 shadow-sm transition">
+            <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+              <div class="space-y-2 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${badgeColor}">${t.discipline}</span>
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${t.phase}</span>
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${t.lessonTitle}</h3>
+                <div class="text-xs sm:text-sm text-slate-700 bg-slate-50 border border-slate-200/80 rounded-lg p-3 space-y-1">
+                  <p><span class="font-semibold text-slate-900">Assunto do Edital:</span> ${t.editalTopic}</p>
+                  <p><span class="font-semibold text-slate-900">Curso:</span> ${t.course}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-row flex-wrap lg:flex-col items-center lg:items-end justify-between gap-3 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                <a href="${t.url}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white transition">
+                  Ir para a Aula ↗
+                </a>
+
+                <div class="flex items-center gap-4">
+                  <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" data-action="watched" data-id="${t.id}" ${st.watched ? 'checked' : ''}
+                           class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+                    Assistido
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" data-action="reviewed" data-id="${t.id}" ${st.reviewed ? 'checked' : ''}
+                           class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                    Revisado
+                  </label>
+                </div>
+
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600">
+                  Questões:
+                  <input type="number" min="0" max="9999" data-action="questions" data-id="${t.id}" value="${st.questions}"
+                         class="w-16 px-2 py-1 text-xs font-bold text-slate-900 border border-slate-300 rounded-md text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </label>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderWeeklyRoutine() {
+      const tbody = document.getElementById('weeklyRoutineBody');
+      tbody.innerHTML = WEEKLY_ROUTINE.map((r) => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-2.5 px-3 font-semibold text-slate-900 whitespace-nowrap">${r.day}</td>
+          <td class="py-2.5 px-3 text-slate-700">${r.b1}</td>
+          <td class="py-2.5 px-3 text-slate-700">${r.b2}</td>
+          <td class="py-2.5 px-3 text-slate-700">${r.b3}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderWeeks() {
+      const container = document.getElementById('weeksContainer');
+      container.innerHTML = WEEKS.map((w) => {
+        const done = Boolean(state.weeks[w.id]);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border ${done ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'} cursor-pointer transition hover:border-slate-300">
+            <input type="checkbox" data-week-id="${w.id}" ${done ? 'checked' : ''}
+                   class="mt-1 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0" />
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold text-slate-900">${w.title}</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${w.phase}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600">${w.goal}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.toggle('tab-active', b.dataset.tab === target);
+          b.classList.toggle('tab-inactive', b.dataset.tab !== target);
+        });
+        document.getElementById('panel-edital').classList.toggle('hidden', target !== 'edital');
+        document.getElementById('panel-cronograma').classList.toggle('hidden', target !== 'cronograma');
+        document.getElementById('panel-metodo').classList.toggle('hidden', target !== 'metodo');
+      });
+    });
+
+    // Filters
+    document.getElementById('searchInput').addEventListener('input', renderTopics);
+    document.getElementById('filterBlock').addEventListener('change', renderTopics);
+    document.getElementById('filterDiscipline').addEventListener('change', renderTopics);
+    document.getElementById('filterStatus').addEventListener('change', renderTopics);
+
+    // Delegation for Topic controls
+    document.getElementById('topicsContainer').addEventListener('change', (e) => {
+      const el = e.target;
+      const id = el.dataset.id;
+      const action = el.dataset.action;
+      if (!id || !action) return;
+      const st = getTopicState(id);
+      if (action === 'watched') st.watched = el.checked;
+      if (action === 'reviewed') st.reviewed = el.checked;
+      if (action === 'questions') st.questions = Math.max(0, parseInt(el.value, 10) || 0);
+      saveState();
+      updateKPIs();
+      if (action === 'watched') renderTopics();
+    });
+
+    // Delegation for Weeks checkboxes
+    document.getElementById('weeksContainer').addEventListener('change', (e) => {
+      const weekId = e.target.dataset.weekId;
+      if (!weekId) return;
+      state.weeks[weekId] = e.target.checked;
+      saveState();
+      updateKPIs();
+      renderWeeks();
+    });
+
+    // Reset Modal
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('btnResetModal').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+    });
+    document.getElementById('btnCancelReset').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+    });
+    document.getElementById('btnConfirmReset').addEventListener('click', () => {
+      state = { topics: {}, weeks: {} };
+      saveState();
+      updateKPIs();
+      renderTopics();
+      renderWeeks();
+      resetModal.classList.add('hidden');
+    });
+
+    // Init
+    updateKPIs();
+    renderTopics();
+    renderWeeklyRoutine();
+    renderWeeks();
+  </script>
+</body>
+</html>
