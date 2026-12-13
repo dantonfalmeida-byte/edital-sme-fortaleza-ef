@@ -123,6 +123,9 @@
       <button type="button" data-tab="cronograma" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-sm font-semibold transition">
         Cronograma Interativo (16 Semanas)
       </button>
+      <button type="button" data-tab="questoes" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-sm font-semibold transition">
+        Resolução de Questões (60)
+      </button>
       <button type="button" data-tab="metodo" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-sm font-semibold transition">
         Como Estudar &amp; Prova Prática
       </button>
@@ -249,7 +252,91 @@
       </div>
     </section>
 
-    <!-- TAB 3: MÉTODO & PROVA PRÁTICA -->
+    <!-- TAB 3: RESOLUÇÃO DE QUESTÕES -->
+    <section id="panel-questoes" class="hidden space-y-6">
+      <!-- Painel de Desempenho nas Questões -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Respondidas</p>
+          <p id="quizKpiAnswered" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 60</p>
+          <p id="quizKpiRate" class="text-xs text-slate-500 mt-0.5">Aproveitamento: —</p>
+        </div>
+        <div class="bg-white rounded-xl border border-emerald-200 p-4 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wide text-emerald-700">Acertos</p>
+          <p id="quizKpiCorrect" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+          <p class="text-xs text-slate-500 mt-0.5">Respostas corretas</p>
+        </div>
+        <div class="bg-white rounded-xl border border-rose-200 p-4 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wide text-rose-700">Erros</p>
+          <p id="quizKpiWrong" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
+          <p class="text-xs text-slate-500 mt-0.5">Para revisar no Caderno</p>
+        </div>
+        <div class="bg-white rounded-xl border border-emerald-200 bg-emerald-50/30 p-4 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wide text-emerald-700">Assunto que Mais Acertou</p>
+          <p id="quizBestSubject" class="text-sm font-extrabold text-slate-900 mt-1 leading-snug">Responda para ver</p>
+          <p id="quizBestDetail" class="text-xs text-emerald-700 mt-0.5">—</p>
+        </div>
+        <div class="bg-white rounded-xl border border-rose-200 bg-rose-50/30 p-4 shadow-sm col-span-2 lg:col-span-1">
+          <p class="text-xs font-semibold uppercase tracking-wide text-rose-700">Assunto que Mais Errou</p>
+          <p id="quizWorstSubject" class="text-sm font-extrabold text-slate-900 mt-1 leading-snug">Responda para ver</p>
+          <p id="quizWorstDetail" class="text-xs text-rose-700 mt-0.5">—</p>
+        </div>
+      </div>
+
+      <!-- Desempenho por Assunto (Expandível / Visível quando houver respostas) -->
+      <div id="quizStatsPanel" class="hidden bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Desempenho por Assunto</h3>
+            <p class="text-xs text-slate-500">Clique em qualquer assunto abaixo para filtrar e treinar suas questões.</p>
+          </div>
+          <button id="btnTrainWrong" type="button"
+                  class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition w-fit">
+            Treinar Só as que Errei
+          </button>
+        </div>
+        <div id="quizStatsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Filtros e Controles do Banco de Questões -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
+        <div class="flex flex-wrap gap-2 items-center flex-1">
+          <select id="quizFilterDiscipline" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Todas as Disciplinas (60)</option>
+            <option value="Língua Portuguesa">Língua Portuguesa (10)</option>
+            <option value="Raciocínio Lógico">Raciocínio Lógico (6)</option>
+            <option value="Legislação Educacional">Legislação Educacional e Local (10)</option>
+            <option value="Temas Pedagógicos e Didática">Temas Pedagógicos e Didática (10)</option>
+            <option value="Educação Física">Educação Física — Específica (24)</option>
+          </select>
+          <select id="quizFilterSubject" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Todos os Assuntos</option>
+          </select>
+          <select id="quizFilterStatus" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Todas as Questões</option>
+            <option value="unanswered">Não respondidas</option>
+            <option value="wrong">Somente as que errei</option>
+            <option value="correct">Somente as que acertei</option>
+          </select>
+          <button id="btnShuffleQuiz" type="button"
+                  class="px-3 py-2 text-xs font-bold rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 transition">
+            🔀 Misturar Questões
+          </button>
+          <button id="btnResetQuizOnly" type="button"
+                  class="px-3 py-2 text-xs font-bold rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+            Limpar Respostas
+          </button>
+        </div>
+        <div id="quizCounter" class="text-xs font-medium text-slate-500">
+          Exibindo 60 de 60 questões
+        </div>
+      </div>
+
+      <!-- Lista de Questões -->
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 4: MÉTODO & PROVA PRÁTICA -->
     <section id="panel-metodo" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Etapas do Concurso -->
@@ -313,81 +400,6 @@
     </section>
   </main>
 
-  <!-- In-Site Video Player Modal -->
-  <div id="videoModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-slate-900 text-white rounded-2xl w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden border border-slate-700 shadow-2xl">
-      <!-- Player Header -->
-      <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-2 shrink-0">
-        <div class="space-y-1 min-w-0">
-          <div id="playerBadges" class="flex flex-wrap items-center gap-1.5"></div>
-          <h3 id="playerTitle" class="text-sm sm:text-base font-extrabold text-white truncate">Carregando aula...</h3>
-          <p id="playerMeta" class="text-xs text-slate-400 truncate"></p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button id="btnPlayerPopout" type="button"
-                  title="Abre a aula em uma janela lateral compacta caso o navegador bloqueie login dentro do iframe"
-                  class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
-            ⧉ Janela Lateral
-          </button>
-          <a id="btnPlayerExternal" href="#" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
-            Abrir Externo ↗
-          </a>
-          <button id="btnClosePlayer" type="button"
-                  class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition">
-            ✕ Fechar
-          </button>
-        </div>
-      </div>
-
-      <!-- Alignment / Login Info Strip -->
-      <div id="playerNotice" class="px-4 py-2 bg-slate-900 border-b border-slate-800 text-[11px] sm:text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <span id="playerAlignmentText"></span>
-        <span class="text-slate-400">Dica: se o navegador bloquear cookies de login no player embutido, clique em <strong>Janela Lateral</strong>.</span>
-      </div>
-
-      <!-- Embedded Iframe -->
-      <div class="relative flex-1 bg-black">
-        <iframe id="playerIframe" src="about:blank"
-                class="w-full h-full border-0"
-                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                allowfullscreen
-                referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-
-      <!-- Bottom Progress & Navigation Bar -->
-      <div class="px-4 py-3 bg-slate-950 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
-        <div class="flex flex-wrap items-center gap-4">
-          <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-100 cursor-pointer select-none">
-            <input id="playerWatched" type="checkbox"
-                   class="w-4 h-4 rounded border-slate-600 bg-slate-800 text-emerald-500 focus:ring-emerald-500" />
-            Assistido
-          </label>
-          <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-100 cursor-pointer select-none">
-            <input id="playerReviewed" type="checkbox"
-                   class="w-4 h-4 rounded border-slate-600 bg-slate-800 text-indigo-500 focus:ring-indigo-500" />
-            Revisado
-          </label>
-          <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300">
-            Questões:
-            <input id="playerQuestions" type="number" min="0" max="9999" value="0"
-                   class="w-16 px-2 py-1 text-xs font-bold text-white bg-slate-800 border border-slate-700 rounded-md text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          </label>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="btnPlayerPrev" type="button"
-                  class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 disabled:opacity-40 transition">
-            ◀ Aula Anterior
-          </button>
-          <button id="btnPlayerNext" type="button"
-                  class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-40 transition">
-            Próxima Aula ▶
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- In-page Reset Confirmation Modal -->
   <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
@@ -400,6 +412,7 @@
     </div>
   </div>
 
+  <script src="./questions.js"></script>
   <script>
     const TOPICS = [
   {
@@ -2608,13 +2621,14 @@
             topics: parsed.topics || {},
             weeks: parsed.weeks || {},
             tasks: parsed.tasks || {},
+            quizAnswers: parsed.quizAnswers || {},
             selectedWeek: parsed.selectedWeek || null
           };
         }
       } catch (e) {
         // ignore storage errors
       }
-      return { topics: {}, weeks: {}, tasks: {}, selectedWeek: null };
+      return { topics: {}, weeks: {}, tasks: {}, quizAnswers: {}, selectedWeek: null };
     }
 
     function saveState() {
@@ -2699,7 +2713,16 @@
       });
       document.getElementById('panel-edital').classList.toggle('hidden', target !== 'edital');
       document.getElementById('panel-cronograma').classList.toggle('hidden', target !== 'cronograma');
+      document.getElementById('panel-questoes').classList.toggle('hidden', target !== 'questoes');
       document.getElementById('panel-metodo').classList.toggle('hidden', target !== 'metodo');
+    }
+
+    function mapLessonToQuizDiscipline(t) {
+      if (t.discipline.startsWith('Língua Portuguesa')) return 'Língua Portuguesa';
+      if (t.discipline.startsWith('Raciocínio')) return 'Raciocínio Lógico';
+      if (t.discipline.startsWith('Legislação')) return 'Legislação Educacional';
+      if (t.discipline.startsWith('Temas Pedagógicos')) return 'Temas Pedagógicos e Didática';
+      return 'Educação Física';
     }
 
     function updateKPIs() {
@@ -2712,6 +2735,8 @@
         if (st.reviewed) reviewed += 1;
         questions += Number(st.questions) || 0;
       });
+      const quizDone = Object.keys(state.quizAnswers || {}).length;
+      const totalQuestions = questions + quizDone;
       const weeksDone = WEEKS.filter((w) => Boolean(state.weeks[w.id])).length;
       const pct = Math.round((watched / TOPICS.length) * 100);
 
@@ -2719,7 +2744,7 @@
       document.getElementById('kpiPercent').textContent = `${pct}%`;
       document.getElementById('kpiProgressBar').style.width = `${pct}%`;
       document.getElementById('kpiReviewed').textContent = `${reviewed} / ${TOPICS.length}`;
-      document.getElementById('kpiQuestions').textContent = `${questions}`;
+      document.getElementById('kpiQuestions').textContent = `${totalQuestions}`;
       document.getElementById('kpiWeeks').textContent = `${weeksDone} / ${WEEKS.length}`;
     }
 
@@ -2764,11 +2789,16 @@
             <p class="text-xs text-slate-600"><span class="font-semibold text-slate-800">Edital:</span> ${t.editalTopic}${compact ? '' : ` • <span class="text-slate-500">${t.course}</span>`}</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" data-play-id="${t.id}"
-                    class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
-              ▶ Assistir no Site
+            <button type="button" data-side-url="${t.url}"
+                    class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white transition">
+              ⧉ Janela Lateral
             </button>
-            <a href="${t.url}" target="_blank" rel="noopener noreferrer" title="Abrir diretamente no Tiradentes Educação em nova aba"
+            <button type="button" data-open-quiz-discipline="${mapLessonToQuizDiscipline(t)}"
+                    title="Abrir questões desta disciplina para resolver aqui no site"
+                    class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+              📝 Questões
+            </button>
+            <a href="${t.url}" target="_blank" rel="noopener noreferrer" title="Abrir em nova aba"
                class="inline-flex items-center justify-center text-xs font-bold px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
               ↗
             </a>
@@ -3020,12 +3050,17 @@
               </div>
 
               <div class="flex flex-row flex-wrap lg:flex-col items-center lg:items-end justify-between gap-3 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
-                <div class="flex items-center gap-1.5">
-                  <button type="button" data-play-id="${t.id}"
-                          class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
-                    ▶ Assistir no Site
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-side-url="${t.url}"
+                          class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white transition">
+                    ⧉ Assistir em Janela Lateral
                   </button>
-                  <a href="${t.url}" target="_blank" rel="noopener noreferrer" title="Abrir diretamente no Tiradentes Educação em nova aba"
+                  <button type="button" data-open-quiz-discipline="${mapLessonToQuizDiscipline(t)}"
+                          title="Resolver questões desta disciplina aqui no site"
+                          class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+                    📝 Questões
+                  </button>
+                  <a href="${t.url}" target="_blank" rel="noopener noreferrer" title="Abrir em nova aba"
                      class="inline-flex items-center justify-center text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
                     ↗
                   </a>
@@ -3234,6 +3269,8 @@
       renderTopics();
       renderTodaySession();
       renderWeeks();
+      renderQuizAnalytics();
+      renderQuiz();
     }
 
     function handleTopicControlChange(e) {
@@ -3385,119 +3422,345 @@
     document.getElementById('topicsContainer').addEventListener('change', handleTopicControlChange);
     document.getElementById('panel-cronograma').addEventListener('change', handleTopicControlChange);
 
-    // In-Site Video Player Logic
-    const videoModal = document.getElementById('videoModal');
-    const playerIframe = document.getElementById('playerIframe');
-    const playerTitle = document.getElementById('playerTitle');
-    const playerMeta = document.getElementById('playerMeta');
-    const playerBadges = document.getElementById('playerBadges');
-    const playerAlignmentText = document.getElementById('playerAlignmentText');
-    const playerWatched = document.getElementById('playerWatched');
-    const playerReviewed = document.getElementById('playerReviewed');
-    const playerQuestions = document.getElementById('playerQuestions');
-    const btnPlayerExternal = document.getElementById('btnPlayerExternal');
-    const btnPlayerPrev = document.getElementById('btnPlayerPrev');
-    const btnPlayerNext = document.getElementById('btnPlayerNext');
-
-    const SCHEDULED_ORDER = ALL_DAYS.flatMap((d) => d.lessons);
-    let currentPlayerTopicId = null;
-
-    function openVideoPlayer(topicId) {
-      const topic = TOPICS.find((t) => t.id === topicId);
-      if (!topic) return;
-      currentPlayerTopicId = topic.id;
-      const st = getTopicState(topic.id);
-      const style = getTopicStyle(topic);
-      const info = classifyLesson(topic);
-
-      playerBadges.innerHTML = `
-        <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full border ${style.badge}">
-          <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
-          ${topic.discipline}
-        </span>
-        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${info.formatDarkBadgeClass}">
-          ${info.formatLabel}
-        </span>
-        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${info.alignmentDarkBadgeClass}">
-          ${info.alignmentLabel}
-        </span>
-      `;
-      playerTitle.textContent = topic.lessonTitle;
-      playerMeta.textContent = `${topic.editalTopic} • ${topic.course}`;
-      playerAlignmentText.textContent = info.alignmentDetail;
-      btnPlayerExternal.href = topic.url;
-      playerWatched.checked = Boolean(st.watched);
-      playerReviewed.checked = Boolean(st.reviewed);
-      playerQuestions.value = Number(st.questions) || 0;
-
-      const idx = SCHEDULED_ORDER.findIndex((t) => t.id === topic.id);
-      btnPlayerPrev.disabled = idx <= 0;
-      btnPlayerNext.disabled = idx === -1 || idx >= SCHEDULED_ORDER.length - 1;
-
-      playerIframe.src = topic.url;
-      videoModal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeVideoPlayer() {
-      videoModal.classList.add('hidden');
-      playerIframe.src = 'about:blank';
-      currentPlayerTopicId = null;
-      document.body.style.overflow = '';
+    // Side Window Launcher (keeps study site open on the left and Tiradentes lesson on the right)
+    function openSideWindow(url) {
+      const w = Math.min(960, Math.round(window.screen.availWidth * 0.58));
+      const h = Math.min(780, Math.round(window.screen.availHeight * 0.9));
+      const left = Math.max(0, window.screen.availWidth - w - 12);
+      const win = window.open(
+        url,
+        'tiradentes_janela_lateral',
+        `width=${w},height=${h},left=${left},top=30,resizable=yes,scrollbars=yes`
+      );
+      if (win) win.focus();
     }
 
     document.addEventListener('click', (e) => {
-      const playBtn = e.target.closest('[data-play-id]');
-      if (playBtn) {
-        openVideoPlayer(playBtn.dataset.playId);
+      const sideBtn = e.target.closest('[data-side-url]');
+      if (sideBtn) {
+        openSideWindow(sideBtn.dataset.sideUrl);
+        return;
+      }
+      const quizJumpBtn = e.target.closest('[data-open-quiz-discipline]');
+      if (quizJumpBtn) {
+        const disc = quizJumpBtn.dataset.openQuizDiscipline;
+        document.getElementById('quizFilterDiscipline').value = disc;
+        renderQuizSubjectOptions();
+        document.getElementById('quizFilterSubject').value = 'all';
+        document.getElementById('quizFilterStatus').value = 'all';
+        switchTab('questoes');
+        renderQuiz();
+        document.getElementById('panel-questoes').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
 
-    document.getElementById('btnClosePlayer').addEventListener('click', closeVideoPlayer);
-    videoModal.addEventListener('click', (e) => {
-      if (e.target === videoModal) closeVideoPlayer();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
-        closeVideoPlayer();
+    // ===================== RESOLUÇÃO DE QUESTÕES (BANCO INTERATIVO) =====================
+    const QUIZ_QUESTIONS = Array.isArray(window.QUESTION_BANK) ? [...window.QUESTION_BANK] : [];
+    let quizOrder = QUIZ_QUESTIONS.map((q) => q.id);
+    const quizDraftSelection = {}; // { [questionId]: optionIndex } before clicking "Responder"
+
+    function getQuizQuestionById(id) {
+      return QUIZ_QUESTIONS.find((q) => q.id === id);
+    }
+
+    function renderQuizSubjectOptions() {
+      const disc = document.getElementById('quizFilterDiscipline').value;
+      const subjectSelect = document.getElementById('quizFilterSubject');
+      const prevValue = subjectSelect.value;
+      const subjects = [...new Set(
+        QUIZ_QUESTIONS
+          .filter((q) => disc === 'all' || q.discipline === disc)
+          .map((q) => q.subject)
+      )];
+      subjectSelect.innerHTML = `<option value="all">Todos os Assuntos (${subjects.length})</option>` +
+        subjects.map((s) => `<option value="${s}">${s}</option>`).join('');
+      if (subjects.includes(prevValue)) {
+        subjectSelect.value = prevValue;
+      } else {
+        subjectSelect.value = 'all';
       }
+    }
+
+    function renderQuizAnalytics() {
+      const answers = state.quizAnswers || {};
+      const total = QUIZ_QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      const bySubject = {};
+
+      QUIZ_QUESTIONS.forEach((q) => {
+        const ans = answers[q.id];
+        if (!ans) return;
+        answered += 1;
+        if (!bySubject[q.subject]) {
+          bySubject[q.subject] = { subject: q.subject, discipline: q.discipline, correct: 0, wrong: 0, total: 0 };
+        }
+        bySubject[q.subject].total += 1;
+        if (ans.isCorrect) {
+          correct += 1;
+          bySubject[q.subject].correct += 1;
+        } else {
+          wrong += 1;
+          bySubject[q.subject].wrong += 1;
+        }
+      });
+
+      const rate = answered > 0 ? Math.round((correct / answered) * 100) : null;
+      document.getElementById('quizKpiAnswered').textContent = `${answered} / ${total}`;
+      document.getElementById('quizKpiRate').textContent = rate !== null ? `Aproveitamento: ${rate}%` : 'Aproveitamento: —';
+      document.getElementById('quizKpiCorrect').textContent = `${correct}`;
+      document.getElementById('quizKpiWrong').textContent = `${wrong}`;
+
+      const subjectList = Object.values(bySubject);
+      const bestList = subjectList.filter((s) => s.correct > 0).sort((a, b) => {
+        if (b.correct !== a.correct) return b.correct - a.correct;
+        return (b.correct / b.total) - (a.correct / a.total);
+      });
+      const worstList = subjectList.filter((s) => s.wrong > 0).sort((a, b) => {
+        if (b.wrong !== a.wrong) return b.wrong - a.wrong;
+        return (a.correct / a.total) - (b.correct / b.total);
+      });
+
+      if (bestList.length > 0) {
+        const best = bestList[0];
+        const bestPct = Math.round((best.correct / best.total) * 100);
+        document.getElementById('quizBestSubject').textContent = best.subject;
+        document.getElementById('quizBestDetail').textContent = `${best.correct} acerto(s) em ${best.total} (${bestPct}%)`;
+      } else {
+        document.getElementById('quizBestSubject').textContent = answered > 0 ? 'Nenhum acerto ainda' : 'Responda para ver';
+        document.getElementById('quizBestDetail').textContent = '—';
+      }
+
+      if (worstList.length > 0) {
+        const worst = worstList[0];
+        const worstPct = Math.round((worst.correct / worst.total) * 100);
+        document.getElementById('quizWorstSubject').textContent = worst.subject;
+        document.getElementById('quizWorstDetail').textContent = `${worst.wrong} erro(s) em ${worst.total} (${worstPct}% acerto)`;
+      } else {
+        document.getElementById('quizWorstSubject').textContent = answered > 0 ? 'Nenhum erro até agora!' : 'Responda para ver';
+        document.getElementById('quizWorstDetail').textContent = answered > 0 ? '100% de acertos' : '—';
+      }
+
+      const statsPanel = document.getElementById('quizStatsPanel');
+      const statsGrid = document.getElementById('quizStatsGrid');
+      if (subjectList.length === 0) {
+        statsPanel.classList.add('hidden');
+        return;
+      }
+
+      statsPanel.classList.remove('hidden');
+      const sortedStats = [...subjectList].sort((a, b) => {
+        if (b.wrong !== a.wrong) return b.wrong - a.wrong;
+        return (a.correct / a.total) - (b.correct / b.total);
+      });
+
+      statsGrid.innerHTML = sortedStats.map((s) => {
+        const pct = Math.round((s.correct / s.total) * 100);
+        const barColor = pct >= 75 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+        return `
+          <button type="button" data-stat-subject="${s.subject}"
+                  class="text-left p-3 rounded-xl border border-slate-200 hover:border-slate-400 bg-slate-50/70 hover:bg-white transition space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-xs font-bold text-slate-900 leading-snug">${s.subject}</span>
+              <span class="text-[11px] font-extrabold ${pct >= 75 ? 'text-emerald-700' : pct >= 50 ? 'text-amber-700' : 'text-rose-700'} shrink-0">${pct}%</span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-semibold">
+              <span class="text-emerald-700">✓ ${s.correct} acerto(s)</span>
+              <span class="text-rose-700">✕ ${s.wrong} erro(s)</span>
+            </div>
+            <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+              <div class="${barColor} h-1.5 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuiz() {
+      const discFilter = document.getElementById('quizFilterDiscipline').value;
+      const subjFilter = document.getElementById('quizFilterSubject').value;
+      const statusFilter = document.getElementById('quizFilterStatus').value;
+      const answers = state.quizAnswers || {};
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const orderedQuestions = quizOrder.map((id) => getQuizQuestionById(id)).filter(Boolean);
+      const filtered = orderedQuestions.filter((q) => {
+        const ans = answers[q.id];
+        if (discFilter !== 'all' && q.discipline !== discFilter) return false;
+        if (subjFilter !== 'all' && q.subject !== subjFilter) return false;
+        if (statusFilter === 'unanswered' && ans) return false;
+        if (statusFilter === 'wrong' && (!ans || ans.isCorrect)) return false;
+        if (statusFilter === 'correct' && (!ans || !ans.isCorrect)) return false;
+        return true;
+      });
+
+      document.getElementById('quizCounter').textContent = `Exibindo ${filtered.length} de ${QUIZ_QUESTIONS.length} questões`;
+
+      const container = document.getElementById('quizContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-slate-500">Nenhuma questão encontrada com os filtros atuais.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q, idx) => {
+        const ans = answers[q.id];
+        const draft = quizDraftSelection[q.id];
+        const cardBorder = ans
+          ? (ans.isCorrect ? 'border-emerald-300 bg-emerald-50/15' : 'border-rose-300 bg-rose-50/15')
+          : 'border-slate-200 bg-white';
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          let optClass = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800';
+          let markerHtml = `<span class="w-6 h-6 rounded-full border border-slate-300 text-xs font-extrabold flex items-center justify-center shrink-0">${letters[optIdx]}</span>`;
+
+          if (ans) {
+            if (optIdx === q.correct) {
+              optClass = 'border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold';
+              markerHtml = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">✓</span>`;
+            } else if (optIdx === ans.selected && !ans.isCorrect) {
+              optClass = 'border-rose-400 bg-rose-50 text-rose-950';
+              markerHtml = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">✕</span>`;
+            } else {
+              optClass = 'border-slate-200 bg-slate-50/60 text-slate-500';
+            }
+          } else if (draft === optIdx) {
+            optClass = 'border-slate-900 bg-slate-900/5 text-slate-950 ring-1 ring-slate-900';
+            markerHtml = `<span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${letters[optIdx]}</span>`;
+          }
+
+          return `
+            <button type="button" data-quiz-select="${q.id}" data-opt="${optIdx}" ${ans ? 'disabled' : ''}
+                    class="w-full text-left p-3 rounded-lg border ${optClass} transition flex items-start gap-3 text-sm disabled:cursor-default">
+              ${markerHtml}
+              <span class="leading-snug">${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="rounded-xl border ${cardBorder} p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-900 text-white">Questão ${idx + 1}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">${q.discipline}</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">${q.subject}</span>
+              </div>
+              ${ans ? (ans.isCorrect
+                ? '<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ Você acertou!</span>'
+                : '<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">✕ Você errou</span>')
+                : '<span class="text-xs font-medium text-slate-400">Selecione uma alternativa</span>'}
+            </div>
+
+            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${q.stem}</p>
+
+            <div class="space-y-2">${optionsHtml}</div>
+
+            ${ans ? `
+              <div class="rounded-lg border ${ans.isCorrect ? 'border-emerald-200 bg-emerald-50/70' : 'border-amber-200 bg-amber-50/70'} p-3.5 space-y-1.5 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="font-extrabold ${ans.isCorrect ? 'text-emerald-900' : 'text-amber-950'}">
+                    Gabarito Correto: Letra ${letters[q.correct]}
+                  </p>
+                  <button type="button" data-quiz-retry="${q.id}"
+                          class="text-xs font-bold px-2.5 py-1 rounded-md bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                    ↻ Refazer questão
+                  </button>
+                </div>
+                <p class="text-slate-700 leading-relaxed">${q.explanation}</p>
+              </div>
+            ` : `
+              <div class="flex items-center justify-end">
+                <button type="button" data-quiz-submit="${q.id}" ${draft === undefined ? 'disabled' : ''}
+                        class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white disabled:bg-slate-200 disabled:text-slate-400 transition">
+                  Responder Questão
+                </button>
+              </div>
+            `}
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('quizFilterDiscipline').addEventListener('change', () => {
+      renderQuizSubjectOptions();
+      renderQuiz();
+    });
+    document.getElementById('quizFilterSubject').addEventListener('change', renderQuiz);
+    document.getElementById('quizFilterStatus').addEventListener('change', renderQuiz);
+
+    document.getElementById('btnShuffleQuiz').addEventListener('click', () => {
+      for (let i = quizOrder.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [quizOrder[i], quizOrder[j]] = [quizOrder[j], quizOrder[i]];
+      }
+      renderQuiz();
     });
 
-    document.getElementById('btnPlayerPopout').addEventListener('click', () => {
-      const topic = TOPICS.find((t) => t.id === currentPlayerTopicId);
-      if (!topic) return;
-      const w = Math.min(980, Math.round(window.screen.availWidth * 0.65));
-      const h = Math.min(720, Math.round(window.screen.availHeight * 0.85));
-      const left = Math.max(0, window.screen.availWidth - w - 20);
-      window.open(topic.url, 'tiradentes_aula_lateral', `width=${w},height=${h},left=${left},top=40,resizable=yes,scrollbars=yes`);
+    document.getElementById('btnTrainWrong').addEventListener('click', () => {
+      document.getElementById('quizFilterDiscipline').value = 'all';
+      renderQuizSubjectOptions();
+      document.getElementById('quizFilterSubject').value = 'all';
+      document.getElementById('quizFilterStatus').value = 'wrong';
+      renderQuiz();
     });
 
-    btnPlayerPrev.addEventListener('click', () => {
-      const idx = SCHEDULED_ORDER.findIndex((t) => t.id === currentPlayerTopicId);
-      if (idx > 0) openVideoPlayer(SCHEDULED_ORDER[idx - 1].id);
-    });
-    btnPlayerNext.addEventListener('click', () => {
-      const idx = SCHEDULED_ORDER.findIndex((t) => t.id === currentPlayerTopicId);
-      if (idx >= 0 && idx < SCHEDULED_ORDER.length - 1) openVideoPlayer(SCHEDULED_ORDER[idx + 1].id);
+    document.getElementById('btnResetQuizOnly').addEventListener('click', () => {
+      state.quizAnswers = {};
+      Object.keys(quizDraftSelection).forEach((k) => delete quizDraftSelection[k]);
+      saveState();
+      updateKPIs();
+      renderQuizAnalytics();
+      renderQuiz();
     });
 
-    playerWatched.addEventListener('change', () => {
-      if (!currentPlayerTopicId) return;
-      getTopicState(currentPlayerTopicId).watched = playerWatched.checked;
-      saveState();
-      refreshAllViews();
+    document.getElementById('quizStatsGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-stat-subject]');
+      if (!btn) return;
+      document.getElementById('quizFilterDiscipline').value = 'all';
+      renderQuizSubjectOptions();
+      document.getElementById('quizFilterSubject').value = btn.dataset.statSubject;
+      document.getElementById('quizFilterStatus').value = 'all';
+      renderQuiz();
+      document.getElementById('quizContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    playerReviewed.addEventListener('change', () => {
-      if (!currentPlayerTopicId) return;
-      getTopicState(currentPlayerTopicId).reviewed = playerReviewed.checked;
-      saveState();
-      refreshAllViews();
-    });
-    playerQuestions.addEventListener('change', () => {
-      if (!currentPlayerTopicId) return;
-      getTopicState(currentPlayerTopicId).questions = Math.max(0, parseInt(playerQuestions.value, 10) || 0);
-      saveState();
-      refreshAllViews();
+
+    document.getElementById('quizContainer').addEventListener('click', (e) => {
+      const selectBtn = e.target.closest('[data-quiz-select]');
+      if (selectBtn) {
+        const qId = selectBtn.dataset.quizSelect;
+        if (state.quizAnswers[qId]) return;
+        quizDraftSelection[qId] = parseInt(selectBtn.dataset.opt, 10);
+        renderQuiz();
+        return;
+      }
+
+      const submitBtn = e.target.closest('[data-quiz-submit]');
+      if (submitBtn) {
+        const qId = submitBtn.dataset.quizSubmit;
+        const selected = quizDraftSelection[qId];
+        if (selected === undefined) return;
+        const q = getQuizQuestionById(qId);
+        if (!q) return;
+        state.quizAnswers[qId] = { selected, isCorrect: selected === q.correct };
+        delete quizDraftSelection[qId];
+        saveState();
+        updateKPIs();
+        renderQuizAnalytics();
+        renderQuiz();
+        return;
+      }
+
+      const retryBtn = e.target.closest('[data-quiz-retry]');
+      if (retryBtn) {
+        const qId = retryBtn.dataset.quizRetry;
+        delete state.quizAnswers[qId];
+        delete quizDraftSelection[qId];
+        saveState();
+        updateKPIs();
+        renderQuizAnalytics();
+        renderQuiz();
+      }
     });
 
     // Reset Modal
@@ -3509,7 +3772,8 @@
       resetModal.classList.add('hidden');
     });
     document.getElementById('btnConfirmReset').addEventListener('click', () => {
-      state = { topics: {}, weeks: {}, tasks: {}, selectedWeek: null };
+      state = { topics: {}, weeks: {}, tasks: {}, quizAnswers: {}, selectedWeek: null };
+      Object.keys(quizDraftSelection).forEach((k) => delete quizDraftSelection[k]);
       customDayCursor = null;
       saveState();
       refreshAllViews();
@@ -3517,6 +3781,7 @@
     });
 
     // Init
+    renderQuizSubjectOptions();
     renderWeeklyRoutine();
     refreshAllViews();
   </script>
