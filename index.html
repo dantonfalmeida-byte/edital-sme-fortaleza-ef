@@ -151,6 +151,13 @@
             <option value="Educação Física (Saulo Bezerra)">Ed. Física — Saulo Bezerra (48)</option>
             <option value="Educação Física (Banca IMPARH)">Ed. Física — Banca IMPARH (5)</option>
           </select>
+          <select id="filterFormat" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Todos os Formatos (187)</option>
+            <option value="teoria">📘 Só Teoria / Assunto (133)</option>
+            <option value="questoes">📝 Só Resolução de Questões (34)</option>
+            <option value="curso300">🎯 Curso 300 Questões (20)</option>
+            <option value="complementar">⚠️ Complementares / Ens. Médio (6)</option>
+          </select>
           <select id="filterStatus" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
             <option value="all">Todos os Status</option>
             <option value="pending">Pendentes (não assistidos)</option>
@@ -305,6 +312,81 @@
       </div>
     </section>
   </main>
+
+  <!-- In-Site Video Player Modal -->
+  <div id="videoModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-slate-900 text-white rounded-2xl w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden border border-slate-700 shadow-2xl">
+      <!-- Player Header -->
+      <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-2 shrink-0">
+        <div class="space-y-1 min-w-0">
+          <div id="playerBadges" class="flex flex-wrap items-center gap-1.5"></div>
+          <h3 id="playerTitle" class="text-sm sm:text-base font-extrabold text-white truncate">Carregando aula...</h3>
+          <p id="playerMeta" class="text-xs text-slate-400 truncate"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btnPlayerPopout" type="button"
+                  title="Abre a aula em uma janela lateral compacta caso o navegador bloqueie login dentro do iframe"
+                  class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
+            ⧉ Janela Lateral
+          </button>
+          <a id="btnPlayerExternal" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
+            Abrir Externo ↗
+          </a>
+          <button id="btnClosePlayer" type="button"
+                  class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition">
+            ✕ Fechar
+          </button>
+        </div>
+      </div>
+
+      <!-- Alignment / Login Info Strip -->
+      <div id="playerNotice" class="px-4 py-2 bg-slate-900 border-b border-slate-800 text-[11px] sm:text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <span id="playerAlignmentText"></span>
+        <span class="text-slate-400">Dica: se o navegador bloquear cookies de login no player embutido, clique em <strong>Janela Lateral</strong>.</span>
+      </div>
+
+      <!-- Embedded Iframe -->
+      <div class="relative flex-1 bg-black">
+        <iframe id="playerIframe" src="about:blank"
+                class="w-full h-full border-0"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <!-- Bottom Progress & Navigation Bar -->
+      <div class="px-4 py-3 bg-slate-950 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-100 cursor-pointer select-none">
+            <input id="playerWatched" type="checkbox"
+                   class="w-4 h-4 rounded border-slate-600 bg-slate-800 text-emerald-500 focus:ring-emerald-500" />
+            Assistido
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-100 cursor-pointer select-none">
+            <input id="playerReviewed" type="checkbox"
+                   class="w-4 h-4 rounded border-slate-600 bg-slate-800 text-indigo-500 focus:ring-indigo-500" />
+            Revisado
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300">
+            Questões:
+            <input id="playerQuestions" type="number" min="0" max="9999" value="0"
+                   class="w-16 px-2 py-1 text-xs font-bold text-white bg-slate-800 border border-slate-700 rounded-md text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </label>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnPlayerPrev" type="button"
+                  class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 disabled:opacity-40 transition">
+            ◀ Aula Anterior
+          </button>
+          <button id="btnPlayerNext" type="button"
+                  class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-40 transition">
+            Próxima Aula ▶
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- In-page Reset Confirmation Modal -->
   <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
@@ -2255,6 +2337,65 @@
       return DISCIPLINE_STYLES[getBucketKey(t)] || DISCIPLINE_STYLES.EF;
     }
 
+    function classifyLesson(t) {
+      const isExplicitQuestions = /exerc[ií]cio|quest[oõ]es/i.test(t.lessonTitle);
+      const isCurso300 = /300 quest/i.test(t.course);
+
+      let format = 'teoria';
+      let formatLabel = '📘 Teoria (Assunto)';
+      let formatBadgeClass = 'bg-blue-50 text-blue-700 border-blue-200';
+      let formatDarkBadgeClass = 'bg-blue-950/80 text-blue-300 border-blue-800';
+
+      if (isExplicitQuestions) {
+        format = 'questoes';
+        formatLabel = '📝 Resolução de Questões';
+        formatBadgeClass = 'bg-orange-50 text-orange-700 border-orange-200';
+        formatDarkBadgeClass = 'bg-orange-950/80 text-orange-300 border-orange-800';
+      } else if (isCurso300) {
+        format = 'curso300';
+        formatLabel = '🎯 300 Questões (Teoria + Questões)';
+        formatBadgeClass = 'bg-purple-50 text-purple-700 border-purple-200';
+        formatDarkBadgeClass = 'bg-purple-950/80 text-purple-300 border-purple-800';
+      }
+
+      const isEnsinoMedio = /ensino m[eé]dio/i.test(t.lessonTitle);
+      const isPlanoEstadual = /plano estadual/i.test(t.lessonTitle);
+      const isComplementary = isEnsinoMedio || isPlanoEstadual;
+
+      let alignmentLabel = '✓ Assunto do Edital SME';
+      let alignmentBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      let alignmentDarkBadgeClass = 'bg-emerald-950/80 text-emerald-300 border-emerald-800';
+      let alignmentDetail = isExplicitQuestions
+        ? `Vídeo de resolução de questões referente ao tópico: ${t.editalTopic}.`
+        : isCurso300
+          ? `Aula do curso 300 Questões Essenciais abordando o tópico do edital: ${t.editalTopic}.`
+          : `Vídeo teórico diretamente referente ao assunto do Edital SME Fortaleza: ${t.editalTopic}.`;
+
+      if (isEnsinoMedio) {
+        alignmentLabel = '⚠️ Complementar (Foco Ensino Médio)';
+        alignmentBadgeClass = 'bg-amber-50 text-amber-800 border-amber-300';
+        alignmentDarkBadgeClass = 'bg-amber-950/80 text-amber-300 border-amber-800';
+        alignmentDetail = 'Atenção: aula vinda do módulo SEDUC com foco no Ensino Médio. A SME Fortaleza atua na Ed. Infantil e Ensino Fundamental — estude como reforço complementar.';
+      } else if (isPlanoEstadual) {
+        alignmentLabel = '⚠️ Complementar (Plano Estadual)';
+        alignmentBadgeClass = 'bg-amber-50 text-amber-800 border-amber-300';
+        alignmentDarkBadgeClass = 'bg-amber-950/80 text-amber-300 border-amber-800';
+        alignmentDetail = 'Atenção: o edital SME Fortaleza cobra PNE (Nacional) e PME de Fortaleza (Municipal). Plano Estadual é conteúdo complementar.';
+      }
+
+      return {
+        format,
+        formatLabel,
+        formatBadgeClass,
+        formatDarkBadgeClass,
+        isComplementary,
+        alignmentLabel,
+        alignmentBadgeClass,
+        alignmentDarkBadgeClass,
+        alignmentDetail
+      };
+    }
+
     function buildBalancedDays(phaseTopics, totalDays, slotsPerDayFn) {
       const queues = {};
       phaseTopics.forEach((t) => {
@@ -2600,6 +2741,7 @@
     function renderLessonRowHtml(t, compact = false) {
       const st = getTopicState(t.id);
       const style = getTopicStyle(t);
+      const info = classifyLesson(t);
       const rowBg = st.watched ? 'bg-emerald-50/40 border-emerald-200' : 'bg-white border-slate-200';
       return `
         <div class="rounded-lg border ${rowBg} p-3 transition flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -2609,19 +2751,28 @@
                 <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
                 ${t.discipline}
               </span>
-              <span class="text-[11px] font-medium text-slate-500 truncate">${t.editalTopic}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${info.formatBadgeClass}">
+                ${info.formatLabel}
+              </span>
+              ${info.isComplementary
+                ? `<span title="${info.alignmentDetail}" class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${info.alignmentBadgeClass}">${info.alignmentLabel}</span>`
+                : ''}
             </div>
             <p class="text-sm font-bold ${st.watched ? 'text-slate-500 line-through' : 'text-slate-900'} leading-snug">
               ${t.lessonTitle}
             </p>
-            ${compact ? '' : `<p class="text-xs text-slate-500">${t.course}</p>`}
+            <p class="text-xs text-slate-600"><span class="font-semibold text-slate-800">Edital:</span> ${t.editalTopic}${compact ? '' : ` • <span class="text-slate-500">${t.course}</span>`}</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a href="${t.url}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white transition">
-              Assistir Aula ↗
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" data-play-id="${t.id}"
+                    class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
+              ▶ Assistir no Site
+            </button>
+            <a href="${t.url}" target="_blank" rel="noopener noreferrer" title="Abrir diretamente no Tiradentes Educação em nova aba"
+               class="inline-flex items-center justify-center text-xs font-bold px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+              ↗
             </a>
-            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none ml-1">
               <input type="checkbox" data-action="watched" data-id="${t.id}" ${st.watched ? 'checked' : ''}
                      class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
               Assistido
@@ -2807,17 +2958,23 @@
       const search = document.getElementById('searchInput').value.trim().toLowerCase();
       const blockFilter = document.getElementById('filterBlock').value;
       const discFilter = document.getElementById('filterDiscipline').value;
+      const formatFilter = document.getElementById('filterFormat').value;
       const statusFilter = document.getElementById('filterStatus').value;
 
       const filtered = TOPICS.filter((t) => {
         const st = getTopicState(t.id);
+        const info = classifyLesson(t);
         if (blockFilter !== 'all' && t.block !== blockFilter) return false;
         if (discFilter !== 'all' && t.discipline !== discFilter) return false;
+        if (formatFilter === 'teoria' && info.format !== 'teoria') return false;
+        if (formatFilter === 'questoes' && info.format !== 'questoes') return false;
+        if (formatFilter === 'curso300' && info.format !== 'curso300') return false;
+        if (formatFilter === 'complementar' && !info.isComplementary) return false;
         if (statusFilter === 'pending' && st.watched) return false;
         if (statusFilter === 'watched' && !st.watched) return false;
         if (statusFilter === 'unreviewed' && st.reviewed) return false;
         if (search) {
-          const hay = `${t.discipline} ${t.editalTopic} ${t.course} ${t.lessonTitle} ${t.phase}`.toLowerCase();
+          const hay = `${t.discipline} ${t.editalTopic} ${t.course} ${t.lessonTitle} ${t.phase} ${info.formatLabel} ${info.alignmentLabel}`.toLowerCase();
           if (!hay.includes(search)) return false;
         }
         return true;
@@ -2834,16 +2991,23 @@
       container.innerHTML = filtered.map((t) => {
         const st = getTopicState(t.id);
         const style = getTopicStyle(t);
+        const info = classifyLesson(t);
         const cardBorder = st.watched ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-white';
 
         return `
           <article class="rounded-xl border ${cardBorder} p-4 shadow-sm transition">
             <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
               <div class="space-y-2 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full border ${style.badge}">
                     <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
                     ${t.discipline}
+                  </span>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${info.formatBadgeClass}">
+                    ${info.formatLabel}
+                  </span>
+                  <span title="${info.alignmentDetail}" class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${info.alignmentBadgeClass}">
+                    ${info.alignmentLabel}
                   </span>
                   <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${t.phase}</span>
                 </div>
@@ -2851,14 +3015,21 @@
                 <div class="text-xs sm:text-sm text-slate-700 bg-slate-50 border border-slate-200/80 rounded-lg p-3 space-y-1">
                   <p><span class="font-semibold text-slate-900">Assunto do Edital:</span> ${t.editalTopic}</p>
                   <p><span class="font-semibold text-slate-900">Curso:</span> ${t.course}</p>
+                  ${info.isComplementary ? `<p class="text-xs text-amber-800 font-medium pt-0.5">${info.alignmentDetail}</p>` : ''}
                 </div>
               </div>
 
               <div class="flex flex-row flex-wrap lg:flex-col items-center lg:items-end justify-between gap-3 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
-                <a href="${t.url}" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white transition">
-                  Ir para a Aula ↗
-                </a>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-play-id="${t.id}"
+                          class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                    ▶ Assistir no Site
+                  </button>
+                  <a href="${t.url}" target="_blank" rel="noopener noreferrer" title="Abrir diretamente no Tiradentes Educação em nova aba"
+                     class="inline-flex items-center justify-center text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+                    ↗
+                  </a>
+                </div>
 
                 <div class="flex items-center gap-4">
                   <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
@@ -3207,11 +3378,127 @@
     document.getElementById('searchInput').addEventListener('input', renderTopics);
     document.getElementById('filterBlock').addEventListener('change', renderTopics);
     document.getElementById('filterDiscipline').addEventListener('change', renderTopics);
+    document.getElementById('filterFormat').addEventListener('change', renderTopics);
     document.getElementById('filterStatus').addEventListener('change', renderTopics);
 
     // Unified change delegation for Edital & Cronograma
     document.getElementById('topicsContainer').addEventListener('change', handleTopicControlChange);
     document.getElementById('panel-cronograma').addEventListener('change', handleTopicControlChange);
+
+    // In-Site Video Player Logic
+    const videoModal = document.getElementById('videoModal');
+    const playerIframe = document.getElementById('playerIframe');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerMeta = document.getElementById('playerMeta');
+    const playerBadges = document.getElementById('playerBadges');
+    const playerAlignmentText = document.getElementById('playerAlignmentText');
+    const playerWatched = document.getElementById('playerWatched');
+    const playerReviewed = document.getElementById('playerReviewed');
+    const playerQuestions = document.getElementById('playerQuestions');
+    const btnPlayerExternal = document.getElementById('btnPlayerExternal');
+    const btnPlayerPrev = document.getElementById('btnPlayerPrev');
+    const btnPlayerNext = document.getElementById('btnPlayerNext');
+
+    const SCHEDULED_ORDER = ALL_DAYS.flatMap((d) => d.lessons);
+    let currentPlayerTopicId = null;
+
+    function openVideoPlayer(topicId) {
+      const topic = TOPICS.find((t) => t.id === topicId);
+      if (!topic) return;
+      currentPlayerTopicId = topic.id;
+      const st = getTopicState(topic.id);
+      const style = getTopicStyle(topic);
+      const info = classifyLesson(topic);
+
+      playerBadges.innerHTML = `
+        <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full border ${style.badge}">
+          <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
+          ${topic.discipline}
+        </span>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${info.formatDarkBadgeClass}">
+          ${info.formatLabel}
+        </span>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${info.alignmentDarkBadgeClass}">
+          ${info.alignmentLabel}
+        </span>
+      `;
+      playerTitle.textContent = topic.lessonTitle;
+      playerMeta.textContent = `${topic.editalTopic} • ${topic.course}`;
+      playerAlignmentText.textContent = info.alignmentDetail;
+      btnPlayerExternal.href = topic.url;
+      playerWatched.checked = Boolean(st.watched);
+      playerReviewed.checked = Boolean(st.reviewed);
+      playerQuestions.value = Number(st.questions) || 0;
+
+      const idx = SCHEDULED_ORDER.findIndex((t) => t.id === topic.id);
+      btnPlayerPrev.disabled = idx <= 0;
+      btnPlayerNext.disabled = idx === -1 || idx >= SCHEDULED_ORDER.length - 1;
+
+      playerIframe.src = topic.url;
+      videoModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoPlayer() {
+      videoModal.classList.add('hidden');
+      playerIframe.src = 'about:blank';
+      currentPlayerTopicId = null;
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', (e) => {
+      const playBtn = e.target.closest('[data-play-id]');
+      if (playBtn) {
+        openVideoPlayer(playBtn.dataset.playId);
+      }
+    });
+
+    document.getElementById('btnClosePlayer').addEventListener('click', closeVideoPlayer);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoPlayer();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
+        closeVideoPlayer();
+      }
+    });
+
+    document.getElementById('btnPlayerPopout').addEventListener('click', () => {
+      const topic = TOPICS.find((t) => t.id === currentPlayerTopicId);
+      if (!topic) return;
+      const w = Math.min(980, Math.round(window.screen.availWidth * 0.65));
+      const h = Math.min(720, Math.round(window.screen.availHeight * 0.85));
+      const left = Math.max(0, window.screen.availWidth - w - 20);
+      window.open(topic.url, 'tiradentes_aula_lateral', `width=${w},height=${h},left=${left},top=40,resizable=yes,scrollbars=yes`);
+    });
+
+    btnPlayerPrev.addEventListener('click', () => {
+      const idx = SCHEDULED_ORDER.findIndex((t) => t.id === currentPlayerTopicId);
+      if (idx > 0) openVideoPlayer(SCHEDULED_ORDER[idx - 1].id);
+    });
+    btnPlayerNext.addEventListener('click', () => {
+      const idx = SCHEDULED_ORDER.findIndex((t) => t.id === currentPlayerTopicId);
+      if (idx >= 0 && idx < SCHEDULED_ORDER.length - 1) openVideoPlayer(SCHEDULED_ORDER[idx + 1].id);
+    });
+
+    playerWatched.addEventListener('change', () => {
+      if (!currentPlayerTopicId) return;
+      getTopicState(currentPlayerTopicId).watched = playerWatched.checked;
+      saveState();
+      refreshAllViews();
+    });
+    playerReviewed.addEventListener('change', () => {
+      if (!currentPlayerTopicId) return;
+      getTopicState(currentPlayerTopicId).reviewed = playerReviewed.checked;
+      saveState();
+      refreshAllViews();
+    });
+    playerQuestions.addEventListener('change', () => {
+      if (!currentPlayerTopicId) return;
+      getTopicState(currentPlayerTopicId).questions = Math.max(0, parseInt(playerQuestions.value, 10) || 0);
+      saveState();
+      refreshAllViews();
+    });
 
     // Reset Modal
     const resetModal = document.getElementById('resetModal');
