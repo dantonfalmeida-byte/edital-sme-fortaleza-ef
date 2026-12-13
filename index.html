@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edital &amp; Cronograma — SME Fortaleza (Educação Física)</title>
+  <title>Portal de Estudos — SME Fortaleza (Professor Efetivo)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,18 +34,81 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+  <!-- Auth / Onboarding Screen (Login Anônimo com Nome + Escolha da Disciplina Específica) -->
+  <div id="authScreen" class="fixed inset-0 z-50 bg-slate-950/95 overflow-y-auto flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-6">
+      <div class="bg-slate-900 text-white px-6 py-6 border-b border-slate-800">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-1 rounded-full mb-2">
+          <span>Prefeitura de Fortaleza • SME • Banca IMPARH</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Portal de Estudos — Professor Efetivo</h1>
+        <p class="text-slate-300 text-sm mt-1">
+          Entre com seu nome (login anônimo) e escolha sua disciplina específica. Cada pessoa tem seu próprio progresso, cronograma e estatísticas salvos separadamente.
+        </p>
+      </div>
+
+      <form id="authForm" class="p-6 space-y-5">
+        <div id="authLoadingState" class="hidden text-center py-6 space-y-2">
+          <p class="text-sm font-bold text-slate-700">Conectando à sua conta de estudos...</p>
+          <p class="text-xs text-slate-500">Verificando sessão salva no Firebase</p>
+        </div>
+
+        <div id="authFormFields" class="space-y-5">
+          <div>
+            <label for="loginNameInput" class="block text-sm font-bold text-slate-900 mb-1.5">
+              1. Como você gostaria de ser chamado(a)?
+            </label>
+            <input id="loginNameInput" type="text" required maxlength="60" autocomplete="name"
+                   placeholder="Digite seu nome ou apelido (ex: Danton, Maria, Lucas)..."
+                   class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div>
+            <p class="block text-sm font-bold text-slate-900 mb-1">
+              2. Escolha sua Disciplina Específica
+            </p>
+            <p class="text-xs text-slate-500 mb-3">
+              Todas as áreas incluem os mesmos <strong>Conhecimentos Básicos</strong> (121 aulas + 100 questões: Português, RLM, Legislação e Pedagógico) + o conteúdo e 25 questões da sua área específica.
+            </p>
+            <div id="authAreaGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <p id="authErrorMsg" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-t border-slate-100">
+            <p class="text-xs text-slate-500">
+              🔒 Login anônimo via Firebase Auth — sem precisar criar senha, com dados isolados por usuário.
+            </p>
+            <button id="btnAuthSubmit" type="submit"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-sm shrink-0">
+              Entrar e Começar a Estudar →
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Header -->
   <header class="bg-slate-900 text-white border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
       <div>
-        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-1 rounded-full mb-2">
-          <span>Prefeitura de Fortaleza • SME • Banca IMPARH</span>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-1 rounded-full">
+            Prefeitura de Fortaleza • SME • Banca IMPARH
+          </span>
+          <span id="userNameBadge" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-full">
+            👤 Visitante
+          </span>
+          <span id="syncStatusBadge" class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-300 bg-slate-800/80 border border-slate-700 px-2.5 py-1 rounded-full">
+            ☁️ Conectando...
+          </span>
         </div>
-        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+        <h1 id="headerTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight">
           Professor Efetivo — Educação Física
         </h1>
-        <p class="text-slate-300 text-sm mt-1">
-          Edital Verticalizado (Base: Edital nº 108/2022), Videoaulas do Tiradentes Educação, Cronograma de 16 Semanas e Método de Estudo.
+        <p id="headerSubtitle" class="text-slate-300 text-sm mt-1">
+          Edital Verticalizado (Base: Edital nº 108/2022), Cronograma Interativo de 16 Semanas, Banco de Questões e Método de Estudo.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -57,6 +120,14 @@
            class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
           Abrir Tiradentes Educação
         </a>
+        <button id="btnSwitchArea" type="button"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition">
+          Trocar Área
+        </button>
+        <button id="btnLogout" type="button"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
+          Trocar Usuário / Sair
+        </button>
         <button id="btnResetModal" type="button"
                 class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800 hover:bg-rose-900/70 text-slate-200 border border-slate-700 transition">
           Zerar Progresso
@@ -69,9 +140,9 @@
     <!-- KPIs -->
     <section aria-label="Painel de Progresso" class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
       <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Vídeos Assistidos</p>
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Aulas / Tópicos Concluídos</p>
         <p id="kpiWatched" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 187</p>
-        <p class="text-xs text-slate-500 mt-0.5">121 Básicas • 66 Específicas</p>
+        <p id="kpiWatchedSub" class="text-xs text-slate-500 mt-0.5">121 Básicas • 66 Específicas</p>
       </div>
       <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
         <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Progresso Geral</p>
@@ -117,7 +188,7 @@
 
     <!-- Navigation Tabs -->
     <nav aria-label="Seções principais" class="flex flex-wrap gap-2 bg-slate-200/70 p-1.5 rounded-xl w-full sm:w-fit">
-      <button type="button" data-tab="edital" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-semibold transition">
+      <button id="tabEditalBtn" type="button" data-tab="edital" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-semibold transition">
         Edital &amp; Vídeos (187)
       </button>
       <button type="button" data-tab="cronograma" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-sm font-semibold transition">
@@ -345,7 +416,7 @@
           <div class="space-y-2.5 text-sm text-slate-700">
             <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
               <p class="font-bold text-slate-900">1ª Etapa — Prova Objetiva (60 questões)</p>
-              <p class="mt-0.5">30 questões de Conhecimentos Básicos (Português, Raciocínio Lógico, Legislação Básica da Educação e Temas Educacionais/Pedagógicos) + 30 questões de Conhecimentos Específicos de Educação Física.</p>
+              <p id="metodoStage1Text" class="mt-0.5">30 questões de Conhecimentos Básicos (Português, Raciocínio Lógico, Legislação Básica da Educação e Temas Educacionais/Pedagógicos) + 30 questões de Conhecimentos Específicos de Educação Física.</p>
             </div>
             <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
               <p class="font-bold text-slate-900">2ª Etapa — Prova Prática de Didática (40 pontos)</p>
@@ -373,7 +444,8 @@
       <!-- Roteiro da Prova Prática -->
       <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
         <h2 class="text-lg font-bold text-slate-900 mb-2">Roteiro de Ouro para a Prova Prática (15 min de aula + 5 min arguição)</h2>
-        <p class="text-sm text-slate-600 mb-4">Como não é permitido usar slides ou projetor, treine este modelo fixo usando apenas quadro, voz, postura e organização espacial:</p>
+        <p class="text-sm text-slate-600 mb-3">Como não é permitido usar slides ou projetor, treine este modelo fixo usando apenas quadro, voz, postura e organização espacial:</p>
+        <p id="metodoPracticalTip" class="text-xs sm:text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-4"></p>
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm">
           <div class="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200">
             <p class="text-xs font-bold uppercase text-emerald-700">0 a 2 min</p>
@@ -400,11 +472,25 @@
     </section>
   </main>
 
+  <!-- Modal Trocar Área Específica -->
+  <div id="areaSwitchModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Trocar Disciplina Específica</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Seu progresso nos <strong>Conhecimentos Básicos</strong> (121 aulas + 100 questões) continua salvo automaticamente.</p>
+        </div>
+        <button id="btnCloseAreaModal" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">✕</button>
+      </div>
+      <div id="switchAreaGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </div>
+  </div>
+
   <!-- In-page Reset Confirmation Modal -->
   <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
       <h3 class="text-base font-bold text-slate-900">Zerar todo o progresso?</h3>
-      <p class="text-sm text-slate-600 mt-1">Isso vai desmarcar todas as caixas de aulas assistidas, revisões, semanas e zerar a contagem de questões salva neste navegador.</p>
+      <p class="text-sm text-slate-600 mt-1">Isso vai desmarcar todas as caixas de aulas assistidas, revisões, semanas e zerar suas respostas de questões na sua conta.</p>
       <div class="flex justify-end gap-2 mt-4">
         <button id="btnCancelReset" type="button" class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">Cancelar</button>
         <button id="btnConfirmReset" type="button" class="px-3 py-1.5 text-sm font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700">Sim, zerar</button>
@@ -412,9 +498,13 @@
     </div>
   </div>
 
+  <script src="./areas.js"></script>
   <script src="./questions.js"></script>
+  <script src="./questions_specific.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-sync.js"></script>
   <script>
-    const TOPICS = [
+    const BUILTIN_ALL_TOPICS = [
   {
     "id": "pt-t-01",
     "block": "Conhecimentos Básicos",
@@ -2287,34 +2377,24 @@
   }
 ];
 
-    const WEEKLY_ROUTINE = [
-      { day: 'Segunda-feira', b1: 'Língua Portuguesa (60 min)', b2: 'Educação Física Específica (60 min)', b3: 'Resolução de Questões (30 min)' },
-      { day: 'Terça-feira', b1: 'Legislação Educacional (60 min)', b2: 'Temas Pedagógicos / Didática (60 min)', b3: 'Resolução de Questões (30 min)' },
-      { day: 'Quarta-feira', b1: 'Raciocínio Lógico (60 min)', b2: 'Educação Física Específica (60 min)', b3: 'Resolução de Questões (30 min)' },
-      { day: 'Quinta-feira', b1: 'Educação Física Específica (75 min)', b2: 'Legislação Municipal / Lei Seca (45 min)', b3: 'Resolução de Questões (30 min)' },
-      { day: 'Sexta-feira', b1: 'Língua Portuguesa (60 min)', b2: 'Temas Pedagógicos / Didática (60 min)', b3: 'Revisão da Semana (30 min)' },
-      { day: 'Sábado', b1: 'Revisão Ativa + Questões IMPARH (90 min)', b2: 'Treino de Plano de Aula (30 min a partir da Sem. 9)', b3: 'Caderno de Erros (30 min)' },
-      { day: 'Domingo', b1: 'Descanso estratégico', b2: 'Simulado Quinzenal (a cada 2 semanas)', b3: 'Ajuste de metas da semana' }
-    ];
+    const BASIC_TOPICS = BUILTIN_ALL_TOPICS.filter((t) => t.block === 'Conhecimentos Básicos');
+    const EF_SPECIFIC_TOPICS = BUILTIN_ALL_TOPICS.filter((t) => t.block === 'Conhecimentos Específicos');
+    const AREAS_MAP = window.SPECIFIC_AREAS || {};
+    const AREA_LIST = Object.values(AREAS_MAP);
 
-    const WEEKS = [
-      { id: 'w01', phase: 'Fase 1 • Base Teórica', title: 'Semana 01', goal: 'Modular EF (Aulas 01–02) + Português Teoria (início) + LDB (Aulas 01–03).' },
-      { id: 'w02', phase: 'Fase 1 • Base Teórica', title: 'Semana 02', goal: 'Modular EF (Aulas 03–05) + Raciocínio Lógico (Aulas 01–05) + LDB (Aulas 04–06).' },
-      { id: 'w03', phase: 'Fase 1 • Base Teórica', title: 'Semana 03', goal: 'Modular EF (Aulas 06–08) + ECA (Aulas 07–08) + Didática Teoria.' },
-      { id: 'w04', phase: 'Fase 1 • Base Teórica', title: 'Semana 04', goal: 'Modular EF (Aulas 09–10) + CF/88 (Aulas 09–10) + Português Teoria.' },
-      { id: 'w05', phase: 'Fase 1 • Base Teórica', title: 'Semana 05', goal: 'Modular EF (Aulas 11–13) + Raciocínio Lógico (Exercícios) + PPP (Aulas 11–12).' },
-      { id: 'w06', phase: 'Fase 1 • Base Teórica', title: 'Semana 06', goal: 'Tendências Pedagógicas (Aulas 13–16) + Português Teoria + Metodologias Ativas.' },
-      { id: 'w07', phase: 'Fase 1 • Base Teórica', title: 'Semana 07', goal: 'Piaget, Vygotsky e Wallon (Aulas 17–19) + Didática Exercícios + 1º Simulado.' },
-      { id: 'w08', phase: 'Fase 1 • Base Teórica', title: 'Semana 08', goal: 'Avaliações (Aulas 20–22) + Fechamento de Português Teoria + Revisão Fase 1.' },
-      { id: 'w09', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 09', goal: 'Saulo Bezerra (BNCC e DCRC Ceará) + LC 169/2014 (Lei Seca) + 1º Treino Didática.' },
-      { id: 'w10', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 10', goal: 'Saulo Bezerra (Avaliação, Saúde e Inclusão) + PME Fortaleza + Bônus IMPARH Português.' },
-      { id: 'w11', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 11', goal: 'Dominando a Banca Ed. Física (Módulo IMPARH completo: Aulas 01–05) + Novo FUNDEB/PNE.' },
-      { id: 'w12', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 12', goal: 'Saulo Bezerra (História, Esporte, Tempo Integral) + Dominando a Banca Português.' },
-      { id: 'w13', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 13', goal: 'Prova anterior IMPARH 2022 completa + Caderno de Erros + 2 aulas simuladas (15 min).' },
-      { id: 'w14', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 14', goal: 'Caderno Extra 300 Questões Fortaleza + Revisão de Legislação + 2 aulas simuladas.' },
-      { id: 'w15', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 15', goal: 'Simulado cronometrado (60 questões) + Revisão intensiva BNCC/DCRC e Didática.' },
-      { id: 'w16', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 16', goal: 'Revisão leve do Caderno de Erros, lei seca final e 2 simulações completas com arguição.' }
-    ];
+    const ALL_BASIC_QUESTIONS = (window.QUESTION_BANK || []).filter((q) => q.discipline !== 'Educação Física');
+    const EF_QUESTIONS = (window.QUESTION_BANK || []).filter((q) => q.discipline === 'Educação Física');
+    const OTHER_SPECIFIC_QUESTIONS = window.SPECIFIC_QUESTION_BANK || [];
+
+    let activeAreaId = 'educacao_fisica';
+    let activeUid = null;
+    let TOPICS = [...BUILTIN_ALL_TOPICS];
+    let WEEKLY_ROUTINE = [];
+    let WEEKS = [];
+    let SCHEDULE = [];
+    let ALL_DAYS = [];
+    let QUIZ_QUESTIONS = [...(window.QUESTION_BANK || [])];
+    let quizOrder = QUIZ_QUESTIONS.map((q) => q.id);
 
     const STORAGE_KEY = 'sme_fortaleza_ef_v2';
 
@@ -2329,25 +2409,93 @@
     ];
 
     const DISCIPLINE_STYLES = {
-      PT: { label: 'Português', badge: 'bg-sky-50 text-sky-700 border-sky-200', dot: 'bg-sky-500' },
+      PT: { label: 'Português (Básico)', badge: 'bg-sky-50 text-sky-700 border-sky-200', dot: 'bg-sky-500' },
       RLM: { label: 'Raciocínio Lógico', badge: 'bg-violet-50 text-violet-700 border-violet-200', dot: 'bg-violet-500' },
       LEG: { label: 'Legislação', badge: 'bg-amber-50 text-amber-800 border-amber-200', dot: 'bg-amber-500' },
       PED: { label: 'Pedagógico / Didática', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', dot: 'bg-indigo-500' },
-      EF: { label: 'Educação Física', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' },
-      EF_IMP: { label: 'Ed. Física (IMPARH)', badge: 'bg-teal-50 text-teal-800 border-teal-200', dot: 'bg-teal-500' }
+      SPEC: { label: 'Específica', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' },
+      SPEC_IMP: { label: 'Específica (IMPARH)', badge: 'bg-teal-50 text-teal-800 border-teal-200', dot: 'bg-teal-500' }
     };
 
+    function getActiveArea() {
+      return AREAS_MAP[activeAreaId] || AREAS_MAP.educacao_fisica;
+    }
+
     function getBucketKey(t) {
-      if (t.discipline.startsWith('Língua Portuguesa')) return 'PT';
-      if (t.discipline.startsWith('Raciocínio')) return 'RLM';
-      if (t.discipline.startsWith('Legislação')) return 'LEG';
-      if (t.discipline.startsWith('Temas Pedagógicos')) return 'PED';
-      if (t.discipline.includes('Banca IMPARH')) return 'EF_IMP';
-      return 'EF';
+      if (t.block === 'Conhecimentos Básicos') {
+        if (t.discipline.startsWith('Língua Portuguesa')) return 'PT';
+        if (t.discipline.startsWith('Raciocínio')) return 'RLM';
+        if (t.discipline.startsWith('Legislação')) return 'LEG';
+        return 'PED';
+      }
+      if (t.discipline.includes('Banca IMPARH')) return 'SPEC_IMP';
+      return 'SPEC';
     }
 
     function getTopicStyle(t) {
-      return DISCIPLINE_STYLES[getBucketKey(t)] || DISCIPLINE_STYLES.EF;
+      const k = getBucketKey(t);
+      if (k === 'SPEC' || k === 'SPEC_IMP') {
+        const area = getActiveArea();
+        return {
+          ...DISCIPLINE_STYLES[k],
+          label: k === 'SPEC_IMP' ? `${area.shortName} (IMPARH)` : area.shortName
+        };
+      }
+      return DISCIPLINE_STYLES[k] || DISCIPLINE_STYLES.SPEC;
+    }
+
+    function buildAreaWeeklyRoutine(area) {
+      return [
+        { day: 'Segunda-feira', b1: 'Língua Portuguesa (60 min)', b2: `${area.name} — Específica (60 min)`, b3: 'Resolução de Questões (30 min)' },
+        { day: 'Terça-feira', b1: 'Legislação Educacional (60 min)', b2: 'Temas Pedagógicos / Didática (60 min)', b3: 'Resolução de Questões (30 min)' },
+        { day: 'Quarta-feira', b1: 'Raciocínio Lógico (60 min)', b2: `${area.name} — Específica (60 min)`, b3: 'Resolução de Questões (30 min)' },
+        { day: 'Quinta-feira', b1: `${area.name} — Específica (75 min)`, b2: 'Legislação Municipal / Lei Seca (45 min)', b3: 'Resolução de Questões (30 min)' },
+        { day: 'Sexta-feira', b1: 'Língua Portuguesa (60 min)', b2: 'Temas Pedagógicos / Didática (60 min)', b3: 'Revisão da Semana (30 min)' },
+        { day: 'Sábado', b1: 'Revisão Ativa + Questões IMPARH (90 min)', b2: 'Treino de Plano de Aula (30 min a partir da Sem. 9)', b3: 'Caderno de Erros (30 min)' },
+        { day: 'Domingo', b1: 'Descanso estratégico', b2: 'Simulado Quinzenal (a cada 2 semanas)', b3: 'Ajuste de metas da semana' }
+      ];
+    }
+
+    function buildAreaWeeks(area) {
+      const sn = area.shortName;
+      if (area.id === 'educacao_fisica') {
+        return [
+          { id: 'w01', phase: 'Fase 1 • Base Teórica', title: 'Semana 01', goal: 'Modular EF (Aulas 01–02) + Português Teoria (início) + LDB (Aulas 01–03).' },
+          { id: 'w02', phase: 'Fase 1 • Base Teórica', title: 'Semana 02', goal: 'Modular EF (Aulas 03–05) + Raciocínio Lógico (Aulas 01–05) + LDB (Aulas 04–06).' },
+          { id: 'w03', phase: 'Fase 1 • Base Teórica', title: 'Semana 03', goal: 'Modular EF (Aulas 06–08) + ECA (Aulas 07–08) + Didática Teoria.' },
+          { id: 'w04', phase: 'Fase 1 • Base Teórica', title: 'Semana 04', goal: 'Modular EF (Aulas 09–10) + CF/88 (Aulas 09–10) + Português Teoria.' },
+          { id: 'w05', phase: 'Fase 1 • Base Teórica', title: 'Semana 05', goal: 'Modular EF (Aulas 11–13) + Raciocínio Lógico (Exercícios) + PPP (Aulas 11–12).' },
+          { id: 'w06', phase: 'Fase 1 • Base Teórica', title: 'Semana 06', goal: 'Tendências Pedagógicas (Aulas 13–16) + Português Teoria + Metodologias Ativas.' },
+          { id: 'w07', phase: 'Fase 1 • Base Teórica', title: 'Semana 07', goal: 'Piaget, Vygotsky e Wallon (Aulas 17–19) + Didática Exercícios + 1º Simulado.' },
+          { id: 'w08', phase: 'Fase 1 • Base Teórica', title: 'Semana 08', goal: 'Avaliações (Aulas 20–22) + Fechamento de Português Teoria + Revisão Fase 1.' },
+          { id: 'w09', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 09', goal: 'Saulo Bezerra (BNCC e DCRC Ceará) + LC 169/2014 (Lei Seca) + 1º Treino Didática.' },
+          { id: 'w10', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 10', goal: 'Saulo Bezerra (Avaliação, Saúde e Inclusão) + PME Fortaleza + Bônus IMPARH Português.' },
+          { id: 'w11', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 11', goal: 'Dominando a Banca Ed. Física (Módulo IMPARH completo: Aulas 01–05) + Novo FUNDEB/PNE.' },
+          { id: 'w12', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 12', goal: 'Saulo Bezerra (História, Esporte, Tempo Integral) + Dominando a Banca Português.' },
+          { id: 'w13', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 13', goal: 'Prova anterior IMPARH 2022 completa + Caderno de Erros + 2 aulas simuladas (15 min).' },
+          { id: 'w14', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 14', goal: 'Caderno Extra 300 Questões Fortaleza + Revisão de Legislação + 2 aulas simuladas.' },
+          { id: 'w15', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 15', goal: 'Simulado cronometrado (60 questões) + Revisão intensiva BNCC/DCRC e Didática.' },
+          { id: 'w16', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 16', goal: 'Revisão leve do Caderno de Erros, lei seca final e 2 simulações completas com arguição.' }
+        ];
+      }
+      return [
+        { id: 'w01', phase: 'Fase 1 • Base Teórica', title: 'Semana 01', goal: `${sn} (Tópicos iniciais) + Português Teoria + LDB (Artigos 1–57).` },
+        { id: 'w02', phase: 'Fase 1 • Base Teórica', title: 'Semana 02', goal: `${sn} (Base conceitual) + Raciocínio Lógico + LDB (Questões).` },
+        { id: 'w03', phase: 'Fase 1 • Base Teórica', title: 'Semana 03', goal: `${sn} (Continuação) + ECA + Fundamentos da Didática.` },
+        { id: 'w04', phase: 'Fase 1 • Base Teórica', title: 'Semana 04', goal: `${sn} (Aprofundamento) + CF/88 (Arts. 205–214) + Português Teoria.` },
+        { id: 'w05', phase: 'Fase 1 • Base Teórica', title: 'Semana 05', goal: `${sn} (Núcleo central) + Raciocínio Lógico + PPP.` },
+        { id: 'w06', phase: 'Fase 1 • Base Teórica', title: 'Semana 06', goal: `${sn} (Aplicações) + Tendências Pedagógicas + Português Teoria.` },
+        { id: 'w07', phase: 'Fase 1 • Base Teórica', title: 'Semana 07', goal: `${sn} (Revisão parcial) + Piaget, Vygotsky e Wallon + 1º Simulado.` },
+        { id: 'w08', phase: 'Fase 1 • Base Teórica', title: 'Semana 08', goal: `${sn} (Fechamento Fase 1) + Avaliação Educacional + Fechamento Português.` },
+        { id: 'w09', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 09', goal: `${area.phase2Focus} + LC 169/2014 + 1º Treino de Didática.` },
+        { id: 'w10', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 10', goal: `${sn} (Tópicos avançados) + PME Fortaleza + Bônus IMPARH Português.` },
+        { id: 'w11', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 11', goal: `${sn} (BNCC/DCRC e Didática da área) + Novo FUNDEB / PNE / Inclusão.` },
+        { id: 'w12', phase: 'Fase 2 • Aprofundamento e IMPARH', title: 'Semana 12', goal: `Resolução de Questões ${sn} (estilo IMPARH) + Revisão de BNCC e Português IMPARH.` },
+        { id: 'w13', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 13', goal: `Prova anterior IMPARH 2022 (${sn}) + Caderno de Erros + 2 aulas simuladas (15 min).` },
+        { id: 'w14', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 14', goal: `Bateria de 125 Questões do Site (${sn}) + Revisão de Legislação + 2 aulas simuladas.` },
+        { id: 'w15', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 15', goal: `Simulado cronometrado (60 questões — Básicas + ${sn}) + Revisão BNCC/DCRC.` },
+        { id: 'w16', phase: 'Fase 3 • Reta Final e Prova Prática', title: 'Semana 16', goal: `Revisão leve do Caderno de Erros, lei seca final e 2 simulações de aula prática de ${sn}.` }
+      ];
     }
 
     function classifyLesson(t) {
@@ -2496,14 +2644,23 @@
       ]
     };
 
+    function makeEvenSlotsFn(totalItems, totalDays) {
+      const base = Math.floor(totalItems / totalDays);
+      const rem = totalItems % totalDays;
+      return (d) => base + (d < rem ? 1 : 0);
+    }
+
     function buildSchedule() {
       const p1Topics = TOPICS.filter((t) => t.phase.startsWith('Fase 1'));
       const p2Topics = TOPICS.filter((t) => t.phase.startsWith('Fase 2'));
 
-      // Fase 1: 8 semanas × 5 dias úteis × 3 aulas = 120 aulas
-      const p1Days = buildBalancedDays(p1Topics, 40, () => 3);
-      // Fase 2: 4 semanas × 6 dias (Seg-Sex: 3 aulas; Sáb: 2, 2, 2, 1) = 67 aulas
-      const p2Days = buildBalancedDays(p2Topics, 24, (d) => (d % 6 === 5 ? (d === 23 ? 1 : 2) : 3));
+      // Fase 1: 8 semanas × 5 dias úteis = 40 dias
+      const p1Days = buildBalancedDays(p1Topics, 40, makeEvenSlotsFn(p1Topics.length, 40));
+      // Fase 2: se > 48 itens usa 24 dias (Seg–Sáb), senão usa 20 dias úteis (Seg–Sex) deixando Sábado focado em prática!
+      const useSatInP2 = p2Topics.length > 48;
+      const p2Days = useSatInP2
+        ? buildBalancedDays(p2Topics, 24, (d) => (d % 6 === 5 ? (d === 23 ? 1 : 2) : 3))
+        : buildBalancedDays(p2Topics, 20, makeEvenSlotsFn(p2Topics.length, 20));
 
       const schedule = [];
       let globalDayIndex = 0;
@@ -2549,7 +2706,7 @@
           } else if (phaseNum === 2) {
             const p2WeekIdx = wIdx - 8;
             if (dIdx < 5) {
-              lessons = p2Days[p2WeekIdx * 6 + dIdx] || [];
+              lessons = useSatInP2 ? (p2Days[p2WeekIdx * 6 + dIdx] || []) : (p2Days[p2WeekIdx * 5 + dIdx] || []);
               const uniqLabels = [...new Set(lessons.map((t) => getTopicStyle(t).label))];
               focus = uniqLabels.join(' + ');
               tasks = [
@@ -2557,8 +2714,8 @@
                 { id: `${week.id}-d${dIdx}-r`, label: 'Revisão 24h + 15 min de leitura de Lei Seca (LC 169/2014 ou PME Fortaleza)' }
               ];
             } else if (dIdx === 5) {
-              lessons = p2Days[p2WeekIdx * 6 + 5] || [];
-              focus = 'Aulas Finais + Treino de Prova Prática (Didática)';
+              lessons = useSatInP2 ? (p2Days[p2WeekIdx * 6 + 5] || []) : [];
+              focus = lessons.length > 0 ? 'Aulas Finais + Treino de Prova Prática (Didática)' : 'Revisão Semanal + Treino de Prova Prática (Didática)';
               tasks = [
                 { id: `${week.id}-d5-did`, label: 'Treino de Plano de Aula (15 min sem slides — roteiro da Prova Prática)' },
                 { id: `${week.id}-d5-err`, label: 'Revisão semanal + Caderno de Erros (30 min)' }
@@ -2568,7 +2725,7 @@
               focus = isSimuladoWeek ? 'Simulado Quinzenal (60 Questões) + Descanso' : 'Descanso Estratégico + Lei Seca Leve';
               tasks = isSimuladoWeek
                 ? [
-                    { id: `${week.id}-d6-sim`, label: 'Simulado Quinzenal estilo IMPARH (Básicas + Ed. Física)' },
+                    { id: `${week.id}-d6-sim`, label: `Simulado Quinzenal estilo IMPARH (Básicas + ${getActiveArea().shortName})` },
                     { id: `${week.id}-d6-rest`, label: 'Descanso estratégico após o simulado' }
                   ]
                 : [
@@ -2577,10 +2734,11 @@
             }
           } else {
             const p3Day = PHASE3_DAYS[week.id][dIdx];
-            focus = p3Day.focus;
+            const areaName = getActiveArea().name;
+            focus = p3Day.focus.replace(/Ed\. Física|Educação Física/g, areaName);
             tasks = p3Day.tasks.map((label, tIdx) => ({
               id: `${week.id}-d${dIdx}-t${tIdx}`,
-              label
+              label: label.replace(/Ed\. Física|Educação Física/g, areaName)
             }));
           }
 
@@ -2609,37 +2767,111 @@
       return schedule;
     }
 
-    const SCHEDULE = buildSchedule();
-    const ALL_DAYS = SCHEDULE.flatMap((w) => w.days);
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            topics: parsed.topics || {},
-            weeks: parsed.weeks || {},
-            tasks: parsed.tasks || {},
-            quizAnswers: parsed.quizAnswers || {},
-            selectedWeek: parsed.selectedWeek || null
-          };
-        }
-      } catch (e) {
-        // ignore storage errors
-      }
-      return { topics: {}, weeks: {}, tasks: {}, quizAnswers: {}, selectedWeek: null };
-    }
+    let state = {
+      displayName: 'Visitante',
+      area: 'educacao_fisica',
+      topics: {},
+      weeks: {},
+      tasks: {},
+      quizAnswers: {},
+      selectedWeek: null
+    };
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        // ignore storage errors
+      if (window.FirebaseBridge && activeUid) {
+        window.FirebaseBridge.scheduleSave(activeUid, state);
+      } else {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // ignore
+        }
       }
     }
 
-    let state = loadState();
+    function updateAreaUI() {
+      const area = getActiveArea();
+      const basicCount = BASIC_TOPICS.length;
+      const specCount = TOPICS.length - basicCount;
+
+      document.title = `SME Fortaleza — Professor Efetivo (${area.name})`;
+      document.getElementById('headerTitle').textContent = `${area.icon} Professor Efetivo — ${area.name}`;
+      document.getElementById('userNameBadge').textContent = `👤 ${state.displayName || 'Estudante'}`;
+      document.getElementById('kpiWatchedSub').textContent = `${basicCount} Básicas • ${specCount} Específicas`;
+      document.getElementById('tabEditalBtn').textContent = `Edital & Vídeos (${TOPICS.length})`;
+      document.getElementById('metodoStage1Text').textContent =
+        `30 questões de Conhecimentos Básicos (Português, Raciocínio Lógico, Legislação Básica da Educação e Temas Educacionais/Pedagógicos) + 30 questões de Conhecimentos Específicos de ${area.name}.`;
+      document.getElementById('metodoPracticalTip').textContent =
+        `Foco para ${area.name}: ${area.practicalTip}`;
+
+      // Update Edital filters dynamically
+      const filterBlock = document.getElementById('filterBlock');
+      filterBlock.innerHTML = `
+        <option value="all">Todos os Blocos (${TOPICS.length})</option>
+        <option value="Conhecimentos Básicos">Conhecimentos Básicos (${basicCount})</option>
+        <option value="Conhecimentos Específicos">${area.name} — Específica (${specCount})</option>
+      `;
+
+      const discCounts = {};
+      TOPICS.forEach((t) => {
+        discCounts[t.discipline] = (discCounts[t.discipline] || 0) + 1;
+      });
+      const filterDisc = document.getElementById('filterDiscipline');
+      filterDisc.innerHTML = `<option value="all">Todas as Disciplinas</option>` +
+        Object.entries(discCounts).map(([d, c]) => `<option value="${d}">${d} (${c})</option>`).join('');
+
+      let cTeoria = 0; let cQuest = 0; let c300 = 0; let cComp = 0;
+      TOPICS.forEach((t) => {
+        const info = classifyLesson(t);
+        if (info.format === 'teoria') cTeoria += 1;
+        else if (info.format === 'questoes') cQuest += 1;
+        else if (info.format === 'curso300') c300 += 1;
+        if (info.isComplementary) cComp += 1;
+      });
+      const filterFormat = document.getElementById('filterFormat');
+      filterFormat.innerHTML = `
+        <option value="all">Todos os Formatos (${TOPICS.length})</option>
+        <option value="teoria">📘 Só Teoria / Assunto (${cTeoria})</option>
+        <option value="questoes">📝 Só Resolução de Questões (${cQuest})</option>
+        <option value="curso300">🎯 Curso 300 Questões (${c300})</option>
+        <option value="complementar">⚠️ Complementares (${cComp})</option>
+      `;
+
+      // Update Quiz discipline dropdown
+      const quizDisc = document.getElementById('quizFilterDiscipline');
+      quizDisc.innerHTML = `
+        <option value="all">Todas as Disciplinas (${QUIZ_QUESTIONS.length})</option>
+        <option value="Língua Portuguesa">Língua Portuguesa — Básica (25)</option>
+        <option value="Raciocínio Lógico">Raciocínio Lógico (25)</option>
+        <option value="Legislação Educacional">Legislação Educacional e Local (25)</option>
+        <option value="Temas Pedagógicos e Didática">Temas Pedagógicos e Didática (25)</option>
+        <option value="${area.quizDiscipline}">${area.quizLabel}</option>
+      `;
+    }
+
+    function applyActiveArea(areaId) {
+      activeAreaId = AREAS_MAP[areaId] ? areaId : 'educacao_fisica';
+      state.area = activeAreaId;
+      const area = getActiveArea();
+
+      const specTopics = area.useBuiltinEfTopics ? EF_SPECIFIC_TOPICS : (area.topics || []);
+      TOPICS = [...BASIC_TOPICS, ...specTopics];
+      WEEKLY_ROUTINE = buildAreaWeeklyRoutine(area);
+      WEEKS = buildAreaWeeks(area);
+      SCHEDULE = buildSchedule();
+      ALL_DAYS = SCHEDULE.flatMap((w) => w.days);
+
+      const specQuestions = area.id === 'educacao_fisica'
+        ? EF_QUESTIONS
+        : OTHER_SPECIFIC_QUESTIONS.filter((q) => q.discipline === area.quizDiscipline);
+      QUIZ_QUESTIONS = [...ALL_BASIC_QUESTIONS, ...specQuestions];
+      quizOrder = QUIZ_QUESTIONS.map((q) => q.id);
+
+      customDayCursor = null;
+      updateAreaUI();
+      renderQuizSubjectOptions();
+      renderWeeklyRoutine();
+    }
     let currentPhaseFilter = 'all';
     let todayMode = 'plan'; // 'plan' | 'mix'
     let customDayCursor = null; // null = auto next pending day
@@ -2718,11 +2950,13 @@
     }
 
     function mapLessonToQuizDiscipline(t) {
-      if (t.discipline.startsWith('Língua Portuguesa')) return 'Língua Portuguesa';
-      if (t.discipline.startsWith('Raciocínio')) return 'Raciocínio Lógico';
-      if (t.discipline.startsWith('Legislação')) return 'Legislação Educacional';
-      if (t.discipline.startsWith('Temas Pedagógicos')) return 'Temas Pedagógicos e Didática';
-      return 'Educação Física';
+      if (t.block === 'Conhecimentos Básicos') {
+        if (t.discipline.startsWith('Língua Portuguesa')) return 'Língua Portuguesa';
+        if (t.discipline.startsWith('Raciocínio')) return 'Raciocínio Lógico';
+        if (t.discipline.startsWith('Legislação')) return 'Legislação Educacional';
+        return 'Temas Pedagógicos e Didática';
+      }
+      return getActiveArea().quizDiscipline;
     }
 
     function updateKPIs() {
@@ -2735,10 +2969,11 @@
         if (st.reviewed) reviewed += 1;
         questions += Number(st.questions) || 0;
       });
-      const quizDone = Object.keys(state.quizAnswers || {}).length;
+      const activeQuizIds = new Set(QUIZ_QUESTIONS.map((q) => q.id));
+      const quizDone = Object.keys(state.quizAnswers || {}).filter((id) => activeQuizIds.has(id)).length;
       const totalQuestions = questions + quizDone;
       const weeksDone = WEEKS.filter((w) => Boolean(state.weeks[w.id])).length;
-      const pct = Math.round((watched / TOPICS.length) * 100);
+      const pct = TOPICS.length > 0 ? Math.round((watched / TOPICS.length) * 100) : 0;
 
       document.getElementById('kpiWatched').textContent = `${watched} / ${TOPICS.length}`;
       document.getElementById('kpiPercent').textContent = `${pct}%`;
@@ -2836,7 +3071,7 @@
 
     function getVariedMixLessons() {
       // Group unwatched lessons by distinct subject group (keeping sequential order inside each group!)
-      const groupsOrder = ['EF', 'PT', 'PED', 'LEG', 'RLM', 'EF_IMP'];
+      const groupsOrder = ['SPEC', 'PT', 'PED', 'LEG', 'RLM', 'SPEC_IMP'];
       const buckets = {};
       groupsOrder.forEach((g) => { buckets[g] = []; });
       TOPICS.forEach((t) => {
@@ -3155,8 +3390,10 @@
       });
 
       const summaryBadges = Object.entries(subjectSummaryMap).map(([k, count]) => {
-        const st = DISCIPLINE_STYLES[k];
-        return `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border ${st.badge}"><span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${st.label}: ${count}</span>`;
+        const area = getActiveArea();
+        const st = DISCIPLINE_STYLES[k] || DISCIPLINE_STYLES.SPEC;
+        const label = k === 'SPEC' ? area.shortName : k === 'SPEC_IMP' ? `${area.shortName} (IMPARH)` : st.label;
+        return `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border ${st.badge}"><span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${label}: ${count}</span>`;
       }).join('');
 
       // For Phase 3, also show quick list of any unwatched / unreviewed lessons dynamically
@@ -3222,8 +3459,10 @@
             const done = isDayComplete(d);
             const isNextUp = nextPendingDay && nextPendingDay.globalDayIndex === d.globalDayIndex;
             const dayBadges = [...new Set(d.lessons.map((t) => getBucketKey(t)))].map((k) => {
-              const st = DISCIPLINE_STYLES[k];
-              return `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${st.badge}">${st.label}</span>`;
+              const area = getActiveArea();
+              const st = DISCIPLINE_STYLES[k] || DISCIPLINE_STYLES.SPEC;
+              const label = k === 'SPEC' ? area.shortName : k === 'SPEC_IMP' ? `${area.shortName} (IMPARH)` : st.label;
+              return `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${st.badge}">${label}</span>`;
             }).join('');
 
             return `
@@ -3455,8 +3694,6 @@
     });
 
     // ===================== RESOLUÇÃO DE QUESTÕES (BANCO INTERATIVO) =====================
-    const QUIZ_QUESTIONS = Array.isArray(window.QUESTION_BANK) ? [...window.QUESTION_BANK] : [];
-    let quizOrder = QUIZ_QUESTIONS.map((q) => q.id);
     const quizDraftSelection = {}; // { [questionId]: optionIndex } before clicking "Responder"
 
     function getQuizQuestionById(id) {
@@ -3772,7 +4009,15 @@
       resetModal.classList.add('hidden');
     });
     document.getElementById('btnConfirmReset').addEventListener('click', () => {
-      state = { topics: {}, weeks: {}, tasks: {}, quizAnswers: {}, selectedWeek: null };
+      state = {
+        displayName: state.displayName,
+        area: state.area,
+        topics: {},
+        weeks: {},
+        tasks: {},
+        quizAnswers: {},
+        selectedWeek: null
+      };
       Object.keys(quizDraftSelection).forEach((k) => delete quizDraftSelection[k]);
       customDayCursor = null;
       saveState();
@@ -3780,10 +4025,158 @@
       resetModal.classList.add('hidden');
     });
 
-    // Init
-    renderQuizSubjectOptions();
-    renderWeeklyRoutine();
-    refreshAllViews();
+    // ===================== LOGIN ANÔNIMO (COM NOME) & SELETOR DE ÁREA =====================
+    const authScreen = document.getElementById('authScreen');
+    const authLoadingState = document.getElementById('authLoadingState');
+    const authFormFields = document.getElementById('authFormFields');
+    const authAreaGrid = document.getElementById('authAreaGrid');
+    const authErrorMsg = document.getElementById('authErrorMsg');
+    const loginNameInput = document.getElementById('loginNameInput');
+    const btnAuthSubmit = document.getElementById('btnAuthSubmit');
+    const areaSwitchModal = document.getElementById('areaSwitchModal');
+    const switchAreaGrid = document.getElementById('switchAreaGrid');
+    const syncStatusBadge = document.getElementById('syncStatusBadge');
+
+    let selectedLoginArea = 'educacao_fisica';
+
+    function renderAreaCards(container, chosenId, dataAttr) {
+      container.innerHTML = AREA_LIST.map((a) => {
+        const active = a.id === chosenId;
+        return `
+          <button type="button" ${dataAttr}="${a.id}"
+                  class="text-left p-3.5 rounded-xl border-2 transition ${active ? 'border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-500' : 'border-slate-200 bg-white hover:border-slate-400'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold text-slate-900">${a.icon} ${a.name}</span>
+              ${active ? '<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-600 text-white">Selecionada</span>' : ''}
+            </div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${a.description}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateSyncBadge(status, label) {
+      if (!syncStatusBadge) return;
+      const icon = status === 'synced' ? '☁️' : status === 'syncing' ? '⏳' : status === 'error' ? '⚠️' : '💾';
+      syncStatusBadge.textContent = `${icon} ${label}`;
+      syncStatusBadge.className = status === 'synced'
+        ? 'inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300 bg-emerald-950/70 border border-emerald-800 px-2.5 py-1 rounded-full'
+        : status === 'error'
+          ? 'inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300 bg-amber-950/70 border border-amber-800 px-2.5 py-1 rounded-full'
+          : 'inline-flex items-center gap-1 text-[11px] font-semibold text-slate-300 bg-slate-800/80 border border-slate-700 px-2.5 py-1 rounded-full';
+    }
+
+    function enterAppWithProfile(profile) {
+      activeUid = profile.uid;
+      state = {
+        displayName: profile.displayName || 'Estudante',
+        area: profile.area || 'educacao_fisica',
+        topics: profile.topics || {},
+        weeks: profile.weeks || {},
+        tasks: profile.tasks || {},
+        quizAnswers: profile.quizAnswers || {},
+        selectedWeek: profile.selectedWeek || null
+      };
+      applyActiveArea(state.area);
+      refreshAllViews();
+      authScreen.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function showAuthScreen() {
+      authLoadingState.classList.add('hidden');
+      authFormFields.classList.remove('hidden');
+      authErrorMsg.classList.add('hidden');
+      renderAreaCards(authAreaGrid, selectedLoginArea, 'data-login-area');
+      authScreen.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    authAreaGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-login-area]');
+      if (!btn) return;
+      selectedLoginArea = btn.dataset.loginArea;
+      renderAreaCards(authAreaGrid, selectedLoginArea, 'data-login-area');
+    });
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = loginNameInput.value.trim();
+      if (!name) {
+        authErrorMsg.textContent = 'Por favor, digite seu nome para continuar.';
+        authErrorMsg.classList.remove('hidden');
+        return;
+      }
+      authErrorMsg.classList.add('hidden');
+      btnAuthSubmit.disabled = true;
+      btnAuthSubmit.textContent = 'Entrando...';
+      try {
+        const profile = await window.FirebaseBridge.loginAnonymous(name, selectedLoginArea);
+        enterAppWithProfile(profile);
+      } catch (err) {
+        console.error('Erro no login anônimo:', err);
+        authErrorMsg.textContent = `Não foi possível entrar agora: ${err.message || err}`;
+        authErrorMsg.classList.remove('hidden');
+      } finally {
+        btnAuthSubmit.disabled = false;
+        btnAuthSubmit.textContent = 'Entrar e Começar a Estudar →';
+      }
+    });
+
+    // Switch Area Modal
+    document.getElementById('btnSwitchArea').addEventListener('click', () => {
+      renderAreaCards(switchAreaGrid, activeAreaId, 'data-switch-area');
+      areaSwitchModal.classList.remove('hidden');
+    });
+    document.getElementById('btnCloseAreaModal').addEventListener('click', () => {
+      areaSwitchModal.classList.add('hidden');
+    });
+    areaSwitchModal.addEventListener('click', (e) => {
+      if (e.target === areaSwitchModal) areaSwitchModal.classList.add('hidden');
+    });
+    switchAreaGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-switch-area]');
+      if (!btn) return;
+      const newArea = btn.dataset.switchArea;
+      applyActiveArea(newArea);
+      saveState();
+      refreshAllViews();
+      areaSwitchModal.classList.add('hidden');
+    });
+
+    // Logout / Switch User
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      if (window.FirebaseBridge) {
+        await window.FirebaseBridge.logout();
+      }
+      activeUid = null;
+      loginNameInput.value = '';
+      selectedLoginArea = activeAreaId;
+      showAuthScreen();
+    });
+
+    // Boot with FirebaseBridge
+    function bootApp() {
+      applyActiveArea('educacao_fisica');
+      authLoadingState.classList.remove('hidden');
+      authFormFields.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+
+      window.FirebaseBridge.onSyncStatus(updateSyncBadge);
+      window.FirebaseBridge.initAuthObserver((profile) => {
+        if (profile && profile.displayName && profile.area) {
+          enterAppWithProfile(profile);
+        } else {
+          showAuthScreen();
+        }
+      });
+    }
+
+    if (window.FirebaseBridge) {
+      bootApp();
+    } else {
+      window.addEventListener('firebase-bridge-ready', bootApp, { once: true });
+    }
   </script>
 </body>
 </html>

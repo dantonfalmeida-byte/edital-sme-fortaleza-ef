@@ -1,0 +1,166 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Authentication:
+//   - Firebase Anonymous Authentication (signInAnonymously) is
+//     intentionally supported so each learner has isolated study
+//     progress scoped strictly to request.auth.uid.
+//   - No email_verified or non-anonymous provider restriction is
+//     applied; all operations still require request.auth != null.
+//
+// Collection: users
+// Document ID: {userId} (must match request.auth.uid)
+// Access Pattern:
+//   - Owner-only get, create, update, delete on /users/{userId}.
+//   - Collection listing (/users) is explicitly denied so no user
+//     can enumerate other users.
+// Fields (strict allowlist; all 9 fields required):
+//   - displayName: string (required, trimmed non-empty, length 1..60)
+//       User-chosen display name for the study profile.
+//   - area: string (required, enum: 'educacao_fisica' | 'quimica' |
+//       'portugues' | 'matematica' | 'biologia')
+//       Selected SME Fortaleza concurso subject area.
+//   - topics: map (required, size <= 400)
+//       Map of topic IDs to study progress entries.
+//   - weeks: map (required, size <= 25)
+//       Map of week IDs to weekly completion state.
+//   - tasks: map (required, size <= 300)
+//       Map of task IDs to task completion state.
+//   - quizAnswers: map (required, size <= 350)
+//       Map of quiz question IDs to selected answers.
+//   - selectedWeek: null | string (required key, null or length <= 16)
+//       Currently active study week identifier (e.g., 'w01').
+//   - createdAt: timestamp (required, == request.time on create,
+//       immutable on update)
+//       Server timestamp recorded when the profile is first created.
+//   - updatedAt: timestamp (required, == request.time on create
+//       and update)
+//       Server timestamp recorded on every write.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the caller is authenticated (including Anonymous Auth)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated caller owns the target user document
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields exist on the resulting document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate displayName: non-empty after trim, bounded 1..60 chars
+    function isValidDisplayName(name) {
+      return name is string &&
+             name.size() >= 1 &&
+             name.size() <= 60 &&
+             name.trim().size() >= 1;
+    }
+
+    // Validate concurso subject area enum
+    function isValidArea(area) {
+      return area is string &&
+             area in [
+               'educacao_fisica',
+               'quimica',
+               'portugues',
+               'matematica',
+               'biologia'
+             ];
+    }
+
+    // Validate map type and maximum entry count to prevent DoS
+    function isValidBoundedMap(mapData, maxSize) {
+      return mapData is map && mapData.size() <= maxSize;
+    }
+
+    // Validate selectedWeek: either null or a short week identifier string
+    function isValidSelectedWeek(val) {
+      return val == null || (val is string && val.size() <= 16);
+    }
+
+    // ===============================================================
+    // Domain Validators (enforced on BOTH create and update)
+    // ===============================================================
+
+    function isValidUserProfile(data) {
+      let allowedFields = [
+        'displayName',
+        'area',
+        'topics',
+        'weeks',
+        'tasks',
+        'quizAnswers',
+        'selectedWeek',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             isValidDisplayName(data.displayName) &&
+             isValidArea(data.area) &&
+             isValidBoundedMap(data.topics, 400) &&
+             isValidBoundedMap(data.weeks, 25) &&
+             isValidBoundedMap(data.tasks, 300) &&
+             isValidBoundedMap(data.quizAnswers, 350) &&
+             isValidSelectedWeek(data.selectedWeek) &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp &&
+             data.updatedAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      // Users can read only their own profile document; listing /users is denied
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      // Users can create only their own profile with valid schema and server timestamps
+      allow create: if isOwner(userId) &&
+                    isValidUserProfile(request.resource.data) &&
+                    request.resource.data.createdAt == request.time;
+
+      // Users can update only their own profile with full schema validation and immutable createdAt
+      allow update: if isOwner(userId) &&
+                    isValidUserProfile(request.resource.data) &&
+                    areImmutableFieldsUnchanged(['createdAt']) &&
+                    request.resource.data.createdAt == resource.data.createdAt;
+
+      // Users can delete only their own profile document
+      allow delete: if isOwner(userId);
+    }
+
+    // Default deny for all other paths and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

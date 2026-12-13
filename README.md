@@ -1,15 +1,25 @@
-# Edital & Cronograma — SME Fortaleza (Educação Física)
+# Portal de Estudos — SME Fortaleza (Professor Efetivo • Banca IMPARH)
 
-Painel interativo em HTML/Tailwind para acompanhamento de estudos do concurso **Professor Efetivo — Educação Física (SME Fortaleza / Banca IMPARH)**.
+Plataforma interativa para preparação ao concurso de **Professor Efetivo da SME Fortaleza** com **Login Anônimo (com nome)**, sincronização em nuvem via **Firebase Auth + Cloud Firestore** (progresso isolado por pessoa) e suporte a **5 disciplinas específicas**.
+
+## Áreas Disponíveis
+
+Todas as áreas compartilham os **Conhecimentos Básicos** (**121 aulas + 100 questões**: Língua Portuguesa, Raciocínio Lógico, Legislação Educacional/Municipal e Temas Pedagógicos/Didática) + a parte específica escolhida antes de entrar:
+
+- 🏃 **Educação Física** (66 aulas do Tiradentes Educação + 25 questões específicas)
+- 🧪 **Química** (24 tópicos do edital verticalizado + 25 questões específicas)
+- 📚 **Língua Portuguesa — Específica** (24 tópicos + 25 questões específicas)
+- 📐 **Matemática** (24 tópicos + 25 questões específicas)
+- 🧬 **Biologia** (24 tópicos + 25 questões específicas)
 
 ## Recursos
 
-- **Edital Verticalizado & Videoaulas (187 aulas):** busca, filtros por bloco, disciplina e status, controle de aulas assistidas, revisões e questões resolvidas (salvo automaticamente no `localStorage`).
-- **Cronograma Interativo & Clicável (16 Semanas):** todas as 187 videoaulas distribuídas dia a dia com rodízio inteligente entre disciplinas (sem cansar na mesma matéria), painel "O Que Estudar Hoje", modo **Mix Livre (3 Matérias Diferentes)**, links diretos para cada aula e checklist de prática/revisão sincronizado com o Edital.
-- **Método de Estudo & Prova Prática:** estrutura do concurso e roteiro para a exposição didática de 15 minutos + arguição.
+- **Login Anônimo com Nome + Escolha de Área (Firebase):** cada usuário possui UID próprio, vê apenas o seu progresso/área e pode trocar de área mantendo as matérias básicas salvas.
+- **Edital Verticalizado & Aulas em Janela Lateral:** filtros por bloco, disciplina, formato (Teoria vs. Questões) e status.
+- **Cronograma Interativo (16 Semanas):** rodízio inteligente entre matérias para variar todos os dias + modo **Mix Livre (3 Matérias Diferentes)**.
+- **Banco de Questões (225 no total — 125 por área):** gabarito e comentário revelados após responder, placar de acertos/erros, **Assunto que Mais Acertou**, **Assunto que Mais Errou** e Caderno de Erros.
 
-## Publicação (Cloudflare)
+## Publicação
 
-```bash
-cf deploy .
-```
+- **Cloudflare Workers Static Assets:** `cf deploy .`
+- **Firebase Auth + Firestore Rules:** `npx -y firebase-tools@latest deploy --only auth,firestore`
