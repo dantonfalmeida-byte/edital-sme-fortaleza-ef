@@ -23,6 +23,14 @@
     .tab-inactive:hover {
       background-color: #f1f5f9;
     }
+    .week-pill-active {
+      border-color: #0f172a;
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .week-pill-active .week-meta {
+      color: #cbd5e1;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
@@ -89,13 +97,31 @@
       </div>
     </section>
 
+    <!-- Quick Next-Session Banner -->
+    <section id="quickStudyBar" aria-label="Próxima sessão de estudo"
+             class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white rounded-xl p-4 shadow-sm border border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold uppercase tracking-wider text-emerald-400">Próxima Sessão Variada</span>
+          <span id="quickBarMeta" class="text-slate-300">Carregando cronograma...</span>
+        </div>
+        <p id="quickBarSubjects" class="text-sm font-semibold text-white">...</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btnGoToToday" type="button"
+                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+          Abrir Cronograma de Hoje →
+        </button>
+      </div>
+    </section>
+
     <!-- Navigation Tabs -->
     <nav aria-label="Seções principais" class="flex flex-wrap gap-2 bg-slate-200/70 p-1.5 rounded-xl w-full sm:w-fit">
       <button type="button" data-tab="edital" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-semibold transition">
         Edital &amp; Vídeos (187)
       </button>
       <button type="button" data-tab="cronograma" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-sm font-semibold transition">
-        Cronograma (16 Semanas)
+        Cronograma Interativo (16 Semanas)
       </button>
       <button type="button" data-tab="metodo" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-sm font-semibold transition">
         Como Estudar &amp; Prova Prática
@@ -141,14 +167,62 @@
       <div id="topicsContainer" class="space-y-3"></div>
     </section>
 
-    <!-- TAB 2: CRONOGRAMA -->
+    <!-- TAB 2: CRONOGRAMA INTERATIVO -->
     <section id="panel-cronograma" class="hidden space-y-6">
-      <!-- Rotina Semanal Padrão -->
+      <!-- Modo Estudar Agora: Próximo Dia do Plano OU Mix Livre Anti-Tédio -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mb-1.5">
+              <span>Rodízio Inteligente • Sem Repetir Matéria</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">O Que Estudar Hoje</h2>
+            <p class="text-sm text-slate-500">As 187 aulas foram intercaladas entre Português, Pedagógico, Legislação, RLM e Educação Física para você variar todo dia.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1 rounded-lg w-fit">
+            <button id="btnModePlan" type="button"
+                    class="px-3 py-1.5 rounded-md text-xs font-bold bg-slate-900 text-white transition">
+              Próximo Dia do Plano
+            </button>
+            <button id="btnModeMix" type="button"
+                    class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-700 hover:bg-white transition">
+              Mix Livre (3 Matérias Diferentes)
+            </button>
+          </div>
+        </div>
+
+        <!-- Container dinâmico: Sessão de Hoje ou Mix Livre -->
+        <div id="todaySessionContainer"></div>
+      </div>
+
+      <!-- Plano Interativo de 16 Semanas (Dia a Dia) -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Cronograma Clicável — 16 Semanas (Dia a Dia)</h2>
+            <p class="text-sm text-slate-500">Clique em qualquer semana abaixo para abrir as aulas e tarefas de Segunda a Domingo. Tudo sincroniza automaticamente com o Edital.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="phaseFilterBar">
+            <button type="button" data-phase="all" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition">Todas (16)</button>
+            <button type="button" data-phase="1" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Fase 1 (Sem 1–8)</button>
+            <button type="button" data-phase="2" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Fase 2 (Sem 9–12)</button>
+            <button type="button" data-phase="3" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Fase 3 (Sem 13–16)</button>
+          </div>
+        </div>
+
+        <!-- Seletor de Semanas -->
+        <div id="weeksContainer" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
+
+        <!-- Detalhe Dia a Dia da Semana Selecionada -->
+        <div id="weekDetailContainer" class="pt-4 border-t border-slate-200 space-y-4"></div>
+      </div>
+
+      <!-- Rotina Semanal Padrão (Referência Clicável) -->
       <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Rotina Semanal Padrão (2h30 por dia)</h2>
-            <p class="text-sm text-slate-500">Ciclo equilibrado entre Teoria, Legislação, Educação Física e Questões da banca IMPARH.</p>
+            <p class="text-sm text-slate-500">Clique em qualquer dia para pular para esse dia na semana selecionada acima.</p>
           </div>
           <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 w-fit">15h a 17h30 / semana</span>
         </div>
@@ -165,15 +239,6 @@
             <tbody id="weeklyRoutineBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
-      </div>
-
-      <!-- Plano de 16 Semanas -->
-      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-        <div class="mb-4">
-          <h2 class="text-lg font-bold text-slate-900">Plano de 16 Semanas (3 Fases)</h2>
-          <p class="text-sm text-slate-500">Marque cada semana conforme for concluindo as metas de aulas e questões.</p>
-        </div>
-        <div id="weeksContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
     </section>
 
@@ -2158,6 +2223,241 @@
 
     const STORAGE_KEY = 'sme_fortaleza_ef_v2';
 
+    const DAY_NAMES = [
+      'Segunda-feira',
+      'Terça-feira',
+      'Quarta-feira',
+      'Quinta-feira',
+      'Sexta-feira',
+      'Sábado',
+      'Domingo'
+    ];
+
+    const DISCIPLINE_STYLES = {
+      PT: { label: 'Português', badge: 'bg-sky-50 text-sky-700 border-sky-200', dot: 'bg-sky-500' },
+      RLM: { label: 'Raciocínio Lógico', badge: 'bg-violet-50 text-violet-700 border-violet-200', dot: 'bg-violet-500' },
+      LEG: { label: 'Legislação', badge: 'bg-amber-50 text-amber-800 border-amber-200', dot: 'bg-amber-500' },
+      PED: { label: 'Pedagógico / Didática', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', dot: 'bg-indigo-500' },
+      EF: { label: 'Educação Física', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' },
+      EF_IMP: { label: 'Ed. Física (IMPARH)', badge: 'bg-teal-50 text-teal-800 border-teal-200', dot: 'bg-teal-500' }
+    };
+
+    function getBucketKey(t) {
+      if (t.discipline.startsWith('Língua Portuguesa')) return 'PT';
+      if (t.discipline.startsWith('Raciocínio')) return 'RLM';
+      if (t.discipline.startsWith('Legislação')) return 'LEG';
+      if (t.discipline.startsWith('Temas Pedagógicos')) return 'PED';
+      if (t.discipline.includes('Banca IMPARH')) return 'EF_IMP';
+      return 'EF';
+    }
+
+    function getTopicStyle(t) {
+      return DISCIPLINE_STYLES[getBucketKey(t)] || DISCIPLINE_STYLES.EF;
+    }
+
+    function buildBalancedDays(phaseTopics, totalDays, slotsPerDayFn) {
+      const queues = {};
+      phaseTopics.forEach((t) => {
+        const k = getBucketKey(t);
+        if (!queues[k]) queues[k] = [];
+        queues[k].push(t);
+      });
+      const initialTotals = {};
+      const takenCount = {};
+      Object.keys(queues).forEach((k) => {
+        initialTotals[k] = queues[k].length;
+        takenCount[k] = 0;
+      });
+      let totalSlots = 0;
+      for (let d = 0; d < totalDays; d += 1) totalSlots += slotsPerDayFn(d);
+
+      const days = [];
+      let globalSlot = 0;
+      let lastPicked = null;
+
+      for (let d = 0; d < totalDays; d += 1) {
+        const slots = slotsPerDayFn(d);
+        const dayTopics = [];
+        const usedToday = new Set();
+        for (let s = 0; s < slots; s += 1) {
+          globalSlot += 1;
+          const progress = globalSlot / totalSlots;
+          const candidates = Object.keys(queues).filter((k) => queues[k].length > 0);
+          if (!candidates.length) break;
+          const scored = candidates.map((k) => {
+            const expected = initialTotals[k] * progress;
+            const deficit = expected - takenCount[k];
+            const sameDayPenalty = usedToday.has(k) ? -1.8 : 0;
+            const consecutivePenalty = k === lastPicked ? -0.6 : 0;
+            return { k, score: deficit + sameDayPenalty + consecutivePenalty };
+          });
+          scored.sort((a, b) => b.score - a.score);
+          const chosen = scored[0].k;
+          dayTopics.push(queues[chosen].shift());
+          takenCount[chosen] += 1;
+          usedToday.add(chosen);
+          lastPicked = chosen;
+        }
+        days.push(dayTopics);
+      }
+      return days;
+    }
+
+    const PHASE3_DAYS = {
+      w13: [
+        { focus: 'Prova IMPARH 2022 + Correção', tasks: ['Resolver as 30 questões de Conhecimentos Básicos da Prova IMPARH 2022', 'Anotar todos os erros no Caderno de Erros por disciplina'] },
+        { focus: 'Prova IMPARH 2022 (Ed. Física)', tasks: ['Resolver as 30 questões de Educação Física da Prova IMPARH 2022', 'Revisar os tópicos da BNCC/DCRC errados na prova'] },
+        { focus: 'Revisão Ativa + 1ª Aula Simulada', tasks: ['Revisão rápida de Português (Crase, Regência e Concordância — 15 questões)', 'Gravar/treinar 1ª aula simulada (15 min sem slides + 5 min perguntas)'] },
+        { focus: 'Lei Seca + Raciocínio Lógico', tasks: ['Leitura direcionada: LDB (arts. 1–37) + ECA (arts. 53–59)', 'Resolver 15 questões de Raciocínio Lógico (Conectivos e Tabela-Verdade)'] },
+        { focus: 'Pedagógico + 2ª Aula Simulada', tasks: ['Revisar Tendências Pedagógicas, Piaget, Vygotsky e Wallon (15 questões)', 'Treinar 2ª aula simulada (tema de Esporte Escolar ou Jogos/Brincadeiras — 15 min)'] },
+        { focus: 'Caderno de Erros + Revisão Geral', tasks: ['Refazer todas as questões erradas da semana', 'Revisar roteiro da Prova Prática (Abertura → Aquecimento → Desenvolvimento/Inclusão → Avaliação)'] },
+        { focus: 'Descanso & Organização', tasks: ['Descanso estratégico e ajuste das prioridades da Semana 14'] }
+      ],
+      w14: [
+        { focus: 'Caderno Extra 300 Questões — Parte 1', tasks: ['Resolver 30 questões mistas (Português + Legislação) do Caderno Extra', 'Revisar anotações de LC nº 169/2014 (Gestão Democrática e Magistério)'] },
+        { focus: 'Caderno Extra 300 Questões — Parte 2', tasks: ['Resolver 30 questões mistas (Educação Física + Didática)', 'Revisar Abordagens Pedagógicas da Educação Física (Crítico-Superadora, Desenvolvimentista, Saúde Renovada)'] },
+        { focus: 'Lei Seca Municipal + 3ª Aula Simulada', tasks: ['Revisar PME de Fortaleza (Lei 10.371/2015) e Novo FUNDEB', 'Treinar 3ª aula simulada (tema: Ginástica ou Dança/Lutas na BNCC — 15 min)'] },
+        { focus: 'Bateria IMPARH (Português + RLM)', tasks: ['Resolver 20 questões recentes da banca IMPARH de Português', 'Resolver 10 questões de Sequências e Diagramas Lógicos'] },
+        { focus: 'Inclusão + 4ª Aula Simulada', tasks: ['Revisar Educação Inclusiva, PcD e Neurodivergentes na Educação Física', 'Treinar 4ª aula simulada destacando adaptações inclusivas no quadro (15 min)'] },
+        { focus: 'Revisão 7d/30d + Caderno de Erros', tasks: ['Refazer 20 questões do Caderno de Erros acumulado', 'Simular 5 minutos de arguição oral da banca sobre seu plano de aula'] },
+        { focus: 'Descanso Estratégico', tasks: ['Descanso ativo e preparo para o Simulado Cronometrado da Semana 15'] }
+      ],
+      w15: [
+        { focus: 'Simulado Cronometrado (60 Questões)', tasks: ['Fazer simulado completo de 60 questões (30 Básicas + 30 Ed. Física) com tempo real de prova', 'Corrigir o gabarito e mapear os 3 assuntos com menor índice de acerto'] },
+        { focus: 'Ataque aos Pontos Fracos (Básicas)', tasks: ['Revisar os 2 piores assuntos de Conhecimentos Básicos do simulado', 'Resolver 20 questões focadas nesses tópicos'] },
+        { focus: 'Ataque aos Pontos Fracos (Ed. Física)', tasks: ['Revisar BNCC e DCRC Ceará da Educação Física (unidades temáticas e habilidades)', 'Resolver 20 questões focadas nos erros específicos do simulado'] },
+        { focus: 'Didática, Currículo e Avaliação', tasks: ['Revisão expressa de PPP, Teorias do Currículo e Avaliação Formativa', 'Montar esqueleto de quadro branco para 3 temas sorteáveis de Ed. Física'] },
+        { focus: '5ª Aula Simulada Completa', tasks: ['Sortear 1 tema de Ed. Física e preparar plano de aula à mão em 30 min', 'Apresentar aula completa (15 min cronometrados + 5 min arguição)'] },
+        { focus: 'Revisão Intensiva de Legislação', tasks: ['Revisar Constituição (arts. 205–214), LDB, ECA, PNE, PME e LC 169/2014', 'Limpar pendências do Caderno de Erros'] },
+        { focus: 'Descanso Estratégico', tasks: ['Descanso total para entrar leve na Semana 16 (Reta Final)'] }
+      ],
+      w16: [
+        { focus: 'Revisão Leve — Caderno de Erros', tasks: ['Rever os principais resumos e erros de Português e RLM (sem matéria nova)', 'Resolver 15 questões de aquecimento para manter o ritmo'] },
+        { focus: 'Revisão Leve — Lei Seca Final', tasks: ['Leitura rápida dos artigos-chave: CF/88 (205–214), LDB, ECA e LC 169/2014', 'Revisar competências gerais da BNCC e DCRC Ceará'] },
+        { focus: 'Simulação Prática Final #1', tasks: ['Executar simulação completa da Prova Prática (15 min + 5 min arguição) usando apenas quadro/voz', 'Checar postura, gestão do tempo e clareza na avaliação formativa'] },
+        { focus: 'Revisão Leve — Educação Física', tasks: ['Revisar Desenvolvimento Motor, Aprendizagem Motora, Saúde e Fair Play', 'Resolver 15 questões leves estilo IMPARH'] },
+        { focus: 'Simulação Prática Final #2', tasks: ['Última simulação completa de 20 min com foco em abertura BNCC e inclusão', 'Organizar documentos, materiais e logística do dia da prova'] },
+        { focus: 'Revisão Ultra-Leve de Véspera', tasks: ['Olhar apenas mapas mentais/palavras-chave por no máximo 45 min', 'Parar cedo, hidratar e descansar bem'] },
+        { focus: 'Dia da Prova / Descanso Total', tasks: ['Confiança no preparo das 16 semanas — foco total e boa prova!'] }
+      ]
+    };
+
+    function buildSchedule() {
+      const p1Topics = TOPICS.filter((t) => t.phase.startsWith('Fase 1'));
+      const p2Topics = TOPICS.filter((t) => t.phase.startsWith('Fase 2'));
+
+      // Fase 1: 8 semanas × 5 dias úteis × 3 aulas = 120 aulas
+      const p1Days = buildBalancedDays(p1Topics, 40, () => 3);
+      // Fase 2: 4 semanas × 6 dias (Seg-Sex: 3 aulas; Sáb: 2, 2, 2, 1) = 67 aulas
+      const p2Days = buildBalancedDays(p2Topics, 24, (d) => (d % 6 === 5 ? (d === 23 ? 1 : 2) : 3));
+
+      const schedule = [];
+      let globalDayIndex = 0;
+
+      WEEKS.forEach((week, wIdx) => {
+        const phaseNum = wIdx < 8 ? 1 : wIdx < 12 ? 2 : 3;
+        const days = [];
+
+        for (let dIdx = 0; dIdx < 7; dIdx += 1) {
+          const dayName = DAY_NAMES[dIdx];
+          let lessons = [];
+          let tasks = [];
+          let focus = '';
+
+          if (phaseNum === 1) {
+            if (dIdx < 5) {
+              lessons = p1Days[wIdx * 5 + dIdx] || [];
+              const uniqLabels = [...new Set(lessons.map((t) => getTopicStyle(t).label))];
+              focus = uniqLabels.join(' + ');
+              tasks = [
+                { id: `${week.id}-d${dIdx}-q`, label: 'Resolver 10–15 questões das aulas de hoje (regra dos 3 passos)' },
+                { id: `${week.id}-d${dIdx}-r`, label: 'Revisão rápida (10 min) das palavras-chave de ontem (ciclo 24h)' }
+              ];
+            } else if (dIdx === 5) {
+              focus = 'Revisão Ativa + Questões IMPARH + Caderno de Erros';
+              tasks = [
+                { id: `${week.id}-d5-rev`, label: 'Revisão ativa dos esquemas da semana (ciclo 7 dias — 45 min)' },
+                { id: `${week.id}-d5-imp`, label: 'Resolver 20 questões mistas da semana estilo banca IMPARH (45 min)' },
+                { id: `${week.id}-d5-err`, label: 'Atualizar o Caderno de Erros com as questões erradas (30 min)' }
+              ];
+            } else {
+              const isSimuladoWeek = (wIdx + 1) % 2 === 0;
+              focus = isSimuladoWeek ? 'Simulado Quinzenal + Descanso Estratégico' : 'Descanso Estratégico + Planejamento';
+              tasks = isSimuladoWeek
+                ? [
+                    { id: `${week.id}-d6-sim`, label: 'Simulado Quinzenal (30 questões mistas das matérias estudadas até aqui)' },
+                    { id: `${week.id}-d6-plan`, label: 'Ajustar metas e descansar para a próxima semana' }
+                  ]
+                : [
+                    { id: `${week.id}-d6-rest`, label: 'Descanso estratégico (recuperação mental) + organizar a próxima semana' }
+                  ];
+            }
+          } else if (phaseNum === 2) {
+            const p2WeekIdx = wIdx - 8;
+            if (dIdx < 5) {
+              lessons = p2Days[p2WeekIdx * 6 + dIdx] || [];
+              const uniqLabels = [...new Set(lessons.map((t) => getTopicStyle(t).label))];
+              focus = uniqLabels.join(' + ');
+              tasks = [
+                { id: `${week.id}-d${dIdx}-q`, label: 'Praticar questões focadas na banca IMPARH sobre os tópicos de hoje' },
+                { id: `${week.id}-d${dIdx}-r`, label: 'Revisão 24h + 15 min de leitura de Lei Seca (LC 169/2014 ou PME Fortaleza)' }
+              ];
+            } else if (dIdx === 5) {
+              lessons = p2Days[p2WeekIdx * 6 + 5] || [];
+              focus = 'Aulas Finais + Treino de Prova Prática (Didática)';
+              tasks = [
+                { id: `${week.id}-d5-did`, label: 'Treino de Plano de Aula (15 min sem slides — roteiro da Prova Prática)' },
+                { id: `${week.id}-d5-err`, label: 'Revisão semanal + Caderno de Erros (30 min)' }
+              ];
+            } else {
+              const isSimuladoWeek = (wIdx + 1) % 2 === 0;
+              focus = isSimuladoWeek ? 'Simulado Quinzenal (60 Questões) + Descanso' : 'Descanso Estratégico + Lei Seca Leve';
+              tasks = isSimuladoWeek
+                ? [
+                    { id: `${week.id}-d6-sim`, label: 'Simulado Quinzenal estilo IMPARH (Básicas + Ed. Física)' },
+                    { id: `${week.id}-d6-rest`, label: 'Descanso estratégico após o simulado' }
+                  ]
+                : [
+                    { id: `${week.id}-d6-rest`, label: 'Descanso estratégico + revisar metas da próxima semana' }
+                  ];
+            }
+          } else {
+            const p3Day = PHASE3_DAYS[week.id][dIdx];
+            focus = p3Day.focus;
+            tasks = p3Day.tasks.map((label, tIdx) => ({
+              id: `${week.id}-d${dIdx}-t${tIdx}`,
+              label
+            }));
+          }
+
+          days.push({
+            globalDayIndex,
+            weekId: week.id,
+            weekTitle: week.title,
+            weekPhase: week.phase,
+            phaseNum,
+            dayIndex: dIdx,
+            dayName,
+            focus,
+            lessons,
+            tasks
+          });
+          globalDayIndex += 1;
+        }
+
+        schedule.push({
+          ...week,
+          phaseNum,
+          days
+        });
+      });
+
+      return schedule;
+    }
+
+    const SCHEDULE = buildSchedule();
+    const ALL_DAYS = SCHEDULE.flatMap((w) => w.days);
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2165,13 +2465,15 @@
           const parsed = JSON.parse(raw);
           return {
             topics: parsed.topics || {},
-            weeks: parsed.weeks || {}
+            weeks: parsed.weeks || {},
+            tasks: parsed.tasks || {},
+            selectedWeek: parsed.selectedWeek || null
           };
         }
       } catch (e) {
         // ignore storage errors
       }
-      return { topics: {}, weeks: {} };
+      return { topics: {}, weeks: {}, tasks: {}, selectedWeek: null };
     }
 
     function saveState() {
@@ -2183,12 +2485,80 @@
     }
 
     let state = loadState();
+    let currentPhaseFilter = 'all';
+    let todayMode = 'plan'; // 'plan' | 'mix'
+    let customDayCursor = null; // null = auto next pending day
+    let mixRotation = 0;
 
     function getTopicState(id) {
       if (!state.topics[id]) {
         state.topics[id] = { watched: false, reviewed: false, questions: 0 };
       }
       return state.topics[id];
+    }
+
+    function isDayComplete(day) {
+      const lessonsDone = day.lessons.every((t) => getTopicState(t.id).watched);
+      if (day.lessons.length > 0) {
+        return lessonsDone && day.tasks.every((tk) => Boolean(state.tasks[tk.id]));
+      }
+      return day.tasks.every((tk) => Boolean(state.tasks[tk.id]));
+    }
+
+    function getDayProgress(day) {
+      const totalItems = day.lessons.length + day.tasks.length;
+      const doneLessons = day.lessons.filter((t) => getTopicState(t.id).watched).length;
+      const doneTasks = day.tasks.filter((tk) => Boolean(state.tasks[tk.id])).length;
+      return {
+        doneLessons,
+        totalLessons: day.lessons.length,
+        doneTasks,
+        totalTasks: day.tasks.length,
+        doneItems: doneLessons + doneTasks,
+        totalItems,
+        pct: totalItems > 0 ? Math.round(((doneLessons + doneTasks) / totalItems) * 100) : 100
+      };
+    }
+
+    function getWeekProgress(weekObj) {
+      let totalLessons = 0;
+      let doneLessons = 0;
+      let totalTasks = 0;
+      let doneTasks = 0;
+      weekObj.days.forEach((d) => {
+        const dp = getDayProgress(d);
+        totalLessons += dp.totalLessons;
+        doneLessons += dp.doneLessons;
+        totalTasks += dp.totalTasks;
+        doneTasks += dp.doneTasks;
+      });
+      const total = totalLessons > 0 ? totalLessons : totalTasks;
+      const done = totalLessons > 0 ? doneLessons : doneTasks;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      return { doneLessons, totalLessons, doneTasks, totalTasks, done, total, pct };
+    }
+
+    function findNextPendingDayIndex() {
+      const idx = ALL_DAYS.findIndex((d) => !isDayComplete(d));
+      return idx === -1 ? ALL_DAYS.length - 1 : idx;
+    }
+
+    function getSelectedWeekId() {
+      if (state.selectedWeek && SCHEDULE.some((w) => w.id === state.selectedWeek)) {
+        return state.selectedWeek;
+      }
+      const nextDay = ALL_DAYS[findNextPendingDayIndex()];
+      return nextDay ? nextDay.weekId : SCHEDULE[0].id;
+    }
+
+    function switchTab(target) {
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('tab-active', b.dataset.tab === target);
+        b.classList.toggle('tab-inactive', b.dataset.tab !== target);
+      });
+      document.getElementById('panel-edital').classList.toggle('hidden', target !== 'edital');
+      document.getElementById('panel-cronograma').classList.toggle('hidden', target !== 'cronograma');
+      document.getElementById('panel-metodo').classList.toggle('hidden', target !== 'metodo');
     }
 
     function updateKPIs() {
@@ -2210,6 +2580,227 @@
       document.getElementById('kpiReviewed').textContent = `${reviewed} / ${TOPICS.length}`;
       document.getElementById('kpiQuestions').textContent = `${questions}`;
       document.getElementById('kpiWeeks').textContent = `${weeksDone} / ${WEEKS.length}`;
+    }
+
+    function renderQuickStudyBar() {
+      const nextIdx = findNextPendingDayIndex();
+      const day = ALL_DAYS[nextIdx];
+      const prog = getDayProgress(day);
+      document.getElementById('quickBarMeta').textContent =
+        `${day.weekTitle} • ${day.dayName} (${prog.doneItems}/${prog.totalItems} concluídos)`;
+      if (day.lessons.length > 0) {
+        const subjects = [...new Set(day.lessons.map((t) => getTopicStyle(t).label))].join(' • ');
+        document.getElementById('quickBarSubjects').textContent =
+          `${day.lessons.length} aulas variadas hoje: ${subjects}`;
+      } else {
+        document.getElementById('quickBarSubjects').textContent = day.focus;
+      }
+    }
+
+    function renderLessonRowHtml(t, compact = false) {
+      const st = getTopicState(t.id);
+      const style = getTopicStyle(t);
+      const rowBg = st.watched ? 'bg-emerald-50/40 border-emerald-200' : 'bg-white border-slate-200';
+      return `
+        <div class="rounded-lg border ${rowBg} p-3 transition flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="space-y-1 flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full border ${style.badge}">
+                <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
+                ${t.discipline}
+              </span>
+              <span class="text-[11px] font-medium text-slate-500 truncate">${t.editalTopic}</span>
+            </div>
+            <p class="text-sm font-bold ${st.watched ? 'text-slate-500 line-through' : 'text-slate-900'} leading-snug">
+              ${t.lessonTitle}
+            </p>
+            ${compact ? '' : `<p class="text-xs text-slate-500">${t.course}</p>`}
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="${t.url}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white transition">
+              Assistir Aula ↗
+            </a>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input type="checkbox" data-action="watched" data-id="${t.id}" ${st.watched ? 'checked' : ''}
+                     class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+              Assistido
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input type="checkbox" data-action="reviewed" data-id="${t.id}" ${st.reviewed ? 'checked' : ''}
+                     class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              Revisado
+            </label>
+            <label class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600">
+              Q:
+              <input type="number" min="0" max="9999" data-action="questions" data-id="${t.id}" value="${st.questions}"
+                     title="Questões resolvidas"
+                     class="w-14 px-1.5 py-1 text-xs font-bold text-slate-900 border border-slate-300 rounded-md text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTaskRowHtml(tk) {
+      const done = Boolean(state.tasks[tk.id]);
+      return `
+        <label class="flex items-center gap-2.5 p-2.5 rounded-lg border ${done ? 'border-emerald-200 bg-emerald-50/40 text-slate-500 line-through' : 'border-slate-200 bg-slate-50/70 text-slate-700'} cursor-pointer text-xs sm:text-sm hover:border-slate-300 transition">
+          <input type="checkbox" data-task-id="${tk.id}" ${done ? 'checked' : ''}
+                 class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0" />
+          <span>${tk.label}</span>
+        </label>
+      `;
+    }
+
+    function getVariedMixLessons() {
+      // Group unwatched lessons by distinct subject group (keeping sequential order inside each group!)
+      const groupsOrder = ['EF', 'PT', 'PED', 'LEG', 'RLM', 'EF_IMP'];
+      const buckets = {};
+      groupsOrder.forEach((g) => { buckets[g] = []; });
+      TOPICS.forEach((t) => {
+        if (!getTopicState(t.id).watched) {
+          const k = getBucketKey(t);
+          if (!buckets[k]) buckets[k] = [];
+          buckets[k].push(t);
+        }
+      });
+      const availableGroups = groupsOrder.filter((g) => buckets[g].length > 0);
+      if (availableGroups.length === 0) return [];
+      const rotated = availableGroups.map((_, i) => availableGroups[(i + mixRotation) % availableGroups.length]);
+      const chosen = [];
+      for (let i = 0; i < rotated.length && chosen.length < 3; i += 1) {
+        chosen.push(buckets[rotated[i]][0]);
+      }
+      // If fewer than 3 groups remain, top up with next lessons from remaining groups
+      let depth = 1;
+      while (chosen.length < 3) {
+        let added = false;
+        for (let i = 0; i < rotated.length && chosen.length < 3; i += 1) {
+          const item = buckets[rotated[i]][depth];
+          if (item) {
+            chosen.push(item);
+            added = true;
+          }
+        }
+        if (!added) break;
+        depth += 1;
+      }
+      return chosen;
+    }
+
+    function renderTodaySession() {
+      const container = document.getElementById('todaySessionContainer');
+      const btnPlan = document.getElementById('btnModePlan');
+      const btnMix = document.getElementById('btnModeMix');
+
+      btnPlan.className = todayMode === 'plan'
+        ? 'px-3 py-1.5 rounded-md text-xs font-bold bg-slate-900 text-white transition'
+        : 'px-3 py-1.5 rounded-md text-xs font-bold text-slate-700 hover:bg-white transition';
+      btnMix.className = todayMode === 'mix'
+        ? 'px-3 py-1.5 rounded-md text-xs font-bold bg-slate-900 text-white transition'
+        : 'px-3 py-1.5 rounded-md text-xs font-bold text-slate-700 hover:bg-white transition';
+
+      if (todayMode === 'mix') {
+        const mixLessons = getVariedMixLessons();
+        if (mixLessons.length === 0) {
+          container.innerHTML = `
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center space-y-2">
+              <p class="text-base font-extrabold text-emerald-900">Parabéns! Todas as 187 aulas já foram marcadas como assistidas!</p>
+              <p class="text-sm text-emerald-700">Use a Fase 3 (Semanas 13–16) para simulados, revisão do Caderno de Erros e treinos da Prova Prática.</p>
+            </div>
+          `;
+          return;
+        }
+        container.innerHTML = `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <p class="text-sm font-bold text-slate-900">Combo Anti-Tédio: 3 Próximas Aulas de Matérias Diferentes</p>
+                <p class="text-xs text-slate-500">Sempre respeita a ordem sequencial de cada disciplina, sem repetir assunto no mesmo dia.</p>
+              </div>
+              <button type="button" data-nav="rotate-mix"
+                      class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition w-fit">
+                ↻ Trocar Combinação de Matérias
+              </button>
+            </div>
+            <div class="space-y-2">
+              ${mixLessons.map((t) => renderLessonRowHtml(t, false)).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const autoIdx = findNextPendingDayIndex();
+      const activeIdx = customDayCursor !== null ? Math.max(0, Math.min(ALL_DAYS.length - 1, customDayCursor)) : autoIdx;
+      const day = ALL_DAYS[activeIdx];
+      const prog = getDayProgress(day);
+      const dayDone = isDayComplete(day);
+
+      container.innerHTML = `
+        <div class="rounded-xl border ${dayDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/70'} p-4 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-slate-900 text-white">
+                  ${day.weekTitle} • ${day.dayName}
+                </span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">
+                  ${day.weekPhase}
+                </span>
+                ${dayDone
+                  ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ Dia concluído</span>'
+                  : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${prog.doneItems}/${prog.totalItems} concluídos (${prog.pct}%)</span>`}
+              </div>
+              <p class="text-sm font-semibold text-slate-700">Foco variado do dia: <span class="text-slate-900">${day.focus}</span></p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button type="button" data-nav="prev-day" ${activeIdx === 0 ? 'disabled' : ''}
+                      class="px-2.5 py-1.5 text-xs font-bold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 transition">
+                ◀ Dia Anterior
+              </button>
+              ${customDayCursor !== null && customDayCursor !== autoIdx
+                ? '<button type="button" data-nav="reset-today" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-500 transition">Ir para Próximo Pendente</button>'
+                : ''}
+              <button type="button" data-nav="next-day" ${activeIdx === ALL_DAYS.length - 1 ? 'disabled' : ''}
+                      class="px-2.5 py-1.5 text-xs font-bold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 transition">
+                Próximo Dia ▶
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full bg-slate-200/80 h-2 rounded-full overflow-hidden">
+            <div class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: ${prog.pct}%"></div>
+          </div>
+
+          ${day.lessons.length > 0 ? `
+            <div class="space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Videoaulas do Dia (${prog.doneLessons}/${prog.totalLessons})</p>
+              ${day.lessons.map((t) => renderLessonRowHtml(t, false)).join('')}
+            </div>
+          ` : ''}
+
+          ${day.tasks.length > 0 ? `
+            <div class="space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Prática &amp; Revisão do Dia (${prog.doneTasks}/${prog.totalTasks})</p>
+              <div class="space-y-1.5">
+                ${day.tasks.map((tk) => renderTaskRowHtml(tk)).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${dayDone && activeIdx < ALL_DAYS.length - 1 ? `
+            <div class="flex justify-end pt-1">
+              <button type="button" data-nav="next-day"
+                      class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                Dia concluído! Ir para ${ALL_DAYS[activeIdx + 1].weekTitle} • ${ALL_DAYS[activeIdx + 1].dayName} →
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
     }
 
     function renderTopics() {
@@ -2242,9 +2833,7 @@
 
       container.innerHTML = filtered.map((t) => {
         const st = getTopicState(t.id);
-        const badgeColor = t.block === 'Conhecimentos Básicos'
-          ? 'bg-sky-50 text-sky-700 border-sky-200'
-          : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        const style = getTopicStyle(t);
         const cardBorder = st.watched ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-white';
 
         return `
@@ -2252,7 +2841,10 @@
             <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
               <div class="space-y-2 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${badgeColor}">${t.discipline}</span>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full border ${style.badge}">
+                    <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
+                    ${t.discipline}
+                  </span>
                   <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${t.phase}</span>
                 </div>
                 <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${t.lessonTitle}</h3>
@@ -2295,9 +2887,9 @@
 
     function renderWeeklyRoutine() {
       const tbody = document.getElementById('weeklyRoutineBody');
-      tbody.innerHTML = WEEKLY_ROUTINE.map((r) => `
-        <tr class="hover:bg-slate-50/70">
-          <td class="py-2.5 px-3 font-semibold text-slate-900 whitespace-nowrap">${r.day}</td>
+      tbody.innerHTML = WEEKLY_ROUTINE.map((r, idx) => `
+        <tr data-routine-day="${idx}" class="hover:bg-emerald-50/50 cursor-pointer transition">
+          <td class="py-2.5 px-3 font-semibold text-slate-900 whitespace-nowrap underline decoration-dotted decoration-slate-400 underline-offset-4">${r.day}</td>
           <td class="py-2.5 px-3 text-slate-700">${r.b1}</td>
           <td class="py-2.5 px-3 text-slate-700">${r.b2}</td>
           <td class="py-2.5 px-3 text-slate-700">${r.b3}</td>
@@ -2306,69 +2898,320 @@
     }
 
     function renderWeeks() {
+      const selectedId = getSelectedWeekId();
       const container = document.getElementById('weeksContainer');
-      container.innerHTML = WEEKS.map((w) => {
-        const done = Boolean(state.weeks[w.id]);
+      const filteredWeeks = SCHEDULE.filter((w) => currentPhaseFilter === 'all' || String(w.phaseNum) === currentPhaseFilter);
+
+      document.querySelectorAll('.phase-btn').forEach((b) => {
+        const active = b.dataset.phase === currentPhaseFilter;
+        b.className = active
+          ? 'phase-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition'
+          : 'phase-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+
+      container.innerHTML = filteredWeeks.map((w) => {
+        const prog = getWeekProgress(w);
+        const isDone = Boolean(state.weeks[w.id]);
+        const isSelected = w.id === selectedId;
+        const unitLabel = prog.totalLessons > 0 ? `${prog.doneLessons}/${prog.totalLessons} aulas` : `${prog.doneTasks}/${prog.totalTasks} tarefas`;
+
         return `
-          <label class="flex items-start gap-3 p-3.5 rounded-xl border ${done ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'} cursor-pointer transition hover:border-slate-300">
-            <input type="checkbox" data-week-id="${w.id}" ${done ? 'checked' : ''}
-                   class="mt-1 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0" />
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-sm font-bold text-slate-900">${w.title}</span>
-                <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${w.phase}</span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-600">${w.goal}</p>
+          <button type="button" data-select-week="${w.id}"
+                  class="text-left p-2.5 rounded-xl border transition flex flex-col justify-between gap-1.5 ${isSelected ? 'week-pill-active shadow-sm' : isDone ? 'border-emerald-300 bg-emerald-50/50 text-slate-900 hover:border-emerald-400' : 'border-slate-200 bg-slate-50/60 text-slate-800 hover:border-slate-400 hover:bg-white'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-extrabold">${w.title}</span>
+              ${isDone ? '<span class="text-[11px] font-bold text-emerald-500">✓</span>' : `<span class="week-meta text-[10px] font-semibold text-slate-500">F${w.phaseNum}</span>`}
             </div>
-          </label>
+            <p class="week-meta text-[11px] font-medium ${isSelected ? 'text-slate-300' : 'text-slate-500'}">${unitLabel}</p>
+            <div class="w-full h-1.5 rounded-full overflow-hidden ${isSelected ? 'bg-slate-700' : 'bg-slate-200'}">
+              <div class="h-1.5 rounded-full ${isDone || prog.pct === 100 ? 'bg-emerald-400' : 'bg-emerald-500'}" style="width: ${prog.pct}%"></div>
+            </div>
+          </button>
         `;
       }).join('');
+
+      renderWeekDetail(selectedId);
+    }
+
+    function renderWeekDetail(weekId) {
+      const weekIdx = SCHEDULE.findIndex((w) => w.id === weekId);
+      const week = SCHEDULE[weekIdx] || SCHEDULE[0];
+      const prog = getWeekProgress(week);
+      const isWeekChecked = Boolean(state.weeks[week.id]);
+      const nextPendingDay = ALL_DAYS[findNextPendingDayIndex()];
+
+      const subjectSummaryMap = {};
+      week.days.forEach((d) => {
+        d.lessons.forEach((t) => {
+          const k = getBucketKey(t);
+          subjectSummaryMap[k] = (subjectSummaryMap[k] || 0) + 1;
+        });
+      });
+
+      const summaryBadges = Object.entries(subjectSummaryMap).map(([k, count]) => {
+        const st = DISCIPLINE_STYLES[k];
+        return `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border ${st.badge}"><span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${st.label}: ${count}</span>`;
+      }).join('');
+
+      // For Phase 3, also show quick list of any unwatched / unreviewed lessons dynamically
+      let phase3PendingHtml = '';
+      if (week.phaseNum === 3) {
+        const pendingLessons = TOPICS.filter((t) => !getTopicState(t.id).watched).slice(0, 6);
+        const unreviewedCount = TOPICS.filter((t) => getTopicState(t.id).watched && !getTopicState(t.id).reviewed).length;
+        phase3PendingHtml = `
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <p class="text-sm font-bold text-indigo-950">Painel Dinâmico de Pendências (Reta Final)</p>
+                <p class="text-xs text-indigo-700">
+                  ${pendingLessons.length > 0 ? `Você ainda tem aulas pendentes — clique abaixo para liquidar:` : 'Todas as 187 aulas assistidas!'}
+                  ${unreviewedCount > 0 ? ` • ${unreviewedCount} aulas assistidas aguardando revisão.` : ''}
+                </p>
+              </div>
+              <button type="button" data-jump-filter="unreviewed"
+                      class="text-xs font-bold px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition w-fit">
+                Ver Pendentes de Revisão no Edital →
+              </button>
+            </div>
+            ${pendingLessons.length > 0 ? `<div class="space-y-2">${pendingLessons.map((t) => renderLessonRowHtml(t, true)).join('')}</div>` : ''}
+          </div>
+        `;
+      }
+
+      const detailContainer = document.getElementById('weekDetailContainer');
+      detailContainer.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${week.title}</h3>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${week.phase}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${prog.pct}% concluído</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600">${week.goal}</p>
+            ${summaryBadges ? `<div class="flex flex-wrap gap-1.5 pt-1">${summaryBadges}</div>` : ''}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <label class="inline-flex items-center gap-2 text-xs font-bold px-3 py-2 rounded-lg border ${isWeekChecked ? 'border-emerald-300 bg-emerald-100/70 text-emerald-900' : 'border-slate-300 bg-white text-slate-700'} cursor-pointer select-none">
+              <input type="checkbox" data-week-id="${week.id}" ${isWeekChecked ? 'checked' : ''}
+                     class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+              Semana concluída
+            </label>
+            <button type="button" data-select-week="${weekIdx > 0 ? SCHEDULE[weekIdx - 1].id : ''}" ${weekIdx === 0 ? 'disabled' : ''}
+                    class="px-2.5 py-2 text-xs font-bold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 transition">
+              ◀ Ant.
+            </button>
+            <button type="button" data-select-week="${weekIdx < SCHEDULE.length - 1 ? SCHEDULE[weekIdx + 1].id : ''}" ${weekIdx === SCHEDULE.length - 1 ? 'disabled' : ''}
+                    class="px-2.5 py-2 text-xs font-bold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 transition">
+              Próx. ▶
+            </button>
+          </div>
+        </div>
+
+        ${phase3PendingHtml}
+
+        <div class="space-y-3">
+          ${week.days.map((d) => {
+            const dp = getDayProgress(d);
+            const done = isDayComplete(d);
+            const isNextUp = nextPendingDay && nextPendingDay.globalDayIndex === d.globalDayIndex;
+            const dayBadges = [...new Set(d.lessons.map((t) => getBucketKey(t)))].map((k) => {
+              const st = DISCIPLINE_STYLES[k];
+              return `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${st.badge}">${st.label}</span>`;
+            }).join('');
+
+            return `
+              <div id="day-card-${d.dayIndex}" class="rounded-xl border ${isNextUp ? 'border-emerald-400 ring-2 ring-emerald-100 bg-white' : done ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200 bg-white'} p-4 space-y-3 transition">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm font-extrabold text-slate-900">${d.dayName}</span>
+                    ${isNextUp ? '<span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white">Próximo dia</span>' : ''}
+                    ${dayBadges || `<span class="text-xs font-medium text-slate-500">${d.focus}</span>`}
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs font-bold ${done ? 'text-emerald-700' : 'text-slate-500'}">
+                      ${done ? '✓ Concluído' : `${dp.doneItems}/${dp.totalItems} itens`}
+                    </span>
+                    <button type="button" data-focus-day="${d.globalDayIndex}"
+                            class="text-[11px] font-bold px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white text-slate-700 transition">
+                      Focar no Topo
+                    </button>
+                  </div>
+                </div>
+
+                ${d.lessons.length > 0 ? `
+                  <div class="space-y-2">
+                    ${d.lessons.map((t) => renderLessonRowHtml(t, true)).join('')}
+                  </div>
+                ` : ''}
+
+                ${d.tasks.length > 0 ? `
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    ${d.tasks.map((tk) => renderTaskRowHtml(tk)).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function refreshAllViews() {
+      updateKPIs();
+      renderQuickStudyBar();
+      renderTopics();
+      renderTodaySession();
+      renderWeeks();
+    }
+
+    function handleTopicControlChange(e) {
+      const el = e.target;
+      const id = el.dataset.id;
+      const action = el.dataset.action;
+      if (id && action) {
+        const st = getTopicState(id);
+        if (action === 'watched') st.watched = el.checked;
+        if (action === 'reviewed') st.reviewed = el.checked;
+        if (action === 'questions') st.questions = Math.max(0, parseInt(el.value, 10) || 0);
+        saveState();
+        refreshAllViews();
+        return;
+      }
+
+      const taskId = el.dataset.taskId;
+      if (taskId) {
+        state.tasks[taskId] = el.checked;
+        saveState();
+        refreshAllViews();
+        return;
+      }
+
+      const weekId = el.dataset.weekId;
+      if (weekId) {
+        state.weeks[weekId] = el.checked;
+        saveState();
+        refreshAllViews();
+      }
     }
 
     // Tabs
     document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach((b) => {
-          b.classList.toggle('tab-active', b.dataset.tab === target);
-          b.classList.toggle('tab-inactive', b.dataset.tab !== target);
-        });
-        document.getElementById('panel-edital').classList.toggle('hidden', target !== 'edital');
-        document.getElementById('panel-cronograma').classList.toggle('hidden', target !== 'cronograma');
-        document.getElementById('panel-metodo').classList.toggle('hidden', target !== 'metodo');
-      });
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // Filters
+    // Quick-Continue Banner button
+    document.getElementById('btnGoToToday').addEventListener('click', () => {
+      todayMode = 'plan';
+      customDayCursor = null;
+      const nextDay = ALL_DAYS[findNextPendingDayIndex()];
+      if (nextDay) state.selectedWeek = nextDay.weekId;
+      saveState();
+      switchTab('cronograma');
+      refreshAllViews();
+      document.getElementById('panel-cronograma').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Mode toggle (Plano do Dia vs Mix Livre)
+    document.getElementById('btnModePlan').addEventListener('click', () => {
+      todayMode = 'plan';
+      renderTodaySession();
+    });
+    document.getElementById('btnModeMix').addEventListener('click', () => {
+      todayMode = 'mix';
+      renderTodaySession();
+    });
+
+    // Phase filter buttons
+    document.getElementById('phaseFilterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-phase]');
+      if (!btn) return;
+      currentPhaseFilter = btn.dataset.phase;
+      const filteredWeeks = SCHEDULE.filter((w) => currentPhaseFilter === 'all' || String(w.phaseNum) === currentPhaseFilter);
+      if (filteredWeeks.length > 0 && !filteredWeeks.some((w) => w.id === getSelectedWeekId())) {
+        state.selectedWeek = filteredWeeks[0].id;
+        saveState();
+      }
+      renderWeeks();
+    });
+
+    // Click handlers inside Cronograma panel
+    document.getElementById('panel-cronograma').addEventListener('click', (e) => {
+      const weekBtn = e.target.closest('[data-select-week]');
+      if (weekBtn && weekBtn.dataset.selectWeek) {
+        state.selectedWeek = weekBtn.dataset.selectWeek;
+        saveState();
+        renderWeeks();
+        return;
+      }
+
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) {
+        const nav = navBtn.dataset.nav;
+        const autoIdx = findNextPendingDayIndex();
+        const curIdx = customDayCursor !== null ? customDayCursor : autoIdx;
+        if (nav === 'prev-day' && curIdx > 0) {
+          customDayCursor = curIdx - 1;
+          state.selectedWeek = ALL_DAYS[customDayCursor].weekId;
+          saveState();
+          renderTodaySession();
+          renderWeeks();
+        } else if (nav === 'next-day' && curIdx < ALL_DAYS.length - 1) {
+          customDayCursor = curIdx + 1;
+          state.selectedWeek = ALL_DAYS[customDayCursor].weekId;
+          saveState();
+          renderTodaySession();
+          renderWeeks();
+        } else if (nav === 'reset-today') {
+          customDayCursor = null;
+          state.selectedWeek = ALL_DAYS[autoIdx].weekId;
+          saveState();
+          renderTodaySession();
+          renderWeeks();
+        } else if (nav === 'rotate-mix') {
+          mixRotation += 1;
+          renderTodaySession();
+        }
+        return;
+      }
+
+      const focusDayBtn = e.target.closest('[data-focus-day]');
+      if (focusDayBtn) {
+        todayMode = 'plan';
+        customDayCursor = parseInt(focusDayBtn.dataset.focusDay, 10);
+        renderTodaySession();
+        document.getElementById('panel-cronograma').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const jumpFilterBtn = e.target.closest('[data-jump-filter]');
+      if (jumpFilterBtn) {
+        document.getElementById('filterStatus').value = jumpFilterBtn.dataset.jumpFilter;
+        document.getElementById('filterBlock').value = 'all';
+        document.getElementById('filterDiscipline').value = 'all';
+        document.getElementById('searchInput').value = '';
+        switchTab('edital');
+        renderTopics();
+        return;
+      }
+
+      const routineRow = e.target.closest('[data-routine-day]');
+      if (routineRow) {
+        const dayIdx = routineRow.dataset.routineDay;
+        const card = document.getElementById(`day-card-${dayIdx}`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    // Filters (Edital tab)
     document.getElementById('searchInput').addEventListener('input', renderTopics);
     document.getElementById('filterBlock').addEventListener('change', renderTopics);
     document.getElementById('filterDiscipline').addEventListener('change', renderTopics);
     document.getElementById('filterStatus').addEventListener('change', renderTopics);
 
-    // Delegation for Topic controls
-    document.getElementById('topicsContainer').addEventListener('change', (e) => {
-      const el = e.target;
-      const id = el.dataset.id;
-      const action = el.dataset.action;
-      if (!id || !action) return;
-      const st = getTopicState(id);
-      if (action === 'watched') st.watched = el.checked;
-      if (action === 'reviewed') st.reviewed = el.checked;
-      if (action === 'questions') st.questions = Math.max(0, parseInt(el.value, 10) || 0);
-      saveState();
-      updateKPIs();
-      if (action === 'watched') renderTopics();
-    });
-
-    // Delegation for Weeks checkboxes
-    document.getElementById('weeksContainer').addEventListener('change', (e) => {
-      const weekId = e.target.dataset.weekId;
-      if (!weekId) return;
-      state.weeks[weekId] = e.target.checked;
-      saveState();
-      updateKPIs();
-      renderWeeks();
-    });
+    // Unified change delegation for Edital & Cronograma
+    document.getElementById('topicsContainer').addEventListener('change', handleTopicControlChange);
+    document.getElementById('panel-cronograma').addEventListener('change', handleTopicControlChange);
 
     // Reset Modal
     const resetModal = document.getElementById('resetModal');
@@ -2379,19 +3222,16 @@
       resetModal.classList.add('hidden');
     });
     document.getElementById('btnConfirmReset').addEventListener('click', () => {
-      state = { topics: {}, weeks: {} };
+      state = { topics: {}, weeks: {}, tasks: {}, selectedWeek: null };
+      customDayCursor = null;
       saveState();
-      updateKPIs();
-      renderTopics();
-      renderWeeks();
+      refreshAllViews();
       resetModal.classList.add('hidden');
     });
 
     // Init
-    updateKPIs();
-    renderTopics();
     renderWeeklyRoutine();
-    renderWeeks();
+    refreshAllViews();
   </script>
 </body>
 </html>
