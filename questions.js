@@ -1,4 +1,4 @@
-// Banco de 60 questões no estilo da banca IMPARH — SME Fortaleza (Professor Efetivo: Educação Física)
+// Banco de 125 questões (25 por disciplina) no estilo da banca IMPARH — SME Fortaleza (Professor Efetivo: Educação Física)
 window.QUESTION_BANK = [
   // ===================== LÍNGUA PORTUGUESA (10) =====================
   {
@@ -141,6 +141,216 @@ window.QUESTION_BANK = [
     correct: 2,
     explanation: 'A tipologia dissertativa-argumentativa caracteriza-se pela apresentação de uma tese (ponto de vista) sustentada por argumentos com intenção persuasiva.'
   },
+  {
+    id: 'q-pt-11',
+    discipline: 'Língua Portuguesa',
+    subject: 'Ortografia Oficial',
+    stem: 'Assinale a alternativa em que TODAS as palavras estão grafadas CORRETAMENTE de acordo com a ortografia oficial da Língua Portuguesa.',
+    options: [
+      'excessão, privilégio, beneficiente',
+      'exceção, privilégio, beneficente',
+      'exceção, previlégio, beneficente',
+      'excessão, previlégio, beneficiente'
+    ],
+    correct: 1,
+    explanation: 'As formas corretas são: "exceção" (com ç), "privilégio" (com pri-) e "beneficente" (sem i após o c).'
+  },
+  {
+    id: 'q-pt-12',
+    discipline: 'Língua Portuguesa',
+    subject: 'Ortografia Oficial',
+    stem: 'Assinale a alternativa que completa CORRETAMENTE as lacunas da frase: "A diretora não explicou o ______ da mudança, ______ a reunião foi encerrada cedo, mas os docentes sabem ______ ela decidiu assim."',
+    options: [
+      'porquê — porque — por que',
+      'porque — por quê — porquê',
+      'por que — porquê — porque',
+      'por quê — porque — porquê'
+    ],
+    correct: 0,
+    explanation: '"O porquê" (substantivo antecedido de artigo); "porque" (conjunção explicativa/causal); "por que" (equivalente a "por qual motivo").'
+  },
+  {
+    id: 'q-pt-13',
+    discipline: 'Língua Portuguesa',
+    subject: 'Acentuação Gráfica',
+    stem: 'Segundo o Novo Acordo Ortográfico, assinale a alternativa em que NENHUMA palavra deve receber acento gráfico.',
+    options: [
+      'voo, enjoo, leem, creem',
+      'heroi, papeis, chapeu, trofeu',
+      'hifen, album, tenis, facil',
+      'saude, juiz, raiz, pais'
+    ],
+    correct: 0,
+    explanation: 'O Novo Acordo aboliu o acento circunflexo nos hiatos "oo" (voo, enjoo) e "ee" (leem, creem, veem, deem). Em B, oxítonas em ditongo aberto mantêm acento (herói, papéis, chapéu, troféu); em C, paroxítonas em n/um/is/l são acentuadas.'
+  },
+  {
+    id: 'q-pt-14',
+    discipline: 'Língua Portuguesa',
+    subject: 'Classes de Palavras e Verbos',
+    stem: 'Assinale a alternativa em que a forma verbal está flexionada CORRETAMENTE na norma-padrão.',
+    options: [
+      'Se o professor manter o cronograma, toda a turma avançará.',
+      'Quando os alunos verem o resultado do projeto, ficarão satisfeitos.',
+      'Se a escola interviesse antes, o conflito teria sido evitado.',
+      'Ele reaveu todos os materiais esportivos que estavam guardados.'
+    ],
+    correct: 2,
+    explanation: '"Intervir" segue a conjugação de "vir": pretérito imperfeito do subjuntivo → "interviesse". Em A, o correto é "mantiver"; em B, "virem"; em D, "reouve" (como "houve").'
+  },
+  {
+    id: 'q-pt-15',
+    discipline: 'Língua Portuguesa',
+    subject: 'Classes de Palavras e Verbos',
+    stem: 'Na oração "Os materiais esportivos foram organizados pelos estudantes antes da aula", o verbo encontra-se na voz:',
+    options: [
+      'Ativa',
+      'Passiva analítica',
+      'Passiva sintética',
+      'Reflexiva recíproca'
+    ],
+    correct: 1,
+    explanation: 'A estrutura "verbo auxiliar ser (foram) + particípio (organizados) + agente da passiva (pelos estudantes)" caracteriza a voz passiva analítica.'
+  },
+  {
+    id: 'q-pt-16',
+    discipline: 'Língua Portuguesa',
+    subject: 'Crase e Regência',
+    stem: 'Assinale a alternativa em que o uso do acento indicativo de crase é FACULTATIVO.',
+    options: [
+      'Entreguei o plano de aula à coordenadora pedagógica.',
+      'Os jogos começam às 8 horas no ginásio.',
+      'O docente referiu-se à sua metodologia de ensino.',
+      'A turma foi à quadra poliesportiva.'
+    ],
+    correct: 2,
+    explanation: 'A crase é facultativa em 3 casos clássicos: antes de pronome possessivo feminino singular ("à sua / a sua"), antes de nomes próprios femininos ("à Maria / a Maria") e após a preposição "até" ("até à / até a").'
+  },
+  {
+    id: 'q-pt-17',
+    discipline: 'Língua Portuguesa',
+    subject: 'Crase e Regência',
+    stem: 'Assinale a alternativa que apresenta regência nominal CORRETA conforme a norma culta.',
+    options: [
+      'A atividade adaptada é acessível para ou a todos os estudantes.',
+      'O projeto pedagógico é compatível de todas as normas da BNCC.',
+      'O professor mostrou-se favorável com a proposta inclusiva.',
+      'A proposta era análoga sobre o documento anterior.'
+    ],
+    correct: 0,
+    explanation: '"Acessível" rege a preposição "a" (ou "para"). Já "compatível" rege "com"; "favorável" rege "a"; "análogo" rege "a".'
+  },
+  {
+    id: 'q-pt-18',
+    discipline: 'Língua Portuguesa',
+    subject: 'Concordância Verbal e Nominal',
+    stem: 'Assinale a alternativa em que a concordância verbal está CORRETA com expressões partitivas ou percentuais.',
+    options: [
+      'Mais de um aluno faltaram à aula prática de hoje.',
+      'Cerca de 80% da turma participou da oficina de jogos cooperativos.',
+      'Bateu cinco horas no relógio da escola.',
+      'Existe muitos desafios na gestão democrática escolar.'
+    ],
+    correct: 1,
+    explanation: 'Com percentual seguido de substantivo no singular ("80% da turma"), o verbo pode concordar com o determinante singular ("participou") ou com o numeral ("participaram"). Em A, "mais de um" sem reciprocidade pede singular ("faltou"); em C, "bateram"; em D, "existem".'
+  },
+  {
+    id: 'q-pt-19',
+    discipline: 'Língua Portuguesa',
+    subject: 'Concordância Verbal e Nominal',
+    stem: 'Complete corretamente: "No planejamento escolar, é ______ dedicação contínua, mas a dedicação dos docentes é ______ para o sucesso da aprendizagem."',
+    options: [
+      'necessária — necessária',
+      'necessário — necessária',
+      'necessário — necessário',
+      'necessária — necessário'
+    ],
+    correct: 1,
+    explanation: 'Sem artigo determinando o substantivo ("dedicação"), a expressão "é necessário" fica invariável (masculino singular). Com artigo ("a dedicação"), concorda no feminino: "é necessária".'
+  },
+  {
+    id: 'q-pt-20',
+    discipline: 'Língua Portuguesa',
+    subject: 'Sintaxe e Pontuação',
+    stem: 'Na frase "Os professores esperam que todos os alunos participem da gincana", a oração destacada "que todos os alunos participem da gincana" classifica-se como oração subordinada:',
+    options: [
+      'Substantiva objetiva direta',
+      'Substantiva subjetiva',
+      'Adjetiva explicativa',
+      'Adverbial consecutiva'
+    ],
+    correct: 0,
+    explanation: 'Quem espera, espera algo ("Os professores esperam ISSO"). A oração exerce a função de objeto direto do verbo "esperam" → oração subordinada substantiva objetiva direta.'
+  },
+  {
+    id: 'q-pt-21',
+    discipline: 'Língua Portuguesa',
+    subject: 'Sintaxe e Pontuação',
+    stem: 'Na frase "A turma treinou com afinco, logo apresentou um excelente desempenho na mostra cultural", a conjunção "logo" estabelece relação semântica de:',
+    options: [
+      'Adversidade',
+      'Alternância',
+      'Conclusão',
+      'Concessão'
+    ],
+    correct: 2,
+    explanation: '"Logo", "portanto", "por conseguinte" e "assim" são conjunções coordenativas conclusivas.'
+  },
+  {
+    id: 'q-pt-22',
+    discipline: 'Língua Portuguesa',
+    subject: 'Sintaxe e Pontuação',
+    stem: 'Assinale a alternativa em que o termo destacado exerce a função sintática de SUJEITO.',
+    options: [
+      'Há "muitas quadras" reformadas na rede municipal.',
+      'Chegaram ontem "os novos livros" da biblioteca escolar.',
+      'Precisa-se de "novos professores" na região.',
+      'O diretor parabenizou "toda a equipe" pelo evento.'
+    ],
+    correct: 1,
+    explanation: 'Em "Chegaram ontem os novos livros", "os novos livros" é o sujeito posposto do verbo intransitivo "chegaram". Em A, "muitas quadras" é objeto direto (haver impessoal); em C, objeto indireto; em D, objeto direto.'
+  },
+  {
+    id: 'q-pt-23',
+    discipline: 'Língua Portuguesa',
+    subject: 'Significação das Palavras',
+    stem: 'Assinale a alternativa em que a palavra destacada foi empregada CORRETAMENTE segundo seu sentido (homônimos e parônimos).',
+    options: [
+      'O professor pediu a "ratificação" do erro para corrigi-lo na ata.',
+      'A reunião ocorreu em uma "seção" especial de duas horas no auditório.',
+      'O docente agiu com "discrição" ao conversar reservadamente com o estudante.',
+      'O prazo para inscrição no concurso foi "descriminado" no edital.'
+    ],
+    correct: 2,
+    explanation: '"Discrição" significa reserva/prudência (diferente de "descrição"). Em A, corrigir é "retificação" (ratificar = confirmar); em B, reunião é "sessão"; em D, especificar/detalhar é "discriminado".'
+  },
+  {
+    id: 'q-pt-24',
+    discipline: 'Língua Portuguesa',
+    subject: 'Tipologia e Interpretação Textual',
+    stem: 'Um regulamento de jogos escolares ou um passo a passo de aquecimento que utiliza verbos no modo imperativo ("Alongue", "Posicione", "Respeite") pertence predominantemente à tipologia:',
+    options: [
+      'Injuntiva (ou instrucional)',
+      'Narrativa',
+      'Expositiva',
+      'Descritiva'
+    ],
+    correct: 0,
+    explanation: 'Textos injuntivos/instrucionais orientam procedimentos, regras ou comandos, empregando frequentemente verbos no imperativo, infinitivo ou futuro do presente.'
+  },
+  {
+    id: 'q-pt-25',
+    discipline: 'Língua Portuguesa',
+    subject: 'Tipologia e Interpretação Textual',
+    stem: 'Na coesão textual, quando o autor substitui a expressão "a Educação Física escolar" por "esse componente curricular" no parágrafo seguinte, utiliza um recurso de coesão:',
+    options: [
+      'Referencial anafórica (retomada de termo anterior).',
+      'Referencial catafórica (anúncio de termo posterior).',
+      'Sequencial temporal sem retomada semântica.',
+      'Elipse verbal obrigatória.'
+    ],
+    correct: 0,
+    explanation: 'A anáfora retoma um elemento já mencionado anteriormente no texto ("esse componente curricular" retoma "a Educação Física escolar"), garantindo continuidade e evitando repetições desnecessárias.'
+  },
 
   // ===================== RACIOCÍNIO LÓGICO (6) =====================
   {
@@ -226,6 +436,272 @@ window.QUESTION_BANK = [
     ],
     correct: 2,
     explanation: 'Se todo A é B ("Todo prof. EF → estuda BNCC"), pela contrapositiva quem não está em B não pode estar em A ("se não estuda BNCC, não é professor de EF"). As demais conclusões são falácias de interseção.'
+  },
+  {
+    id: 'q-rlm-07',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Noções de Lógica e Proposições',
+    stem: 'Assinale a alternativa que apresenta uma PROPOSIÇÃO LÓGICA simples (sentença declarativa à qual se pode atribuir valor lógico Verdadeiro ou Falso).',
+    options: [
+      'Estude a BNCC todos os dias!',
+      'Qual é a data da prova da SME Fortaleza?',
+      'Fortaleza é a capital do Estado do Ceará.',
+      'x + 5 = 12'
+    ],
+    correct: 2,
+    explanation: 'Frases imperativas (A), interrogativas (B) e sentenças abertas com variável indefinida (D) não são proposições lógicas. Apenas C é uma sentença declarativa fechada com valor lógico definido (Verdadeiro).'
+  },
+  {
+    id: 'q-rlm-08',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Noções de Lógica e Proposições',
+    stem: 'Qual é o número total de linhas da tabela-verdade de uma proposição composta formada por 4 proposições simples distintas (P, Q, R e S)?',
+    options: [
+      '8 linhas',
+      '12 linhas',
+      '16 linhas',
+      '32 linhas'
+    ],
+    correct: 2,
+    explanation: 'O número de linhas de uma tabela-verdade é dado por 2^n, onde n é o número de proposições simples distintas. Para n = 4: 2^4 = 16 linhas.'
+  },
+  {
+    id: 'q-rlm-09',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Conectivos e Negação Lógica',
+    stem: 'A negação lógica da proposição disjuntiva "Hoje farei questões de Português ou revisarei ECA" é:',
+    options: [
+      'Hoje não farei questões de Português ou não revisarei ECA.',
+      'Hoje não farei questões de Português e não revisarei ECA.',
+      'Se hoje não fizer questões de Português, então revisarei ECA.',
+      'Hoje farei questões de Português e não revisarei ECA.'
+    ],
+    correct: 1,
+    explanation: 'Pela Lei de De Morgan, ~(P ∨ Q) equivale a (~P ∧ ~Q): nega-se ambas as proposições e troca-se "ou" por "e".'
+  },
+  {
+    id: 'q-rlm-10',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Conectivos e Negação Lógica',
+    stem: 'Qual é a negação lógica da proposição quantificada "Todo professor da escola participou da formação"?',
+    options: [
+      'Nenhum professor da escola participou da formação.',
+      'Todo professor da escola não participou da formação.',
+      'Pelo menos um professor da escola não participou da formação.',
+      'Algum professor da escola participou da formação.'
+    ],
+    correct: 2,
+    explanation: 'A negação do quantificador universal "Todo A é B" é o quantificador existencial negado: "Pelo menos um (Algum / Existe) A não é B". Nunca se troca "Todo" por "Nenhum".'
+  },
+  {
+    id: 'q-rlm-11',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Conectivos e Negação Lógica',
+    stem: 'A negação lógica da proposição "Algum aluno não entregou a atividade" é:',
+    options: [
+      'Nenhum aluno entregou a atividade.',
+      'Algum aluno entregou a atividade.',
+      'Todo aluno entregou a atividade.',
+      'Pelo menos um aluno entregou a atividade.'
+    ],
+    correct: 2,
+    explanation: 'A negação de "Algum A não é B" é "Todo A é B" ("Todo aluno entregou a atividade").'
+  },
+  {
+    id: 'q-rlm-12',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Tabela-Verdade e Equivalências',
+    stem: 'Outra equivalência lógica clássica para a condicional (P → Q) — além da contrapositiva — é dada pela disjunção:',
+    options: [
+      '~P ∨ Q',
+      'P ∨ ~Q',
+      '~P ∧ Q',
+      'P ∧ ~Q'
+    ],
+    correct: 0,
+    explanation: 'Pela regra do "NEyMAr" (NEga a primeira OU MAntém a segunda), P → Q é logicamente equivalente a (~P ∨ Q).'
+  },
+  {
+    id: 'q-rlm-13',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Tabela-Verdade e Equivalências',
+    stem: 'Uma proposição composta que assume o valor lógico VERDADEIRO em TODAS as linhas de sua tabela-verdade, independentemente dos valores de suas proposições simples, é chamada de:',
+    options: [
+      'Contradição',
+      'Contingência',
+      'Tautologia',
+      'Bicondicional falsa'
+    ],
+    correct: 2,
+    explanation: 'Tautologia: sempre Verdadeira (ex.: P ∨ ~P). Contradição: sempre Falsa (ex.: P ∧ ~P). Contingência: apresenta valores V e F.'
+  },
+  {
+    id: 'q-rlm-14',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Tabela-Verdade e Equivalências',
+    stem: 'Na bicondicional (P ↔ Q) — "se e somente se" — o resultado é VERDADEIRO quando:',
+    options: [
+      'Apenas quando P e Q são ambas verdadeiras.',
+      'Quando P e Q possuem valores lógicos iguais (ambas V ou ambas F).',
+      'Quando P e Q possuem valores lógicos diferentes.',
+      'Sempre que P for falsa.'
+    ],
+    correct: 1,
+    explanation: 'A bicondicional (P ↔ Q) é Verdadeira quando ambos os termos têm o mesmo valor lógico (V↔V = V e F↔F = V), e Falsa quando têm valores opostos.'
+  },
+  {
+    id: 'q-rlm-15',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Tabela-Verdade e Equivalências',
+    stem: 'Na disjunção exclusiva "Ou vou à quadra ou vou à biblioteca" (P ⊻ Q), a proposição é FALSA quando:',
+    options: [
+      'Vou à quadra e não vou à biblioteca.',
+      'Não vou à quadra e vou à biblioteca.',
+      'Vou a ambos os lugares ou não vou a nenhum deles.',
+      'Apenas quando não vou a nenhum dos dois lugares.'
+    ],
+    correct: 2,
+    explanation: 'A disjunção exclusiva ("ou... ou...") exige exatamente UMA verdadeira: se ambas forem V ou ambas forem F, a proposição composta é Falsa.'
+  },
+  {
+    id: 'q-rlm-16',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Lógica de Argumentação',
+    stem: 'Considere verdadeiras as premissas: (1) Se chove, a aula ocorre no pátio coberto; (2) A aula NÃO ocorreu no pátio coberto. A conclusão logicamente válida é:',
+    options: [
+      'Choveu.',
+      'Não choveu.',
+      'A aula foi cancelada.',
+      'Choveu pouco.'
+    ],
+    correct: 1,
+    explanation: 'Pela regra de inferência Modus Tollens: (P → Q) e (~Q) implicam necessariamente (~P). Logo, "Não choveu".'
+  },
+  {
+    id: 'q-rlm-17',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Lógica de Argumentação',
+    stem: 'Admita verdadeiras: (1) Se treino didática, ganho confiança; (2) Se ganho confiança, apresento bem a aula; (3) Treinei didática. Conclui-se logicamente que:',
+    options: [
+      'Não apresentei bem a aula.',
+      'Apresento bem a aula.',
+      'Não ganhei confiança.',
+      'Não é possível concluir nada sobre a apresentação.'
+    ],
+    correct: 1,
+    explanation: 'Por Modus Ponens encadeado (silogismo hipotético): P → Q, Q → R e P é verdadeiro → logo Q é verdadeiro e R ("apresento bem a aula") também é verdadeiro.'
+  },
+  {
+    id: 'q-rlm-18',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Lógica de Argumentação',
+    stem: 'Sabe-se que "Lucas estuda RLM ou Bruno estuda LDB" é VERDADEIRA, e que "Lucas estuda RLM" é FALSA. Logo, é correto concluir que:',
+    options: [
+      'Bruno não estuda LDB.',
+      'Bruno estuda LDB.',
+      'Ambos estudam LDB.',
+      'Não se pode determinar se Bruno estuda LDB.'
+    ],
+    correct: 1,
+    explanation: 'Na disjunção inclusiva (P ∨ Q), para o todo ser Verdadeiro quando P é Falso, obrigatoriamente Q ("Bruno estuda LDB") precisa ser Verdadeiro (silogismo disjuntivo).'
+  },
+  {
+    id: 'q-rlm-19',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Sequências e Diagramas Lógicos',
+    stem: 'Observe a sequência: 2, 6, 12, 20, 30, 42, ___. O próximo número da sequência é:',
+    options: [
+      '52',
+      '54',
+      '56',
+      '60'
+    ],
+    correct: 2,
+    explanation: 'As diferenças crescem de 2 em 2: +4, +6, +8, +10, +12, logo a próxima diferença é +14 → 42 + 14 = 56 (também é n × (n+1): 7 × 8 = 56).'
+  },
+  {
+    id: 'q-rlm-20',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Sequências e Diagramas Lógicos',
+    stem: 'Considere a sequência de letras (alfabeto de 26 letras): A, C, F, J, O, ___. A próxima letra é:',
+    options: [
+      'T',
+      'U',
+      'V',
+      'W'
+    ],
+    correct: 1,
+    explanation: 'Posições no alfabeto: A(1), C(3), F(6), J(10), O(15) — somam-se +2, +3, +4, +5; o próximo salto é +6 → 15 + 6 = 21, que corresponde à letra U.'
+  },
+  {
+    id: 'q-rlm-21',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Sequências e Diagramas Lógicos',
+    stem: 'Em uma escola com 40 professores, 24 participam da comissão de esportes, 18 participam da comissão cultural e 6 participam de ambas. Quantos professores NÃO participam de nenhuma dessas duas comissões?',
+    options: [
+      '2',
+      '4',
+      '6',
+      '8'
+    ],
+    correct: 1,
+    explanation: 'Pelo princípio da inclusão-exclusão (Diagrama de Venn): |E ∪ C| = 24 + 18 - 6 = 36 professores em pelo menos uma comissão. Portanto, 40 - 36 = 4 não participam de nenhuma.'
+  },
+  {
+    id: 'q-rlm-22',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Sequências e Diagramas Lógicos',
+    stem: 'A palavra FORTALEZA é escrita repetidamente sem espaços: FORTALEZAFORTALEZAFORTALEZA... Qual é a 50ª letra dessa sequência?',
+    options: [
+      'A',
+      'L',
+      'E',
+      'Z'
+    ],
+    correct: 0,
+    explanation: 'FORTALEZA tem 9 letras (1=F, 2=O, 3=R, 4=T, 5=A, 6=L, 7=E, 8=Z, 9=A). Dividindo 50 por 9: 50 = 9 × 5 + 5 (resto 5). A 5ª letra é A.'
+  },
+  {
+    id: 'q-rlm-23',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Correlação e Raciocínio Analítico',
+    stem: 'Três professores — Ana, Beto e Clara — lecionam em turnos distintos (Manhã, Tarde e Noite), não necessariamente nessa ordem. Sabe-se que: Ana não trabalha à Noite; Beto trabalha à Tarde. Logo, conclui-se que:',
+    options: [
+      'Ana trabalha à Tarde e Clara pela Manhã.',
+      'Ana trabalha pela Manhã e Clara à Noite.',
+      'Clara trabalha pela Manhã e Ana à Noite.',
+      'Beto trabalha pela Manhã e Clara à Tarde.'
+    ],
+    correct: 1,
+    explanation: 'Se Beto está à Tarde, restam Manhã e Noite para Ana e Clara. Como Ana não trabalha à Noite, Ana fica pela Manhã e Clara fica à Noite.'
+  },
+  {
+    id: 'q-rlm-24',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Correlação e Raciocínio Analítico',
+    stem: 'Em uma corrida escolar com 4 alunos (Pedro, João, Marcos e Tiago), sabe-se que: Pedro chegou antes de João; Tiago chegou depois de Marcos; e Marcos chegou imediatamente depois de João. Quem venceu a corrida?',
+    options: [
+      'João',
+      'Marcos',
+      'Pedro',
+      'Tiago'
+    ],
+    correct: 2,
+    explanation: 'Ordem de chegada do 1º ao 4º: Pedro → João → Marcos → Tiago. Portanto, Pedro venceu a corrida.'
+  },
+  {
+    id: 'q-rlm-25',
+    discipline: 'Raciocínio Lógico',
+    subject: 'Correlação e Raciocínio Analítico',
+    stem: 'Se um professor corrige 15 questões em 20 minutos, mantendo exatamente o mesmo ritmo, em quanto tempo corrigirá 60 questões?',
+    options: [
+      '60 minutos',
+      '75 minutos',
+      '80 minutos',
+      '90 minutos'
+    ],
+    correct: 2,
+    explanation: '60 questões é 4 vezes 15 questões (60 ÷ 15 = 4). Mantendo a proporcionalidade direta: 4 × 20 minutos = 80 minutos (1h20).'
   },
 
   // ===================== LEGISLAÇÃO EDUCACIONAL E LOCAL (10) =====================
@@ -369,6 +845,216 @@ window.QUESTION_BANK = [
     correct: 0,
     explanation: 'O PME de Fortaleza (Lei nº 10.371/2015) alinha-se ao PNE (Lei nº 13.005/2014), estabelecendo metas, estratégias e monitoramento contínuo para a rede educacional fortalezense.'
   },
+  {
+    id: 'q-leg-11',
+    discipline: 'Legislação Educacional',
+    subject: 'LDB (Lei nº 9.394/1996)',
+    stem: 'De acordo com o art. 24, I, da LDB, a carga horária mínima anual para o Ensino Fundamental e o Ensino Médio (regra geral) é de:',
+    options: [
+      '600 horas distribuídas por um mínimo de 180 dias letivos.',
+      '800 horas distribuídas por um mínimo de 200 dias de efetivo trabalho escolar, excluído o tempo reservado aos exames finais.',
+      '1.000 horas distribuídas por 180 dias letivos obrigatórios em todas as etapas.',
+      '720 horas distribuídas por 200 dias letivos, incluindo os exames finais.'
+    ],
+    correct: 1,
+    explanation: 'Pelo art. 24, I, da LDB, a carga horária mínima anual é de 800 horas para o ensino fundamental (e mínimo de 200 dias de efetivo trabalho escolar, excluído o tempo dos exames finais). No Ensino Médio, a Lei 13.415/2017 previu ampliação progressiva para 1.000 horas.'
+  },
+  {
+    id: 'q-leg-12',
+    discipline: 'Legislação Educacional',
+    subject: 'LDB (Lei nº 9.394/1996)',
+    stem: 'Segundo o art. 13 da LDB, são incumbências dos DOCENTES, EXCETO:',
+    options: [
+      'Participar da elaboração da proposta pedagógica do estabelecimento de ensino.',
+      'Zelar pela aprendizagem dos alunos e estabelecer estratégias de recuperação para os de menor rendimento.',
+      'Administrar o pessoal e os recursos financeiros da Secretaria Municipal de Educação.',
+      'Colaborar com as atividades de articulação da escola com as famílias e a comunidade.'
+    ],
+    correct: 2,
+    explanation: 'Administrar pessoal e recursos financeiros do estabelecimento é incumbência dos estabelecimentos de ensino / sistemas (arts. 11–12), não dos docentes (art. 13).'
+  },
+  {
+    id: 'q-leg-13',
+    discipline: 'Legislação Educacional',
+    subject: 'LDB (Lei nº 9.394/1996)',
+    stem: 'De acordo com o art. 58 da LDB, a Educação Especial é uma modalidade de educação escolar oferecida PREFERENCIALMENTE:',
+    options: [
+      'Em escolas exclusivas e separadas da rede regular.',
+      'Na rede regular de ensino, para educandos com deficiência, transtornos globais do desenvolvimento e altas habilidades ou superdotação.',
+      'Apenas no Ensino Fundamental II, após diagnóstico médico.',
+      'Exclusivamente em instituições filantrópicas conveniadas.'
+    ],
+    correct: 1,
+    explanation: 'Art. 58 da LDB: Educação Especial é oferecida preferencialmente na rede regular de ensino, para educandos com deficiência, transtornos globais do desenvolvimento e altas habilidades ou superdotação, com apoio especializado quando necessário.'
+  },
+  {
+    id: 'q-leg-14',
+    discipline: 'Legislação Educacional',
+    subject: 'LDB (Lei nº 9.394/1996)',
+    stem: 'Nos termos do art. 31 da LDB, na Educação Infantil a avaliação far-se-á mediante acompanhamento e registro do desenvolvimento das crianças:',
+    options: [
+      'Com objetivo de promoção e classificação para o 1º ano do Ensino Fundamental.',
+      'Sem o objetivo de promoção, mesmo para o acesso ao Ensino Fundamental.',
+      'Por meio de provas bimestrais padronizadas a partir dos 4 anos.',
+      'Com frequência mínima exigida de 75% do total de horas.'
+    ],
+    correct: 1,
+    explanation: 'Art. 31, I, da LDB: na Educação Infantil, a avaliação ocorre sem objetivo de promoção, mesmo para o acesso ao Ensino Fundamental. Além disso, a frequência mínima exigida na pré-escola é de 60% (e não 75%).'
+  },
+  {
+    id: 'q-leg-15',
+    discipline: 'Legislação Educacional',
+    subject: 'ECA (Lei nº 8.069/1990)',
+    stem: 'Segundo o art. 2º do Estatuto da Criança e do Adolescente (ECA), considera-se criança e adolescente, respectivamente, a pessoa:',
+    options: [
+      'Até 10 anos incompletos; e entre 10 e 18 anos de idade.',
+      'Até 12 anos de idade incompletos; e aquela entre 12 e 18 anos de idade.',
+      'Até 14 anos completos; e entre 14 e 21 anos de idade.',
+      'Até 11 anos completos; e entre 12 e 17 anos incompletos.'
+    ],
+    correct: 1,
+    explanation: 'Art. 2º do ECA: considera-se criança a pessoa até doze anos de idade incompletos, e adolescente aquela entre doze e dezoito anos de idade.'
+  },
+  {
+    id: 'q-leg-16',
+    discipline: 'Legislação Educacional',
+    subject: 'ECA (Lei nº 8.069/1990)',
+    stem: 'Conforme o art. 54 do ECA, é dever do Estado assegurar à criança e ao adolescente:',
+    options: [
+      'Atendimento educacional especializado aos portadores de deficiência, preferencialmente na rede regular de ensino.',
+      'Ensino fundamental obrigatório somente para famílias cadastradas em programas sociais.',
+      'Atendimento em creche apenas a partir dos 3 anos de idade.',
+      'Acesso ao ensino noturno regular sem qualquer consideração às condições do adolescente trabalhador.'
+    ],
+    correct: 0,
+    explanation: 'O art. 54, III, do ECA assegura expressamente o atendimento educacional especializado às pessoas com deficiência, preferencialmente na rede regular de ensino, além de creche e pré-escola de 0 a 5 anos e ensino fundamental obrigatório e gratuito.'
+  },
+  {
+    id: 'q-leg-17',
+    discipline: 'Legislação Educacional',
+    subject: 'Constituição Federal (Arts. 205–214)',
+    stem: 'Conforme o art. 205 da Constituição Federal de 1988, a educação, direito de todos e dever do Estado e da família, será promovida e incentivada com a colaboração da sociedade, visando:',
+    options: [
+      'Exclusivamente a inserção imediata no mercado de trabalho industrial.',
+      'Ao pleno desenvolvimento da pessoa, seu preparo para o exercício da cidadania e sua qualificação para o trabalho.',
+      'Apenas à alfabetização na idade certa nos anos iniciais.',
+      'À padronização única de concepções pedagógicas em todo o território nacional.'
+    ],
+    correct: 1,
+    explanation: 'Art. 205 da CF/88: a educação visa ao pleno desenvolvimento da pessoa, seu preparo para o exercício da cidadania e sua qualificação para o trabalho.'
+  },
+  {
+    id: 'q-leg-18',
+    discipline: 'Legislação Educacional',
+    subject: 'Constituição Federal (Arts. 205–214)',
+    stem: 'Entre os princípios do ensino estabelecidos no art. 206 da Constituição Federal de 1988, NÃO consta:',
+    options: [
+      'Igualdade de condições para o acesso e permanência na escola.',
+      'Pluralismo de ideias e de concepções pedagógicas.',
+      'Gestão democrática do ensino público, na forma da lei.',
+      'Cobrança de taxas escolares facultativas em estabelecimentos oficiais públicos.'
+    ],
+    correct: 3,
+    explanation: 'O art. 206, IV, da CF/88 garante a gratuidade do ensino público em estabelecimentos oficiais — vedando cobrança de taxas escolares.'
+  },
+  {
+    id: 'q-leg-19',
+    discipline: 'Legislação Educacional',
+    subject: 'Novo FUNDEB e PNE',
+    stem: 'Sobre a complementação da União ao Novo FUNDEB (Lei nº 14.113/2020 e alterações da Lei nº 14.276/2021), assinale a alternativa CORRETA.',
+    options: [
+      'Foi extinta em 2021 para dar autonomia financeira aos municípios.',
+      'Passou a ser estruturada nas modalidades VAAF, VAAT e VAAR, com ampliação gradual até atingir 23% do total dos fundos.',
+      'É distribuída igualmente entre todos os municípios, sem considerar desigualdades de receita ou resultados educacionais.',
+      'Pode ser usada livremente para obras viárias fora da educação.'
+    ],
+    correct: 1,
+    explanation: 'O Novo FUNDEB ampliou progressivamente a complementação da União de 10% até 23% (em 2026), distribuída em 3 modalidades: VAAF (10%), VAAT (10,5%) e VAAR (2,5%, vinculada a condicionalidades de gestão e melhoria da aprendizagem).'
+  },
+  {
+    id: 'q-leg-20',
+    discipline: 'Legislação Educacional',
+    subject: 'BNCC (Res. CNE/CP nº 2/2017)',
+    stem: 'De acordo com a Resolução CNE/CP nº 2/2017, que institui e orienta a implantação da BNCC, a Base Nacional Comum Curricular é um documento de caráter:',
+    options: [
+      'Meramente opinativo, cabendo a cada escola decidir se a adota ou não.',
+      'Normativo, que define o conjunto orgânico e progressivo de aprendizagens essenciais que todos os alunos devem desenvolver ao longo das etapas e modalidades da Educação Básica.',
+      'Exclusivo para as redes privadas de ensino superior.',
+      'Substitutivo dos currículos locais, proibindo qualquer parte diversificada.'
+    ],
+    correct: 1,
+    explanation: 'A Resolução CNE/CP nº 2/2017 estabelece que a BNCC é documento de caráter normativo que define as aprendizagens essenciais, complementada em cada sistema e escola por uma parte diversificada.'
+  },
+  {
+    id: 'q-leg-21',
+    discipline: 'Legislação Educacional',
+    subject: 'BNCC (Res. CNE/CP nº 2/2017)',
+    stem: 'Na BNCC, as aprendizagens essenciais concorrem para assegurar aos estudantes o desenvolvimento de quantas Competências Gerais da Educação Básica?',
+    options: [
+      '6 competências gerais',
+      '8 competências gerais',
+      '10 competências gerais',
+      '12 competências gerais'
+    ],
+    correct: 2,
+    explanation: 'A BNCC define exatamente 10 Competências Gerais da Educação Básica, que se inter-relacionam e desdobram no tratamento didático proposto para todas as etapas e áreas do conhecimento.'
+  },
+  {
+    id: 'q-leg-22',
+    discipline: 'Legislação Educacional',
+    subject: 'Educação Inclusiva e Res. CNE/CEB',
+    stem: 'Segundo a Política Nacional de Educação Especial na Perspectiva da Educação Inclusiva e a Resolução CNE/CEB nº 4/2009, o Atendimento Educacional Especializado (AEE) tem como função:',
+    options: [
+      'Substituir a escolarização em sala de aula comum para alunos com deficiência.',
+      'Complementar ou suplementar a formação do aluno por meio de recursos de acessibilidade e estratégias pedagógicas, realizado prioritariamente no contraturno, sem caráter substitutivo.',
+      'Servir como reforço escolar tradicional de matemática e português para qualquer aluno com nota baixa.',
+      'Afastar o estudante com deficiência das aulas de Educação Física.'
+    ],
+    correct: 1,
+    explanation: 'Conforme a Res. CNE/CEB nº 4/2009, o AEE é complementar (para PcD e TGD/TEA) ou suplementar (para altas habilidades/superdotação), não substitui a sala comum e ocorre preferencialmente no contraturno em Salas de Recursos Multifuncionais.'
+  },
+  {
+    id: 'q-leg-23',
+    discipline: 'Legislação Educacional',
+    subject: 'Educação Inclusiva e Res. CNE/CEB',
+    stem: 'De acordo com a Lei Brasileira de Inclusão — LBI (Lei nº 13.146/2015), o sistema educacional inclusivo em todos os níveis e modalidades deve garantir:',
+    options: [
+      'A cobrança de valores adicionais de mensalidade pelas escolas privadas para custear apoio especializado.',
+      'Acesso, permanência, participação e aprendizagem, por meio de oferta de serviços e recursos de acessibilidade que eliminem barreiras, sendo vedada cobrança adicional.',
+      'A matrícula condicionada à apresentação prévia de laudo médico obrigatório como barreira de acesso.',
+      'A segregação de estudantes neurodivergentes em turmas especiais permanentes.'
+    ],
+    correct: 1,
+    explanation: 'A LBI (art. 28) garante sistema educacional inclusivo em todos os níveis, com eliminação de barreiras, adaptações razoáveis e vedação expressa de cobrança de valores adicionais por escolas privadas.'
+  },
+  {
+    id: 'q-leg-24',
+    discipline: 'Legislação Educacional',
+    subject: 'Legislação Municipal (LC 169 / PME)',
+    stem: 'No âmbito da Gestão Democrática da Rede Municipal de Fortaleza (LC nº 169/2014), o Conselho Escolar caracteriza-se como órgão colegiado que possui funções:',
+    options: [
+      'Exclusivamente festivas e de arrecadação de fundos.',
+      'Deliberativa, consultiva, fiscalizadora e mobilizadora, com representação dos segmentos da comunidade escolar.',
+      'Apenas punitivas sobre o corpo docente.',
+      'Subordinadas exclusivamente às decisões individuais da direção sem direito a voto.'
+    ],
+    correct: 1,
+    explanation: 'O Conselho Escolar, na gestão democrática municipal, reúne representantes de professores, funcionários, estudantes e pais/responsáveis com funções deliberativa, consultiva, fiscalizadora e mobilizadora.'
+  },
+  {
+    id: 'q-leg-25',
+    discipline: 'Legislação Educacional',
+    subject: 'Legislação Municipal (LC 169 / PME)',
+    stem: 'Considerando o Estatuto do Magistério e a organização da carreira docente no Município de Fortaleza, a jornada de trabalho do professor efetivo compreende:',
+    options: [
+      '100% do tempo em regência direta de sala/quadra, sem tempo destinado a planejamento.',
+      'Horas de interação direta com os educandos e reserva obrigatória de percentual (mínimo de 1/3, conforme Lei Federal nº 11.738/2008) destinada a atividades extraclasse de planejamento, estudo e avaliação.',
+      'Apenas horas-aula pagas por dia letivo, sem direito a formação continuada.',
+      'Dispensa de participação nas reuniões pedagógicas do PPP.'
+    ],
+    correct: 1,
+    explanation: 'A Lei do Piso Nacional (Lei nº 11.738/2008, art. 2º, § 4º) e a legislação municipal asseguram que no máximo 2/3 da carga horária docente sejam dedicados à interação com os educandos, reservando-se no mínimo 1/3 para planejamento, formação e avaliação.'
+  },
 
   // ===================== TEMAS PEDAGÓGICOS E DIDÁTICA (10) =====================
   {
@@ -510,6 +1196,216 @@ window.QUESTION_BANK = [
     ],
     correct: 2,
     explanation: 'Art. 24, V, "a" da LDB: avaliação contínua e cumulativa, com prevalência dos aspectos qualitativos sobre os quantitativos e dos resultados ao longo do período sobre os de eventuais provas finais.'
+  },
+  {
+    id: 'q-ped-11',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Tendências Pedagógicas',
+    stem: 'Na Pedagogia Progressista Libertadora, associada a Paulo Freire, a relação professor-aluno e o método de ensino baseiam-se fundamentalmente em:',
+    options: [
+      'Educação bancária, na qual o professor deposita conteúdos prontos no aluno passivo.',
+      'Dialogicidade, problematização da realidade social e uso de temas geradores para conscientização crítica.',
+      'Instrução programada com reforços positivos padronizados.',
+      'Memorização silenciosa de textos clássicos descontextualizados.'
+    ],
+    correct: 1,
+    explanation: 'Paulo Freire critica a "educação bancária" e propõe a educação libertadora/problematizadora, dialógica e horizontal, partindo da realidade vivida (temas geradores) para a leitura crítica do mundo.'
+  },
+  {
+    id: 'q-ped-12',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Tendências Pedagógicas',
+    stem: 'A tendência Liberal Renovada Progressivista (Escola Nova, influenciada por John Dewey e Anísio Teixeira no Brasil) caracteriza-se por defender:',
+    options: [
+      'O "aprender fazendo", a centralidade nos interesses e experiências do estudante e a resolução ativa de problemas.',
+      'A autoridade rígida do professor como único detentor do saber.',
+      'A abolição completa de qualquer atividade prática na escola.',
+      'O ensino exclusivamente voltado à doutrinação política.'
+    ],
+    correct: 0,
+    explanation: 'A Escola Nova (Liberal Renovada Progressivista) desloca o eixo para o estudante ativo ("aprender fazendo"), valorizando a experimentação, a pesquisa e o método ativo.'
+  },
+  {
+    id: 'q-ped-13',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Tendências Pedagógicas',
+    stem: 'Dermeval Saviani propôs a Pedagogia Histórico-Crítica, que se contrapõe às teorias não-críticas e crítico-reprodutivistas. Qual é a sequência dos 5 passos do método pedagógico de Saviani?',
+    options: [
+      'Exposição oral, cópia, exercício repetitivo, prova escrita e nota final.',
+      'Prática social inicial, problematização, instrumentalização, catarse e prática social final.',
+      'Motivação, condicionamento, reforço, extinção e teste padronizado.',
+      'Diagnóstico médico, classificação, treinamento motor, competição e premiação.'
+    ],
+    correct: 1,
+    explanation: 'O método da Pedagogia Histórico-Crítica (Saviani) articula 5 momentos dialéticos: 1) Prática Social (ponto de partida); 2) Problematização; 3) Instrumentalização; 4) Catarse; 5) Prática Social (ponto de chegada transformado).'
+  },
+  {
+    id: 'q-ped-14',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Didática e Processo Ensino-Aprendizagem',
+    stem: 'Para José Carlos Libâneo, a Didática é o principal ramo de estudo da Pedagogia porque:',
+    options: [
+      'Trata apenas de técnicas neutras de uso de recursos audiovisuais.',
+      'Investiga os fundamentos, condições e modos de realização da instrução e do ensino, articulando objetivos sócio-políticos, conteúdos, métodos e avaliação.',
+      'Substitui a psicologia do desenvolvimento e a legislação educacional.',
+      'Limita-se à elaboração de listas de exercícios de memorização.'
+    ],
+    correct: 1,
+    explanation: 'Para Libâneo, a Didática não é um conjunto neutro de receitas, mas mediação teórico-prática que articula objetivos, conteúdos, métodos, relação docente-discente e avaliação com intencionalidade educativa.'
+  },
+  {
+    id: 'q-ped-15',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Didática e Processo Ensino-Aprendizagem',
+    stem: 'As Metodologias Ativas de aprendizagem (como aprendizagem baseada em problemas, projetos, sala de aula invertida e gamificação) têm como característica central:',
+    options: [
+      'Colocar o estudante como protagonista ativo da construção do conhecimento, com o professor atuando como mediador intencional.',
+      'Eliminar a figura do professor e dispensar qualquer planejamento prévio.',
+      'Substituir integralmente as aulas presenciais por provas objetivas.',
+      'Basear-se unicamente em aulas expositivas longas sem interação.'
+    ],
+    correct: 0,
+    explanation: 'Nas Metodologias Ativas, o aluno participa ativamente investigando, criando, colaborando e refletindo, enquanto o professor planeja situações desafiadoras e atua como mediador.'
+  },
+  {
+    id: 'q-ped-16',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Teorias da Aprendizagem',
+    stem: 'Compare as bases epistemológicas das teorias da aprendizagem: qual concepção afirma que o conhecimento já nasce pronto ou pré-determinado geneticamente no indivíduo, cabendo à escola pouco ou nenhum papel transformador?',
+    options: [
+      'Interacionismo',
+      'Inatismo (ou apriorismo)',
+      'Empirismo (ou ambientalismo)',
+      'Sociointeracionismo'
+    ],
+    correct: 1,
+    explanation: 'No Inatismo/Apriorismo, as capacidades são inatas ("dom natural"). No Empirismo/Ambientalismo (Behaviorismo), o aluno é "tábula rasa" moldada pelo meio. No Interacionismo (Piaget/Vygotsky), o conhecimento resulta da interação sujeito-meio.'
+  },
+  {
+    id: 'q-ped-17',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Teorias da Aprendizagem',
+    stem: 'Na Teoria da Aprendizagem Significativa de David Ausubel, a aprendizagem torna-se verdadeiramente significativa quando:',
+    options: [
+      'O estudante decora definições literais sem conexão com o que já sabe.',
+      'O novo conhecimento ancora-se de forma não arbitrária e substantiva nos conhecimentos prévios relevantes (subsunçores) já existentes na estrutura cognitiva do aluno.',
+      'Há aplicação imediata de punições para cada erro cometido.',
+      'O conteúdo é repetido mecanicamente até ser memorizado para a prova.'
+    ],
+    correct: 1,
+    explanation: 'Para Ausubel, o fator isolado mais importante que influencia a aprendizagem é aquilo que o aprendiz já sabe (subsunçores). A nova informação precisa conectar-se a esses conhecimentos prévios (além da disposição do aluno para aprender).'
+  },
+  {
+    id: 'q-ped-18',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Piaget, Vygotsky e Wallon',
+    stem: 'Na teoria de Jean Piaget, os quatro estágios do desenvolvimento cognitivo, em ordem sequencial, são:',
+    options: [
+      'Sensório-motor, pré-operatório, operatório concreto e operatório formal.',
+      'Pré-operatório, sensório-motor, operatório formal e operatório concreto.',
+      'Impulsivo-emocional, sensório-motor, categorial e puberdade.',
+      'Cognitivo, associativo, autônomo e abstrato.'
+    ],
+    correct: 0,
+    explanation: 'Piaget define 4 estágios sequenciais: 1) Sensório-motor (0–2 anos); 2) Pré-operatório (2–7 anos); 3) Operatório concreto (7–11/12 anos); 4) Operatório formal (12+ anos). (Os da opção C são de Wallon!).'
+  },
+  {
+    id: 'q-ped-19',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Piaget, Vygotsky e Wallon',
+    stem: 'Para Lev Vygotsky, qual é o principal instrumento psicológico de mediação que organiza o pensamento humano e possibilita a internalização da cultura?',
+    options: [
+      'A linguagem (e os signos culturalmente construídos).',
+      'O reflexo incondicionado biológico.',
+      'A maturação óssea isolada.',
+      'O isolamento individual sem contato social.'
+    ],
+    correct: 0,
+    explanation: 'Na perspectiva histórico-cultural de Vygotsky, a linguagem é o sistema simbólico central que medeia a relação do sujeito com o mundo, transforma as funções psicológicas elementares em superiores e estrutura o pensamento.'
+  },
+  {
+    id: 'q-ped-20',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Currículo e Planejamento',
+    stem: 'Em relação aos tipos de currículo estudados na Didática, aquilo que os estudantes aprendem implicitamente na escola por meio de regras, rotinas, relações de poder, disposição dos espaços e atitudes — sem constar nos documentos escritos — denomina-se:',
+    options: [
+      'Currículo formal (ou prescrito)',
+      'Currículo oculto',
+      'Currículo oficial mínimo',
+      'Plano de curso anual'
+    ],
+    correct: 1,
+    explanation: 'Currículo formal/prescrito é o oficial (BNCC/PPP); currículo real é o efetivamente vivido em sala; currículo oculto refere-se às aprendizagens implícitas de valores, normas, papéis de gênero e atitudes no cotidiano escolar.'
+  },
+  {
+    id: 'q-ped-21',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Currículo e Planejamento',
+    stem: 'Sobre a interdisciplinaridade e a transversalidade no currículo escolar, assinale a alternativa CORRETA.',
+    options: [
+      'A interdisciplinaridade consiste na eliminação total das disciplinas específicas da escola.',
+      'A interdisciplinaridade promove o diálogo e a articulação entre diferentes áreas do conhecimento em torno de problemas comuns, enquanto os temas transversais (como saúde, meio ambiente, cidadania e diversidade) perpassam todas as disciplinas.',
+      'Temas transversais devem ser ensinados em uma disciplina isolada chamada "Transversalidade".',
+      'A Educação Física não pode trabalhar de forma interdisciplinar por ser exclusivamente prática.'
+    ],
+    correct: 1,
+    explanation: 'Interdisciplinaridade articula os saberes das disciplinas sem anulá-las, e a transversalidade integra questões sociais contemporâneas (saúde, direitos humanos, diversidade, meio ambiente) em todas as áreas.'
+  },
+  {
+    id: 'q-ped-22',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Currículo e Planejamento',
+    stem: 'Considerando os níveis de planejamento na educação (Vasconcellos e Libâneo), o documento que detalha objetivos específicos, conteúdos, procedimentos metodológicos, recursos e avaliação para um encontro ou sequência curta com uma turma é o:',
+    options: [
+      'Plano Nacional de Educação (PNE)',
+      'Plano de Aula',
+      'Regimento Escolar Municipal',
+      'Censo Escolar'
+    ],
+    correct: 1,
+    explanation: 'Os níveis vão do macro ao micro: Planejamento do Sistema (PNE/PME) → Planejamento da Escola (PPP) → Plano de Ensino/Curso → Plano de Aula (mais próximo da prática cotidiana do professor, sempre flexível!).'
+  },
+  {
+    id: 'q-ped-23',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'PPP e Função Social da Escola',
+    stem: 'Segundo Celso Vasconcellos, a elaboração do Projeto Político-Pedagógico (PPP) costuma organizar-se em três grandes marcos interdependentes:',
+    options: [
+      'Marco Financeiro, Marco Punitivo e Marco Burocrático.',
+      'Marco Referencial (situacional, doutrinal e operativo), Diagnóstico e Programação.',
+      'Marco Inicial, Marco Competitivo e Marco Eliminatório.',
+      'Marco Legal, Marco Eleitoral e Marco Disciplinar.'
+    ],
+    correct: 1,
+    explanation: 'Celso Vasconcellos estrutura o PPP em 3 partes clássicas: 1) Marco Referencial (o que desejamos alcançar); 2) Diagnóstico (como estamos em relação ao ideal); 3) Programação (o que faremos concretamente para transformar a realidade).'
+  },
+  {
+    id: 'q-ped-24',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Avaliação Educacional',
+    stem: 'Quanto às três funções clássicas da avaliação educacional, associe corretamente: aquela realizada no INÍCIO de um período ou unidade para identificar conhecimentos prévios e dificuldades dos alunos é a avaliação:',
+    options: [
+      'Somativa',
+      'Diagnóstica',
+      'Classificatória final',
+      'Externa em larga escala'
+    ],
+    correct: 1,
+    explanation: 'Avaliação Diagnóstica: inicial, mapeia conhecimentos prévios e necessidades. Formativa: contínua/processual, regula e ajusta o ensino. Somativa: ao final de um ciclo, verifica resultados consolidados.'
+  },
+  {
+    id: 'q-ped-25',
+    discipline: 'Temas Pedagógicos e Didática',
+    subject: 'Avaliação Educacional',
+    stem: 'Sobre a avaliação institucional e as avaliações em larga escala (como SAEB e SPAECE no Ceará), é CORRETO afirmar que:',
+    options: [
+      'Servem para punir individualmente cada estudante com reprovação automática.',
+      'Fornecem indicadores diagnósticos sobre a qualidade e a equidade das redes e escolas, devendo subsidiar políticas públicas e o replanejamento pedagógico, sem substituir a avaliação formativa do professor.',
+      'Substituem integralmente o diário de classe e a avaliação contínua realizada pelos docentes.',
+      'Avaliam apenas a infraestrutura física das quadras esportivas.'
+    ],
+    correct: 1,
+    explanation: 'Avaliações externas em larga escala (SAEB, SPAECE) geram dados de sistema para gestão e políticas educacionais, complementando — mas jamais substituindo — a avaliação processual da aprendizagem feita pelo professor.'
   },
 
   // ===================== EDUCAÇÃO FÍSICA — ESPECÍFICA (24) =====================
@@ -848,5 +1744,19 @@ window.QUESTION_BANK = [
     ],
     correct: 2,
     explanation: 'A avaliação em Educação Física deve ser formativa, processual e multidimensional, articulando os conteúdos conceituais (saber sobre), procedimentais (saber fazer) e atitudinais (saber ser/conviver).'
+  },
+  {
+    id: 'q-ef-25',
+    discipline: 'Educação Física',
+    subject: 'Política Educacional e Carta Internacional',
+    stem: 'De acordo com a Carta Internacional da Educação Física, da Atividade Física e do Esporte (UNESCO, versão revista de 2015), a prática da Educação Física, da atividade física e do esporte é reconhecida como:',
+    options: [
+      'Um privilégio restrito a estudantes com aptidão esportiva comprovada em testes seletivos.',
+      'Um direito fundamental de TODOS, sem qualquer discriminação de etnia, gênero, deficiência, idade ou condição socioeconômica.',
+      'Uma atividade opcional destinada apenas ao tempo livre fora da escola.',
+      'Um instrumento voltado exclusivamente ao esporte de rendimento profissional.'
+    ],
+    correct: 1,
+    explanation: 'O art. 1º da Carta Internacional da UNESCO proclama expressamente que a prática da Educação Física, da atividade física e do esporte é um direito fundamental de TODOS, devendo ser inclusiva, segura e acessível ao longo de toda a vida.'
   }
 ];
